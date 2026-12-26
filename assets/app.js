@@ -141,7 +141,7 @@
 /* ===== صوت واحد فقط في أي وقت + زر الرجوع للرئيسية ===== */
 (function () {
   'use strict';
-  /* ١) أي تشغيل لصوت/فيديو يوقف كل الباقي */
+  /* 1) أي تشغيل لصوت/فيديو يوقف كل الباقي */
   function solo(e) {
     var t = e.target;
     if (!t || (t.tagName !== 'AUDIO' && t.tagName !== 'VIDEO')) return;
@@ -154,5 +154,5 @@
   document.addEventListener('play', solo, true);
   try { window.QV_SOLO_AUDIO = solo; } catch (e) {}
 
-  /* ٢) الرجوع خطوة بخطوة: من غير أي اعتراض للتاريخ ولا تحويل للرئيسية */
+  /* 2) الرجوع خطوة بخطوة: من غير أي اعتراض للتاريخ ولا تحويل للرئيسية */
 })();
