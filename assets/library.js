@@ -666,10 +666,13 @@ function qvSrc(x){
   /* واجهة للمشغّل: كل سور قارئ معيّن + تشغيل سورة منه (تستخدمها أزرار التالي/السابق/العشوائي) */
   window.QV_LIB = {
     surahsOf: function (name) {
-      var rows = (rec[name] || []).map(function (r) {
-        return { n: name, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5], rwr: r[6] || '' };
-      });
+      var rows = [];
+      for (var i = 0; i < flat.length; i++) { if (flat[i].n === name) rows.push(flat[i]); }
       rows.sort(function (a, b) { return a.s - b.s; });
+      if (rows.length && !window.QV_ALL_LOADED) {
+        window.QV_ALL_LOADED = true;
+        try { window.QV_FAV.loadAll(); } catch (e) {}
+      }
       return rows;
     },
     playSurah: function (name, s) {
