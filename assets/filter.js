@@ -225,7 +225,7 @@
       }).sort(function (a, b) { return b.c - a.c; });
       if (st.surah) recOpts = recOpts.filter(function (o) { return vmap[o.v][st.surah]; });
     } else {
-      recOpts = pl.map(function (r) { return { n: r.n, c: recCount(r), v: r.n, on: st.reciter === r.n }; });
+      recOpts = pl.map(function (r) { return { n: (r.d || r.n), c: recCount(r), v: r.n, on: st.reciter === r.n }; });
     }
     tree.appendChild(branch('reciter', 'القارئ', st.reciter, recOpts,
       function (v) { st.reciter = v; ui.br = null; render(); },
