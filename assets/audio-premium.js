@@ -19,6 +19,7 @@
     pause: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>',
     prev: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="17" y="5" width="2.4" height="14" rx="1.2"/><path d="M6 5.5v13L15 12z"/></svg>',
     next: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="4.6" y="5" width="2.4" height="14" rx="1.2"/><path d="M18 5.5v13L9 12z"/></svg>',
+    shuffle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l3.2 5M4 17h3l10-10h3M14 7h6M17 4l3 3-3 3M17 14l3 3-3 3"/></svg>',
     up: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>',
     back: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6l6 6-6 6"/></svg>',
     gear: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.7 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.7a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.3 9v.03A1.7 1.7 0 0 0 20.86 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
@@ -33,16 +34,20 @@
     chev: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>'
   };
 
+  var REPEAT_MODES = ['1', '2', '3', 'inf'];
+  var REPEAT_OLD = { off: '1', one: '2', all: 'inf' };
   function getRepeat() {
-    var v = 'off';
-    try { v = localStorage.getItem(REPEAT_KEY) || 'off'; } catch (e) {}
-    return ['off', 'one', 'all'].indexOf(v) >= 0 ? v : 'off';
+    var v = '1';
+    try { v = localStorage.getItem(REPEAT_KEY) || '1'; } catch (e) {}
+    if (REPEAT_OLD[v]) v = REPEAT_OLD[v];
+    return REPEAT_MODES.indexOf(v) >= 0 ? v : '1';
   }
   function setRepeat(v) {
     try { localStorage.setItem(REPEAT_KEY, v); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('qv-repeat-change', { detail: { mode: v } })); } catch (e) {}
   }
-  var REPEAT_LABEL = { off: 'بدون تكرار', one: 'تكرار التلاوة', all: 'تكرار القائمة' };
+  var REPEAT_LABEL = { '1': 'التكرار: مرة واحدة', '2': 'التكرار: مرتين', '3': 'التكرار: 3 مرات', inf: 'التكرار: بلا نهاية' };
+  var REPEAT_SHORT = { '1': '1', '2': '2', '3': '3', inf: '∞' };
 
   /* ---------- قائمة التلاوات: السابق والتالي لنفس الشيخ ---------- */
   function cards() { return [].slice.call(document.querySelectorAll('#lib .rcard')); }
@@ -64,8 +69,46 @@
   function cName(c) { if (!c) return ''; var t = c.querySelector('.rtitle'); return t ? t.textContent.trim() : ''; }
   function cSub(c) { if (!c) return ''; var t = c.querySelector('.rsub'); return t ? t.textContent.trim() : ''; }
   function playCard(c) { if (!c) return; var b = c.querySelector('.ap-play'); if (b) { try { b.click(); } catch (e) {} } }
-  function goPrev() { var n = neighbors(); if (n.prev) playCard(n.prev); }
-  function goNext() { var n = neighbors(); if (n.next) playCard(n.next); }
+  function goPrev() {
+    var n = neighbors();
+    if (n.prev) { playCard(n.prev); return; }
+    var r = reciterSurahStep(-1);
+    if (r) playReciterSurah(r);
+  }
+  function goNext() {
+    var n = neighbors();
+    if (n.next) { playCard(n.next); return; }
+    var r = reciterSurahStep(1);
+    if (r) playReciterSurah(r);
+  }
+  /* لو القايمة الظاهرة مفيهاش غير تلاوة واحدة للقارئ: نمشي على كل سوره بترتيب المصحف */
+  function reciterSurahStep(dir) {
+    if (!rec || !rec.n || !window.QV_LIB) return 0;
+    var rows = window.QV_LIB.surahsOf(rec.n);
+    if (rows.length < 2) return 0;
+    var cur = rec.s, i;
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].s === cur) {
+        var j = i + dir;
+        if (j < 0) j = rows.length - 1;
+        if (j >= rows.length) j = 0;
+        return rows[j].s;
+      }
+    }
+    return 0;
+  }
+  function playReciterSurah(s) {
+    if (!rec || !rec.n || !window.QV_LIB) return;
+    window.QV_LIB.playSurah(rec.n, s);
+  }
+  function playRandomSurah() {
+    if (!rec || !rec.n || !window.QV_LIB) return;
+    var rows = window.QV_LIB.surahsOf(rec.n);
+    if (rows.length < 2) return;
+    var pool = rows.filter(function (x) { return x.s !== rec.s; });
+    var pick = pool[Math.floor(Math.random() * pool.length)] || rows[0];
+    window.QV_LIB.playSurah(rec.n, pick.s);
+  }
 
   /* ---------- بيانات السورة (اسم لاتيني، عدد الآيات، مكية/مدنية) ---------- */
   function loadMeta(cb) {
@@ -127,7 +170,8 @@
             '<span class="qv-t qv-t-dur" dir="ltr">0:00</span>' +
           '</div>' +
           '<div class="qv-bar-ctrls">' +
-            '<button class="qv-cbtn qv-full-rep" type="button" aria-label="التكرار">' + IC.rep + '</button>' +
+            '<button class="qv-cbtn qv-full-rep" type="button" aria-label="التكرار: مرة واحدة" title="التكرار: مرة واحدة">' + IC.rep + '<span class="qv-rep-n" aria-hidden="true">1</span></button>' +
+            '<button class="qv-cbtn qv-full-sh" type="button" aria-label="تشغيل عشوائي من سور نفس القارئ" title="عشوائي">' + IC.shuffle + '</button>' +
             '<button class="qv-cbtn qv-full-prev" type="button" aria-label="التلاوة السابقة">' + IC.prev + '</button>' +
             '<button class="qv-cbtn qv-big qv-full-p" type="button" aria-label="تشغيل/إيقاف"></button>' +
             '<button class="qv-cbtn qv-full-next" type="button" aria-label="التلاوة التالية">' + IC.next + '</button>' +
@@ -191,10 +235,12 @@
     }
     mini.querySelector('.qv-mini-rate').addEventListener('click', bumpRate);
 
+    var shb = mini.querySelector('.qv-full-sh');
+    if (shb) shb.addEventListener('click', function () { playRandomSurah(); });
+
     ['.qv-mini-rep', '.qv-full-rep'].forEach(function (sel) {
       mini.querySelector(sel).addEventListener('click', function () {
-        var order = ['off', 'one', 'all'];
-        setRepeat(order[(order.indexOf(getRepeat()) + 1) % 3]);
+        setRepeat(REPEAT_MODES[(REPEAT_MODES.indexOf(getRepeat()) + 1) % REPEAT_MODES.length]);
         paintRepeat();
       });
     });
@@ -267,8 +313,12 @@
   function paintRepeat() {
     var m = getRepeat();
     var b1 = mini.querySelector('.qv-mini-rep'), b2 = mini.querySelector('.qv-full-rep');
-    if (b1) { b1.textContent = m === 'off' ? '↺' : (m === 'one' ? '1' : '∞'); b1.classList.toggle('on', m !== 'off'); b1.title = REPEAT_LABEL[m]; }
-    if (b2) { b2.innerHTML = m === 'one' ? IC.rep1 : IC.rep; b2.classList.toggle('on', m !== 'off'); b2.setAttribute('aria-label', REPEAT_LABEL[m]); b2.title = REPEAT_LABEL[m]; }
+    if (b1) { b1.textContent = REPEAT_SHORT[m]; b1.classList.toggle('on', m !== '1'); b1.title = REPEAT_LABEL[m]; b1.setAttribute('aria-label', REPEAT_LABEL[m]); }
+    if (b2) {
+      b2.innerHTML = IC.rep + '<span class="qv-rep-n" aria-hidden="true">' + REPEAT_SHORT[m] + '</span>';
+      b2.classList.toggle('on', m !== '1');
+      b2.setAttribute('aria-label', REPEAT_LABEL[m]); b2.title = REPEAT_LABEL[m];
+    }
   }
 
   function paintQueue() {

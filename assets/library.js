@@ -472,13 +472,20 @@ function qvSrc(x){
     au.addEventListener('pause', function () { if (playing === au) playing = null; setPlaying(false); });
     au.addEventListener('ended', function () {
       setPlaying(false); fill.style.width = '0'; setT(cur, 0);
-      var mode = 'off';
-      try { mode = localStorage.getItem('qv-repeat') || 'off'; } catch (e) {}
-      if (mode === 'one') {
-        try { au.currentTime = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); setPlaying(true); } catch (e) {}
-        return;
+      var mode = '1';
+      try { mode = localStorage.getItem('qv-repeat') || '1'; } catch (e) {}
+      if (mode === 'off') mode = '1'; else if (mode === 'one') mode = '2'; else if (mode === 'all') mode = 'inf';
+      if (mode !== '1') {
+        var want = mode === 'inf' ? Infinity : (mode === '2' ? 2 : (mode === '3' ? 3 : 1));
+        x._reps = x._reps || 1;
+        if (x._reps < want) {
+          x._reps += 1;
+          try { au.currentTime = 0; var pr = au.play(); if (pr && pr.catch) pr.catch(function () {}); setPlaying(true); } catch (e) {}
+          return;
+        }
+        x._reps = 1;
       }
-      advanceFrom(x.u, x.n, mode === 'all');
+      advanceFrom(x.u, x.n, false);
     });
     paintVol();
     return c;
@@ -656,6 +663,32 @@ function qvSrc(x){
     });
   }
   window.QV_FAV = { card: card, load: loadFlat, loadAll: loadAll, read: readFav, key: FAV_KEY };
+  /* واجهة للمشغّل: كل سور قارئ معيّن + تشغيل سورة منه (تستخدمها أزرار التالي/السابق/العشوائي) */
+  window.QV_LIB = {
+    surahsOf: function (name) {
+      var rows = (rec[name] || []).map(function (r) {
+        return { n: name, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5], rwr: r[6] || '' };
+      });
+      rows.sort(function (a, b) { return a.s - b.s; });
+      return rows;
+    },
+    playSurah: function (name, s) {
+      var rows = window.QV_LIB.surahsOf(name), x = null, i;
+      for (i = 0; i < rows.length; i++) { if (rows[i].s === s) { x = rows[i]; break; } }
+      if (!x) return false;
+      var ex = null, all = document.querySelectorAll('#lib .rcard');
+      for (i = 0; i < all.length; i++) { if (all[i].dataset.u === x.u) { ex = all[i]; break; } }
+      var host = ex;
+      if (!host) {
+        host = card(x);
+        host.style.cssText = 'position:fixed;left:-9999px;top:0;width:320px;';
+        document.body.appendChild(host);
+      }
+      var b = host.querySelector('.ap-play');
+      if (b) { b.click(); return true; }
+      return false;
+    }
+  };
   if (!hasHost) return;
   loadFlat().then(function (d) {
     surahNames = (d.quran.surahs || []).map(function (x) { return x.n; });
