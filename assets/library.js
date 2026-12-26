@@ -274,7 +274,7 @@ function qvSrc(x){
       head.appendChild(dl);
     }
     body.appendChild(head);
-    body.appendChild(el('p','rsub', x.n + ' · ' + (x.rw || 'غير مصنف') + ' · ' + (x.k || '—') + ' · ' + ((x.j && x.j.length) ? ('الجزء ' + fmt(x.j[0])) : '')));
+    body.appendChild(el('p','rsub', x.n + ' · ' + (x.rwr || x.rw || 'غير مصنف') + ' · ' + (x.k || '—') + ' · ' + ((x.j && x.j.length) ? ('الجزء ' + fmt(x.j[0])) : '')));
     var _rs = qvSrc(x);
     if (_rs) { var _q = el('p','rsrc'); _q.appendChild(document.createTextNode('المصدر: ')); var _a = document.createElement('a'); _a.href = _rs.u; _a.target = '_blank'; _a.rel = 'noopener nofollow'; _a.textContent = _rs.l; _q.appendChild(_a); body.appendChild(_q); }
     c.appendChild(body);
@@ -604,7 +604,7 @@ function qvSrc(x){
   }
   function addPart(rec) {
     Object.keys(rec).forEach(function (nm) {
-      rec[nm].forEach(function (r) { flat.push({ n: nm, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5] }); });
+      rec[nm].forEach(function (r) { flat.push({ n: nm, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5], rwr: r[6] || '' }); });
     });
   }
   function loadFlat() {
@@ -644,7 +644,7 @@ function qvSrc(x){
         list.forEach(function (rec) {
           Object.keys(rec).forEach(function (nm) {
             rec[nm].forEach(function (r) {
-              all.push({ n: nm, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5] });
+              all.push({ n: nm, s: r[0], rw: r[1] || '', k: r[2] || '', j: r[3] || [], u: r[4], b: r[5], rwr: r[6] || '' });
             });
           });
         });
