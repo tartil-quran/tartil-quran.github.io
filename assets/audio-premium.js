@@ -34,20 +34,21 @@
     chev: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>'
   };
 
-  var REPEAT_MODES = ['1', '2', '3', 'inf'];
+  var REPEAT_MODES = ['off', '2', '3', 'inf'];
   var REPEAT_OLD = { off: '1', one: '2', all: 'inf' };
   function getRepeat() {
-    var v = '1';
-    try { v = localStorage.getItem(REPEAT_KEY) || '1'; } catch (e) {}
-    if (REPEAT_OLD[v]) v = REPEAT_OLD[v];
-    return REPEAT_MODES.indexOf(v) >= 0 ? v : '1';
+    var v = 'off';
+    try { v = localStorage.getItem(REPEAT_KEY) || 'off'; } catch (e) {}
+    if (v === '1' || v === 'one') v = 'off';
+    if (v === 'all') v = 'inf';
+    return REPEAT_MODES.indexOf(v) >= 0 ? v : 'off';
   }
   function setRepeat(v) {
     try { localStorage.setItem(REPEAT_KEY, v); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('qv-repeat-change', { detail: { mode: v } })); } catch (e) {}
   }
-  var REPEAT_LABEL = { '1': 'التكرار: مرة واحدة', '2': 'التكرار: مرتين', '3': 'التكرار: 3 مرات', inf: 'التكرار: بلا نهاية' };
-  var REPEAT_SHORT = { '1': '1', '2': '2', '3': '3', inf: '∞' };
+  var REPEAT_LABEL = { off: 'بدون تكرار', '2': 'التكرار: مرتين', '3': 'التكرار: 3 مرات', inf: 'التكرار: بلا نهاية' };
+  var REPEAT_SHORT = { off: '↺', '2': '2', '3': '3', inf: '∞' };
 
   /* ---------- قائمة التلاوات: السابق والتالي لنفس الشيخ ---------- */
   function cards() { return [].slice.call(document.querySelectorAll('#lib .rcard')); }
@@ -112,6 +113,18 @@
     var m = currentMeta();
     if (!m.n) return;
     window.QV_LIB.playSurah(m.n, s);
+  }
+  function getShuffle() {
+    try { return localStorage.getItem('qv-shuffle') === '1'; } catch (e) { return false; }
+  }
+  function paintShuffle() {
+    var b = mini && mini.querySelector('.qv-full-sh');
+    if (!b) return;
+    var on = getShuffle();
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-label', on ? 'العشوائي مفعّل — بعد كل سورة هتشتغل سورة عشوائية' : 'تشغيل عشوائي: مطفي');
+    b.title = on ? 'العشوائي مفعّل' : 'العشوائي مطفي';
   }
   function playRandomSurah() {
     if (!window.QV_LIB) return;
@@ -250,7 +263,12 @@
     mini.querySelector('.qv-mini-rate').addEventListener('click', bumpRate);
 
     var shb = mini.querySelector('.qv-full-sh');
-    if (shb) shb.addEventListener('click', function () { playRandomSurah(); });
+    if (shb) shb.addEventListener('click', function () {
+      var on = !getShuffle();
+      try { localStorage.setItem('qv-shuffle', on ? '1' : '0'); } catch (e) {}
+      paintShuffle();
+      paintQueue();
+    });
 
     ['.qv-mini-rep', '.qv-full-rep'].forEach(function (sel) {
       mini.querySelector(sel).addEventListener('click', function () {
@@ -327,10 +345,10 @@
   function paintRepeat() {
     var m = getRepeat();
     var b1 = mini.querySelector('.qv-mini-rep'), b2 = mini.querySelector('.qv-full-rep');
-    if (b1) { b1.textContent = REPEAT_SHORT[m]; b1.classList.toggle('on', m !== '1'); b1.title = REPEAT_LABEL[m]; b1.setAttribute('aria-label', REPEAT_LABEL[m]); }
+    if (b1) { b1.textContent = m === 'off' ? '↺' : REPEAT_SHORT[m]; b1.classList.toggle('on', m !== 'off'); b1.title = REPEAT_LABEL[m]; b1.setAttribute('aria-label', REPEAT_LABEL[m]); }
     if (b2) {
-      b2.innerHTML = IC.rep + '<span class="qv-rep-n" aria-hidden="true">' + REPEAT_SHORT[m] + '</span>';
-      b2.classList.toggle('on', m !== '1');
+      b2.innerHTML = IC.rep + '<span class="qv-rep-n" aria-hidden="true">' + (m === 'off' ? '' : REPEAT_SHORT[m]) + '</span>';
+      b2.classList.toggle('on', m !== 'off');
       b2.setAttribute('aria-label', REPEAT_LABEL[m]); b2.title = REPEAT_LABEL[m];
     }
   }
@@ -352,7 +370,7 @@
     if (nextT) {
       nextT.textContent = n.next
         ? cName(n.next) + (n.next.dataset.n ? ' · ' + n.next.dataset.n : '')
-        : (fbNext ? (surahNames[fbNext.s - 1] || ('سورة ' + fbNext.s)) + (m.n ? ' · ' + m.n : '') : 'آخر تلاوة للشيخ في القائمة');
+        : (fbNext ? ('سورة ' + fbNext.s) + (m.n ? ' · ' + m.n : '') : 'آخر تلاوة للشيخ في القائمة');
     }
     if (go) go.disabled = !(n.next || fbNext);
     [['.qv-mini-prev', n.prev || fbPrev], ['.qv-full-prev', n.prev || fbPrev], ['.qv-mini-next', n.next || fbNext], ['.qv-full-next', n.next || fbNext]].forEach(function (p) {
@@ -653,6 +671,7 @@
     mini.querySelector('.qv-mini-rate').textContent = (rate === 1 ? '1' : String(rate)) + '×';
     abA = null; abB = null;
     paintRepeat();
+    paintShuffle();
     paintQueue();
     paintMeta();
     paint();

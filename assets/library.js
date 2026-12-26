@@ -475,7 +475,7 @@ function qvSrc(x){
       var mode = '1';
       try { mode = localStorage.getItem('qv-repeat') || '1'; } catch (e) {}
       if (mode === 'off') mode = '1'; else if (mode === 'one') mode = '2'; else if (mode === 'all') mode = 'inf';
-      if (mode !== '1') {
+      if (mode !== '1' && mode !== 'off') {
         var want = mode === 'inf' ? Infinity : (mode === '2' ? 2 : (mode === '3' ? 3 : 1));
         x._reps = x._reps || 1;
         if (x._reps < want) {
@@ -484,6 +484,15 @@ function qvSrc(x){
           return;
         }
         x._reps = 1;
+      }
+      var shuf = false;
+      try { shuf = localStorage.getItem('qv-shuffle') === '1'; } catch (e) {}
+      if (shuf && window.QV_LIB) {
+        var rows = window.QV_LIB.surahsOf(x.n).filter(function (r2) { return r2.s !== x.s; });
+        if (rows.length) {
+          window.QV_LIB.playSurah(x.n, rows[Math.floor(Math.random() * rows.length)].s);
+          return;
+        }
       }
       advanceFrom(x.u, x.n, false);
     });
