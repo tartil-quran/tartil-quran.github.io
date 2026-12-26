@@ -82,11 +82,21 @@
     if (r) playReciterSurah(r);
   }
   /* لو القايمة الظاهرة مفيهاش غير تلاوة واحدة للقارئ: نمشي على كل سوره بترتيب المصحف */
+  function currentMeta() {
+    var u = (audio && audio.src) || (rec && rec.u) || '';
+    var c = u ? cardFor(u) : null;
+    var nm = c ? c.dataset.n : (rec && rec.n);
+    var s = c ? parseInt(c.dataset.s, 10) : (rec && rec.s);
+    if (!nm && rec && rec.name) nm = rec.name;
+    return { n: nm, s: s };
+  }
   function reciterSurahStep(dir) {
-    if (!rec || !rec.n || !window.QV_LIB) return 0;
-    var rows = window.QV_LIB.surahsOf(rec.n);
+    if (!window.QV_LIB) return 0;
+    var m = currentMeta();
+    if (!m.n) return 0;
+    var rows = window.QV_LIB.surahsOf(m.n);
     if (rows.length < 2) return 0;
-    var cur = rec.s, i;
+    var cur = m.s, i;
     for (i = 0; i < rows.length; i++) {
       if (rows[i].s === cur) {
         var j = i + dir;
@@ -98,16 +108,20 @@
     return 0;
   }
   function playReciterSurah(s) {
-    if (!rec || !rec.n || !window.QV_LIB) return;
-    window.QV_LIB.playSurah(rec.n, s);
+    if (!window.QV_LIB) return;
+    var m = currentMeta();
+    if (!m.n) return;
+    window.QV_LIB.playSurah(m.n, s);
   }
   function playRandomSurah() {
-    if (!rec || !rec.n || !window.QV_LIB) return;
-    var rows = window.QV_LIB.surahsOf(rec.n);
+    if (!window.QV_LIB) return;
+    var m = currentMeta();
+    if (!m.n) return;
+    var rows = window.QV_LIB.surahsOf(m.n);
     if (rows.length < 2) return;
-    var pool = rows.filter(function (x) { return x.s !== rec.s; });
+    var pool = rows.filter(function (x) { return x.s !== m.s; });
     var pick = pool[Math.floor(Math.random() * pool.length)] || rows[0];
-    window.QV_LIB.playSurah(rec.n, pick.s);
+    window.QV_LIB.playSurah(m.n, pick.s);
   }
 
   /* ---------- بيانات السورة (اسم لاتيني، عدد الآيات، مكية/مدنية) ---------- */
