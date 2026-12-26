@@ -116,11 +116,13 @@ function qvSrc(x){
     out.sort(function (a, b) { return (a.v === '—') - (b.v === '—'); });
     return { items: out, total: pool.length };
   }
+  var GROUP_NAMES = { 'أئمة الحرم المكي': 1, 'أئمة المسجد النبوي': 1 };
   function label(key, v) {
     if (v == null) return 'الكل';
     if (v === '—') return 'غير مصنف';
     if (key === 'juz') return 'الجزء ' + fmt(v);
     if (key === 'surah') return surahNames[v - 1] || ('سورة ' + v);
+    if (key === 'reciter' && GROUP_NAMES[v]) return v + ' (مجموعة)';
     return v;
   }
 
