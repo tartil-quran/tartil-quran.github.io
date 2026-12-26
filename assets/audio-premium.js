@@ -366,8 +366,22 @@
     if (r) r.textContent = text;
   }
 
-  function openSheet() { var s = mini.querySelector('.qv-sheet'); if (s) s.classList.add('open'); paintSheet(); }
-  function closeSheet() { var s = mini.querySelector('.qv-sheet'); if (s) s.classList.remove('open'); }
+  function lockBody() {
+    if (window.QV_LOCK) { window.QV_LOCK.on(); return; }
+    if (window.__qvLock) return;
+    var y = window.scrollY || 0;
+    window.__qvLockY = y; document.body.style.top = (-y) + 'px';
+    document.body.classList.add('qv-lock'); window.__qvLock = 1;
+  }
+  function unlockBody() {
+    if (window.QV_LOCK) { window.QV_LOCK.off(); return; }
+    if (!window.__qvLock) return;
+    document.body.classList.remove('qv-lock'); document.body.style.top = '';
+    window.__qvLock = 0;
+    try { window.scrollTo(0, window.__qvLockY || 0); } catch (e) {}
+  }
+  function openSheet() { var s = mini.querySelector('.qv-sheet'); if (s) { s.classList.add('open'); lockBody(); } paintSheet(); }
+  function closeSheet() { var s = mini.querySelector('.qv-sheet'); if (s) s.classList.remove('open'); unlockBody(); }
 
   function paintSheet() {
     var sub = mini.querySelector('.qv-sheet-sub');

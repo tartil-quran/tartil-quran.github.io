@@ -1241,3 +1241,9 @@ body.qv-has-mini #library .qv-audio-workspace { padding-bottom: 150px; }
 .qv-cbtn .qv-rep-n{font-size:9px;line-height:1;margin-inline-start:2px;vertical-align:super;opacity:.95}
 .qv-full-rep,.qv-full-sh{position:relative}
 .qv-full-sh{margin-inline-start:2px}
+
+/* ===== قفل سكرول الصفحة مع القوايم ===== */
+body.qv-lock { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
+.sheet-in, .qv-sheet-panel { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.sheet-in *, .qv-sheet-panel * { overscroll-behavior: contain; }
+.sheet, .qv-sheet { overscroll-behavior: contain; }

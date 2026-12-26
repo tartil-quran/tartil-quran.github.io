@@ -129,8 +129,26 @@ function qvSrc(x){
   var LETTERS = ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
   function letterOf(n) { var c = (n || '').trim().charAt(0).replace(/[أإآٱ]/, 'أ').replace(/ة/, 'ه'); return LETTERS.indexOf(c) >= 0 ? c : '#'; }
 
+  /* قفل سكرول الصفحة اللي ورا القوايم — مشترك بين كل اللوحات */
+  function lockBody() {
+    if (window.__qvLock) return;
+    var y = window.scrollY || window.pageYOffset || 0;
+    window.__qvLockY = y;
+    document.body.style.top = (-y) + 'px';
+    document.body.classList.add('qv-lock');
+    window.__qvLock = 1;
+  }
+  function unlockBody() {
+    if (!window.__qvLock) return;
+    document.body.classList.remove('qv-lock');
+    document.body.style.top = '';
+    window.__qvLock = 0;
+    try { window.scrollTo(0, window.__qvLockY || 0); } catch (e) {}
+  }
+  window.QV_LOCK = { on: lockBody, off: unlockBody };
+
   var sheet = null;
-  function closeSheet() { if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet); sheet = null; document.body.classList.remove('sheet-open'); }
+  function closeSheet() { if (sheet && sheet.parentNode) sheet.parentNode.removeChild(sheet); sheet = null; document.body.classList.remove('sheet-open'); unlockBody(); }
   function openSheet(key, title, vals) {
     closeSheet();
     sheet = el('div', 'sheet');
@@ -141,26 +159,7 @@ function qvSrc(x){
     x.addEventListener('click', closeSheet);
     head.appendChild(x);
     inner.appendChild(head);
-    /* سحب لتحت يقفل الشيت */
-    (function () {
-      var sy = null, dy = 0;
-      inner.addEventListener('touchstart', function (e) {
-        if (e.touches.length !== 1) return;
-        sy = e.touches[0].clientY; dy = 0; inner.style.transition = 'none';
-      }, { passive: true });
-      inner.addEventListener('touchmove', function (e) {
-        if (sy === null) return;
-        dy = Math.max(0, e.touches[0].clientY - sy);
-        if (dy > 0) inner.style.transform = 'translateY(' + dy + 'px)';
-      }, { passive: true });
-      inner.addEventListener('touchend', function () {
-        if (sy === null) return;
-        inner.style.transition = 'transform .18s ease';
-        inner.style.transform = '';
-        if (dy > 90) closeSheet();
-        sy = null; dy = 0;
-      });
-    })();
+
 
     if (key === 'reciter') {
       var sb = el('div', 'sheet-search');
@@ -224,6 +223,7 @@ function qvSrc(x){
     sheet.appendChild(inner);
     document.body.appendChild(sheet);
     document.body.classList.add('sheet-open');
+    lockBody();
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
 
