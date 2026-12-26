@@ -339,13 +339,23 @@
     var n = neighbors();
     var nextT = mini.querySelector('.qv-q-t');
     var go = mini.querySelector('.qv-q-go');
+    /* لو مفيش جار في القايمة الظاهرة: نشوف هل القارئ عنده سور تانية في المكتبة */
+    var m = currentMeta();
+    var fullRows = (m.n && window.QV_LIB) ? window.QV_LIB.surahsOf(m.n) : [];
+    var hasFull = fullRows.length > 1;
+    var fbNext = null, fbPrev = null;
+    if (!n.next && hasFull) {
+      for (var i = 0; i < fullRows.length; i++) {
+        if (fullRows[i].s === m.s) { fbNext = fullRows[(i + 1) % fullRows.length]; fbPrev = fullRows[(i - 1 + fullRows.length) % fullRows.length]; break; }
+      }
+    }
     if (nextT) {
       nextT.textContent = n.next
         ? cName(n.next) + (n.next.dataset.n ? ' · ' + n.next.dataset.n : '')
-        : 'آخر تلاوة للشيخ في القائمة';
+        : (fbNext ? (surahNames[fbNext.s - 1] || ('سورة ' + fbNext.s)) + (m.n ? ' · ' + m.n : '') : 'آخر تلاوة للشيخ في القائمة');
     }
-    if (go) go.disabled = !n.next;
-    [['.qv-mini-prev', n.prev], ['.qv-full-prev', n.prev], ['.qv-mini-next', n.next], ['.qv-full-next', n.next]].forEach(function (p) {
+    if (go) go.disabled = !(n.next || fbNext);
+    [['.qv-mini-prev', n.prev || fbPrev], ['.qv-full-prev', n.prev || fbPrev], ['.qv-mini-next', n.next || fbNext], ['.qv-full-next', n.next || fbNext]].forEach(function (p) {
       var b = mini.querySelector(p[0]);
       if (b) b.disabled = !p[1];
     });
