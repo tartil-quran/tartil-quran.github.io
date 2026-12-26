@@ -66,7 +66,9 @@
     loading = true;
     panel.innerHTML = '<div class="qv-panel-load">جارٍ التحميل…</div>';
     fetch('/data/filter.json?v=' + (window.QV_V && QV_V.filter || '')).then(function (r) { return r.json(); }).then(function (d) {
-      data = d; loading = false; cb();
+      data = d; loading = false;
+      try { (d.quran.reciters || []).forEach(function (r) { if (r.d && r.d !== r.n) REC_DISP[r.n] = r.d; }); } catch (e) {}
+      cb();
     }).catch(function () {
       loading = false;
       panel.innerHTML = '<div class="qv-panel-load">تعذّر تحميل الفلتر. جرّب تحديث الصفحة.</div>';
@@ -74,6 +76,8 @@
   }
 
   /* ---------- الحساب ---------- */
+  var REC_DISP = {};
+  function dispRec(v) { return (v && REC_DISP[v]) ? REC_DISP[v] : v; }
   function pool() {
     var q = data.quran;
     return q.reciters.filter(function (r) {
@@ -110,7 +114,8 @@
     var head = el('button', 'qv-brh');
     head.type = 'button';
     head.appendChild(el('span', 'qv-brn', title));
-    head.appendChild(el('span', 'qv-brv' + (value ? ' on' : ''), value || (ALL_LABEL[title] || 'كل')));
+    head.appendChild(el('span', 'qv-brv' + (value ? ' on' : ''),
+      (k === 'reciter' ? dispRec(value) : value) || (ALL_LABEL[title] || 'كل')));
     var avail = opts.filter(function (o) { return (o.c || 0) > 0; }).length || opts.length;
     head.appendChild(el('span', 'qv-brc', fmt(avail)));
     if (value) {
