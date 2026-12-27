@@ -1060,7 +1060,7 @@ function dataStatusHTML() {
 }
 
 function viewHome() {
-  const hist = load(LS.hist, []);
+  const hist = histClean();
   const last = hist[0];
   const active = activeCount();
   return `
@@ -1096,7 +1096,7 @@ function viewHome() {
 
   ${dataStatusHTML()}
   ${hist.length ? `<div class="sec"><h3>آخر ما سمعت</h3><span class="more">${hist.length} تلاوة</span></div>
-  <div id="histList">${hist.slice(0, 5).map((h, i) => rowHTML({ n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }, 'hist' + i, false)).join('')}</div>` : ''}
+  <div id="histList">${hist.slice(0, 5).map((h, i) => rowHTML({ n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }, 'hist' + i)).join('')}</div>` : ''}
 
   <div class="sec"><h3>أكثر القرّاء تلاوة</h3><span class="more" data-go="reciters">كل القرّاء<svg class="ic"><use href="#i-chev"/></svg></span></div>
   <div id="topReciters">${topReciters(4).map(r => reciterRowHTML(r)).join('')}</div>
@@ -1181,7 +1181,7 @@ function viewReciters() {
 
 function viewLibrary() {
   const favs = load(LS.fav, []);
-  const hist = load(LS.hist, []);
+  const hist = histClean();
   return `<div class="lhead"><div class="t"><h2>مكتبتي</h2><div class="s">${favs.length} محفوظة · ${hist.length} في السجل</div></div></div>
   <div class="sec" style="margin-top:6px"><h3>المحفوظات</h3></div>
   ${favs.length ? favs.map((f, i) => rowHTML({ n: f.n, r: [f.s, f.rw, f.k, [], f.u, f.sz, f.x] }, 'fav' + i)).join('') : '<div class="empty">مفيش تلاوات محفوظة لسه.<br>دوس علامة الحفظ في المشغل عشان ترجع لها بسرعة.</div>'}
@@ -1520,10 +1520,10 @@ function wire() {
   const cur = S.view.name;
   if (cur === 'results') { const c = collectCached(S.limit); c.items.forEach((it, i) => keys['x' + i] = it); }
   if (cur === 'reciter') { reciterList(S.view.params.name).slice(0, S.limit).forEach((r, i) => keys['r' + i] = { n: S.view.params.name, r }); }
-  if (cur === 'home') { load(LS.hist, []).slice(0, 5).forEach((h, i) => keys['hist' + i] = { n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }); }
+  if (cur === 'home') { histClean().slice(0, 5).forEach((h, i) => keys['hist' + i] = { n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }); }
   if (cur === 'library') {
     load(LS.fav, []).forEach((f, i) => keys['fav' + i] = { n: f.n, r: [f.s, f.rw, f.k, [], f.u, f.sz, f.x] });
-    load(LS.hist, []).slice(0, 20).forEach((h, i) => keys['hist' + i] = { n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] });
+    histClean().slice(0, 20).forEach((h, i) => keys['hist' + i] = { n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] });
   }
   window.__keys = keys;
   v.querySelectorAll('[data-play]').forEach(b => b.onclick = e => {
@@ -1547,7 +1547,7 @@ function wire() {
   });
 
   const pl = v.querySelector('[data-play-last]');
-  if (pl) pl.onclick = () => { const h = load(LS.hist, [])[0]; if (h) { playQueue([{ n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }], 0); openPlayer(); } };
+  if (pl) pl.onclick = () => { const h = histClean()[0]; if (h) { playQueue([{ n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }], 0); openPlayer(); } };
   const pr = v.querySelector('[data-play-reciter]');
   if (pr) pr.onclick = () => {
     const name = S.view.params.name;
@@ -1670,8 +1670,9 @@ async function offlineSetFor(name) {
   if (!list.length) return null;
   const out = [];
   for (const m of list) {
-    const u = await DL.urlFor(m.u);
-    out.push({ n: m.n, u: m.u, r: [m.s, m.rw, m.k, [], u, m.sz, ''] });
+    /* keep the real url in the queue: loadTrack swaps in the local file itself,
+       and history / source / download state stay correct */
+    out.push({ n: m.n, u: m.u, r: [m.s, m.rw, m.k, [], m.u, m.sz, ''] });
   }
   return out;
 }
@@ -1803,10 +1804,34 @@ function syncMini() {
   $('#miniPlay').innerHTML = `<svg class="ic"><use href="${P.playing ? '#i-pause' : '#i-play'}"/></svg>`;
   requestAnimationFrame(() => m.classList.add('on'));
 }
+/* one row per recitation: same sheikh + surah + riwayah + kind never repeats,
+   and an old entry that lost its url gets it back from the live library */
+function histKeyOf(h) { return (h.n || '') + '|' + h.s + '|' + (h.rw || '') + '|' + (h.k || ''); }
+function histClean() {
+  const raw = load(LS.hist, []);
+  const seen = new Set(), out = [];
+  let changed = false;
+  for (const h of raw) {
+    if (!h || !h.s) { changed = true; continue; }
+    let u = h.u || '';
+    if (!u || u.indexOf('blob:') === 0) {
+      const list = S.byName.get(h.n) || [];
+      const m = list.find(r => r[0] === h.s && (r[1] || '') === (h.rw || '') && (r[2] || '') === (h.k || '')) || list.find(r => r[0] === h.s);
+      u = m ? m[4] : '';
+      changed = true;
+    }
+    const rec = { n: h.n, s: h.s, rw: h.rw, k: h.k, u: u, sz: h.sz, x: h.x };
+    const k = histKeyOf(rec);
+    if (seen.has(k)) { changed = true; continue; }
+    seen.add(k);
+    out.push(rec);
+  }
+  if (changed) store(LS.hist, out);
+  return out;
+}
 function pushHistory(item) {
-  const h = load(LS.hist, []);
   const rec = { n: item.n, s: item.r[0], rw: item.r[1], k: item.r[2], u: item.r[4], sz: item.r[5], x: item.r[6] };
-  const next = [rec].concat(h.filter(x => x.u !== rec.u)).slice(0, 30);
+  const next = [rec].concat(load(LS.hist, []).filter(x => histKeyOf(x) !== histKeyOf(rec))).slice(0, 30);
   store(LS.hist, next);
 }
 function toggleFav(rec) {
