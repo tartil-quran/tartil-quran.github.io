@@ -2203,6 +2203,30 @@ const UP = {
     finally { UP.busy = false; }
   }
 };
+/* ---------- external links: داخل التطبيق بتتفتح في متصفح الجهاز ---------- */
+function openExternal(url) {
+  try {
+    if (window.TartilApp && typeof window.TartilApp.openExternal === 'function') { window.TartilApp.openExternal(url); return true; }
+  } catch (e) {}
+  return false;
+}
+document.addEventListener('click', e => {
+  if (!UP.installed()) return;                       /* في المتصفح: سلوك عادي */
+  const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  if (!/^https?:/i.test(href)) return;               /* روابط داخلية (#/...) مالهاش دعوة */
+  if (href.indexOf('appassets.androidplatform.net') >= 0) return;
+  e.preventDefault(); e.stopPropagation();
+  if (!openExternal(href)) { try { location.href = href; } catch (er) {} }
+}, true);
+try {
+  window.open = function (u) {
+    if (u && /^https?:/i.test(String(u))) { if (!openExternal(String(u))) { try { location.href = String(u); } catch (e) {} } }
+    return null;
+  };
+} catch (e) {}
+
 window.TARTIL_UP = UP;
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') UP.check(); });
 window.addEventListener('pageshow', () => UP.check());
