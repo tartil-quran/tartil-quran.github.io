@@ -1962,6 +1962,10 @@ const DL = {
       this.cLoad();
       await this.restore();
       (await this.all()).forEach(m => this.metas.set(m.u, m));
+      for (const m of Array.from(this.metas.values())) {
+        const b = await this.get(m.u);
+        if (!b || !b.size || (m.sz && b.size !== m.sz)) { await this.del(m.u); this.metas.delete(m.u); }
+      }
     } catch (e) { console.warn('offline store', e); }
   },
   migrateOld() {
@@ -1996,6 +2000,21 @@ const DL = {
   }
 };
 
+async function dlCheckBlob(blob, total) {
+  const sz = blob ? blob.size : 0;
+  if (!sz) return 'الملف نزل فاضي (0 بايت)';
+  if (total && sz < total) return 'الملف ناقص: ' + bytes(sz) + ' من ' + bytes(total);
+  if (sz < 8192) return 'الملف صغير جدًا (' + bytes(sz) + ') — غالبًا رد خطأ من المصدر';
+  try {
+    const head = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    const ascii = String.fromCharCode.apply(null, Array.from(head.slice(0, 4)));
+    const audio = ascii === 'ID3' || ascii === 'OggS' || ascii === 'RIFF' || ascii === 'fLaC' ||
+      (head[0] === 0xFF && (head[1] & 0xE0) === 0xE0) || ascii === 'ftyp' ||
+      (ascii[0] === 0x1A && ascii[1] === 0x45);
+    if (!audio) return 'الرد مش ملف صوت — المصدر رجّع صفحة خطأ';
+  } catch (e) {}
+  return '';
+}
 async function dlOne(it) {
   const u = it.u;
   const ac = new AbortController(); DL.ctrl[u] = ac;
@@ -2028,8 +2047,23 @@ async function dlOne(it) {
   } else {
     blob = await res.blob();
   }
+  const bad = await dlCheckBlob(blob, total);
+  if (bad) {
+    await DL.partsDel(u);
+    delete DL.prog[u]; delete DL.recv[u]; delete DL.tot[u];
+    DL.status[u] = 'fail';
+    paintDl(); paintFloat();
+    throw new Error(bad);
+  }
   const meta = { u: u, n: it.n || '', s: it.s || 0, rw: it.rw || '', k: it.k || '', sz: blob.size, at: Date.now() };
   await DL.put(meta, blob);
+  const saved = await DL.get(u);
+  if (!saved || !saved.size || saved.size !== blob.size) {
+    await DL.del(u);
+    delete DL.prog[u]; DL.status[u] = 'fail';
+    paintDl(); paintFloat();
+    throw new Error('الملف ما اتخزنش صح');
+  }
   await DL.partsDel(u);
   DL.metas.set(u, meta);
   delete DL.prog[u]; delete DL.recv[u]; delete DL.tot[u];
