@@ -1727,15 +1727,16 @@ function paintPlayer() {
   rp.innerHTML = `<svg class="ic"><use href="${P.repeat === 'one' ? '#i-repeat1' : '#i-repeat'}"/></svg>`;
   $('#plSpeed').innerHTML = SPEEDS.map(s => `<button data-sp="${s}" class="${s === P.speed ? 'on' : ''}" type="button">×${s === 1 ? '1.0' : s}</button>`).join('');
   $('#plSpeed').querySelectorAll('[data-sp]').forEach(b => b.onclick = () => { P.speed = +b.dataset.sp; audio.playbackRate = P.speed; paintPlayer(); });
-  const w2 = isW2Q(r[4]);
+  const srcU = item.u || r[4];
+  const w2 = isW2Q(srcU);
   const src = $('#plSrc');
-  const sInfo = srcOf(r[4]);
+  const sInfo = srcOf(srcU);
   src.innerHTML = (sInfo ? `المصدر: <a href="${esc(sInfo.u)}" target="_blank" rel="noopener nofollow">${esc(sInfo.l)}</a>` : '')
-    + (w2 ? ' <span class="w2no">· بث فقط: Way2Quran مش بيسمح بالتنزيل ولا التشغيل أوفلاين</span>' : '');
+    + (!canDL(srcU) ? ' <span class="w2no">· المصدر لا يسمح بالتحميل</span>' : '');
   const dl = $('#plDl');
-  if (!canDL(r[4])) dl.hidden = true; else { dl.hidden = false; dl.href = r[4]; }
+  if (!canDL(srcU)) dl.hidden = true; else { dl.hidden = false; dl.href = srcU; }
   const favs = load(LS.fav, []);
-  const isFav = favs.some(f => f.u === r[4]);
+  const isFav = favs.some(f => f.u === srcU);
   $('#plFav').innerHTML = `<svg class="ic"><use href="${isFav ? '#i-mark-on' : '#i-mark'}"/></svg>`;
   $('#plFav').style.color = isFav ? 'var(--gold)' : '';
   updateProgress();
@@ -2200,7 +2201,7 @@ function paintDl() {
     const live = ds === 'run' || ds === 'wait';
     return `<div class="dlrowwrap">
       <button class="opt dlrow ${on ? 'on' : ''} ${ok ? '' : 'off'} ${ds === 'fail' ? 'fail' : ''}" ${ok ? `data-dlsel="${esc(i.u)}"` : `data-dlretry=""`} type="button" ${ok ? '' : 'disabled'}>
-        <span class="t">سورة ${esc(surahName(i.s))}<span class="dls">${esc(rwLabel(i.rw))} · ${bytes(i.sz)}</span>${bar}</span>
+        <span class="t">سورة ${esc(surahName(i.s))}<span class="dls">${esc(rwLabel(i.rw))} · ${bytes(i.sz)} · ${esc(dlSource(i.u) || '')}</span>${bar}</span>
         <span class="c">${stat}</span>
       </button>
       ${live ? `<button class="dlx" data-dlcancel="${esc(i.u)}" type="button" aria-label="إلغاء التنزيل"><svg class="ic"><use href="#i-x"/></svg></button>` : ''}
@@ -2278,7 +2279,7 @@ function dlRowOf(e) {
   return `<div class="row dqi">
     <div class="n">${e.s}</div>
     <div class="info"><div class="h">سورة ${esc(surahName(e.s))}</div>
-      <div class="s">${e.rw ? esc(e.rw) + ' · ' : ''}${esc(kindLabel(e.k))} · ${dlStCell(e)}</div></div>
+      <div class="s">${e.rw ? esc(e.rw) + ' · ' : ''}${esc(kindLabel(e.k))} · ${esc(dlSource(e.u) || '')} · ${dlStCell(e)}</div></div>
     <div class="end">${acts}</div></div>`;
 }
 function viewOffline() {
