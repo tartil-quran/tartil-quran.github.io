@@ -156,3 +156,19 @@
 
   /* 2) الرجوع خطوة بخطوة: من غير أي اعتراض للتاريخ ولا تحويل للرئيسية */
 })();
+
+/* 3) تتبع ضغطات تحميل تطبيق الأندرويد — GA4 مابيتتبعش ملفات .apk لوحده */
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href*="tartil.apk"]') : null;
+  if (!a) return;
+  try {
+    if (typeof gtag === 'function') {
+      gtag('event', 'apk_download', {
+        app: 'web',
+        link_url: a.href,
+        link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) || (a.getAttribute('aria-label') || 'APK'),
+        placement: a.closest('.qv-drawer') ? 'drawer' : (a.closest('.qv-header') ? 'header' : 'footer')
+      });
+    }
+  } catch (x) {}
+}, true);
