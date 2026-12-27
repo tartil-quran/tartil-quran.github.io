@@ -444,6 +444,26 @@ a.facet{text-decoration:none;color:inherit}
 .nondl{color:#C9A87C}
 .dlrow .dlno{font-size:10px;color:#9FB3A8}
 
+/* ---------- confirm dialog ---------- */
+.cfw{position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:rgba(4,9,7,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .18s}
+.cfw.on{opacity:1}
+.cf{width:100%;max-width:330px;border-radius:20px;background:linear-gradient(168deg,#172A21,#0D1913);
+  border:1px solid rgba(214,179,108,.3);box-shadow:0 18px 50px rgba(0,0,0,.6);padding:18px 18px 14px;
+  transform:translateY(10px) scale(.98);transition:transform .18s ease}
+.cfw.on .cf{transform:none}
+.cf .cft{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:500;color:#F2EDDD}
+.cf .cft .ic{width:19px;height:19px;color:var(--danger)}
+.cf .cfm{margin-top:11px;font-size:13.5px;line-height:1.85;color:#CFC8B6}
+.cf .cfm b{color:#F6F1E2;font-weight:500}
+.cf .cfm .sz{color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cf .cfw2{margin-top:7px;font-size:11.5px;color:#8B9C93}
+.cf .cfa{display:flex;gap:9px;margin-top:16px}
+.cf .cfa button{flex:1;height:44px;border-radius:14px;font-size:13.5px;font-weight:500}
+.cf .cfa .no{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#E9E3D4}
+.cf .cfa .yes{background:rgba(226,160,160,.16);border:1px solid rgba(226,160,160,.45);color:#F2BBBB}
+.cf .cfa .yes:active{background:rgba(226,160,160,.28)}
+
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-87YTJ8MNTX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-87YTJ8MNTX",{send_page_view:false});</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-180.png"><meta name="theme-color" content="#0B1512">
 </head>
@@ -655,6 +675,46 @@ function srcTagHTML(u) {
 function siteUrl(name, surah) {
   return 'https://tartil-quran.github.io/?reciter=' + encodeURIComponent(name || '') + '&surah=' + (surah || 1);
 }
+/* ---------- confirm dialog (destructive actions) ---------- */
+function askConfirm(o) {
+  return new Promise(res => {
+    const host = document.querySelector('.app') || document.body;
+    const wrap = document.createElement('div');
+    wrap.className = 'cfw';
+    wrap.setAttribute('role', 'dialog');
+    wrap.setAttribute('aria-modal', 'true');
+    wrap.innerHTML = `<div class="cf">
+      <div class="cft"><svg class="ic"><use href="#i-x"/></svg><span>${esc(o.title || 'تأكيد الحذف')}</span></div>
+      <div class="cfm">${o.html || esc(o.msg || '')}</div>
+      <div class="cfa">
+        <button class="no" type="button">إلغاء</button>
+        <button class="yes" type="button">${esc(o.ok || 'حذف')}</button>
+      </div></div>`;
+    host.appendChild(wrap);
+    requestAnimationFrame(() => wrap.classList.add('on'));
+    let done = false;
+    const close = v => {
+      if (done) return; done = true;
+      wrap.classList.remove('on');
+      document.removeEventListener('keydown', onKey, true);
+      setTimeout(() => wrap.remove(), 200);
+      res(v);
+    };
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(false); } };
+    document.addEventListener('keydown', onKey, true);
+    wrap.querySelector('.no').onclick = () => close(false);
+    wrap.querySelector('.yes').onclick = () => close(true);
+    wrap.addEventListener('click', e => { if (e.target === wrap) close(false); });
+    setTimeout(() => { const b = wrap.querySelector('.no'); if (b) b.focus(); }, 40);
+  });
+}
+function dlPick(filter) {
+  const list = Array.from(DL.metas.values()).filter(filter);
+  return { c: list.length, sz: list.reduce((a, m) => a + (+m.sz || 0), 0), list: list };
+}
+function dlSum(c, sz) { return `<b>${fmt(c)} تلاوة</b>${sz ? ` <span class="sz">· ${bytes(sz)}</span>` : ''}`; }
+const DL_WARN = '<div class="cfw2">مش هينفع ترجعهم بعد كده — هتحتاج تنزّلهم تاني.</div>';
+
 let toastT = 0;
 function toast(msg) {
   let el = document.getElementById('toast');
@@ -1476,12 +1536,28 @@ function wire() {
   v.querySelectorAll('[data-dlrecdel]').forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const n = b.dataset.dlrecdel;
+    const g = dlPick(m => m.n === n);
+    if (!g.c) return;
+    const ok = await askConfirm({
+      title: 'حذف تحميلات الشيخ',
+      html: `هتحذف ${dlSum(g.c, g.sz)} لـ<b>${esc(n)}</b> من التحميلات؟${DL_WARN}`,
+      ok: 'حذف'
+    });
+    if (!ok) return;
     for (const m of Array.from(DL.metas.values())) if (m.n === n) await DL.del(m.u);
     render(); toast('اتمسحت تلاوات ' + n);
   });
   v.querySelectorAll('[data-dlrwdel]').forEach(b => b.onclick = async e => {
     e.stopPropagation();
     const [n, rw] = b.dataset.dlrwdel.split('|');
+    const g = dlPick(m => m.n === n && (m.rw || 'روايات متعددة') === rw);
+    if (!g.c) return;
+    const ok = await askConfirm({
+      title: 'حذف رواية كاملة',
+      html: `هتحذف ${dlSum(g.c, g.sz)} لـ<b>${esc(rw)}</b> من تحميلات <b>${esc(n)}</b>؟${DL_WARN}`,
+      ok: 'حذف'
+    });
+    if (!ok) return;
     for (const m of Array.from(DL.metas.values())) if (m.n === n && (m.rw || 'روايات متعددة') === rw) await DL.del(m.u);
     render(); toast('اتمسح تصنيف ' + rw);
   });
@@ -1502,13 +1578,33 @@ function wire() {
   });
   v.querySelectorAll('[data-dldel]').forEach(b => b.onclick = async e => {
     e.stopPropagation();
-    await DL.del(b.dataset.dldel);
-    render();
+    const u = b.dataset.dldel;
+    const m = DL.metas.get(u);
+    const ttl = m ? `سورة ${surahName(m.s)}` : 'التلاوة';
+    const sub = m ? [m.n, m.rw].filter(Boolean).join(' · ') : '';
+    const ok = await askConfirm({
+      title: 'حذف التلاوة',
+      html: `هتحذف تلاوة <b>${esc(ttl)}</b>${sub ? ` — ${esc(sub)}` : ''}${m && m.sz ? ` <span class="sz">· ${bytes(m.sz)}</span>` : ''}؟${DL_WARN}`,
+      ok: 'حذف'
+    });
+    if (!ok) return;
+    await DL.del(u);
+    render(); toast('اتمسحت التلاوة');
   });
   const dlf = $('#dlFloat');
   if (dlf) dlf.onclick = () => go('offline');
   const dlc = $('#dlClear');
-  if (dlc) dlc.onclick = async () => { await DL.clearAll(); render(); toast('اتمسحت كل التلاوات المحمّلة'); };
+  if (dlc) dlc.onclick = async () => {
+    const g = dlPick(() => true);
+    if (!g.c) return;
+    const ok = await askConfirm({
+      title: 'حذف كل التحميلات',
+      html: `هتحذف كل التلاوات المحمّلة على الجهاز: ${dlSum(g.c, g.sz)}؟${DL_WARN}`,
+      ok: 'حذف الكل'
+    });
+    if (!ok) return;
+    await DL.clearAll(); render(); toast('اتمسحت كل التلاوات المحمّلة');
+  };
   const fbr3 = $('#filterBtnR3'); if (fbr3) fbr3.onclick = () => openSheet('main');
 
   const rq = $('#rq');
@@ -1926,6 +2022,7 @@ function bytes(n) {
   n = +n || 0;
   if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' جيجا';
   if (n >= 1048576) return (n / 1048576).toFixed(1) + ' ميجا';
+  if (n <= 0) return '0 كيلو';
   return Math.max(1, Math.round(n / 1024)) + ' كيلو';
 }
 const DL = {
@@ -2319,7 +2416,7 @@ function paintDl() {
   const doneNow = Math.min(DL.qTotal, DL.qDone + (curU ? 1 : 0));
   foot.innerHTML = (DL.qTotal ? `<div class="dlsum"><span>${running ? `بيتنزّل ${doneNow} من ${DL.qTotal} · ${curU ? dlAmt(curU) : pctAll + '%'}` : `خلص ${DL.qDone} من ${DL.qTotal}${DL.failed.length ? ' · ' + DL.failed.length + ' فشلوا' : ''}`}</span>
     <span class="dlp wide ${running && curU && !(DL.tot[curU] || 0) ? 'ind' : ''}"><i style="width:${Math.max(3, pctAll)}%"></i></span></div>` : '')
-    + `<button class="apply" id="dlGo" type="button" ${running || !selItems.length ? 'disabled' : ''}>${running ? 'بيحمّل…' : `تحميل المحدد · ${selItems.length} تلاوة · ${bytes(selSize)}`}</button>`;
+    + `<button class="apply" id="dlGo" type="button" ${running || !selItems.length ? 'disabled' : ''}>${running ? 'بيحمّل…' : (selItems.length ? `تحميل المحدد · ${fmt(selItems.length)} تلاوة · ${bytes(selSize)}` : 'تحميل المحدد · 0 تلاوة')}</button>`;
   body.querySelectorAll('[data-dlretry]').forEach(b => b.onclick = () => {
     const u = b.dataset.dlretry; const it = items.find(x => x.u === u);
     if (it) dlQueue([it]);
@@ -2333,7 +2430,17 @@ function paintDl() {
   body.querySelectorAll('[data-dlrwsel]').forEach(b => b.onclick = () => { S.sheet.rwSel = b.dataset.dlrwsel || null; sel.clear(); paintDl(); });
   const all = $('#dlAll'); if (all) all.onclick = () => { scoped.forEach(i => { if (!DL.metas.has(i.u)) sel.add(i.u); }); paintDl(); };
   const none = $('#dlNone'); if (none) none.onclick = () => { sel.clear(); paintDl(); };
-  const delAll = $('#dlDelAll'); if (delAll) delAll.onclick = async () => { await DL.clearAll(); S.sheet.sel.clear(); paintDl(); toast('اتمسحت التلاوات المحمّلة'); };
+  const delAll = $('#dlDelAll'); if (delAll) delAll.onclick = async () => {
+    const g = dlPick(() => true);
+    if (!g.c) return;
+    const ok = await askConfirm({
+      title: 'حذف المحمّل كله',
+      html: `هتحذف كل التلاوات المحمّلة على الجهاز: ${dlSum(g.c, g.sz)}؟${DL_WARN}`,
+      ok: 'حذف الكل'
+    });
+    if (!ok) return;
+    await DL.clearAll(); S.sheet.sel.clear(); paintDl(); toast('اتمسحت التلاوات المحمّلة');
+  };
   const go = $('#dlGo'); if (go) go.onclick = () => { selItems.forEach(it => DL.uncancel(it.u)); dlQueue(selItems); paintDl(); };
 }
 
