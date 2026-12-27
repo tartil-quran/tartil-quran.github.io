@@ -389,6 +389,20 @@ a.facet{text-decoration:none;color:inherit}
 .dlfloat-rail{position:absolute;left:0;right:0;bottom:0;height:2.5px;background:rgba(255,255,255,.09);overflow:hidden}
 .dlfloat-rail i{display:block;height:100%;background:var(--gold);transition:width .25s}
 
+.rst{display:none}
+.rst.on{display:block;font-size:9.5px;line-height:1.5;color:#9DB3A7;margin-top:3px}
+.rst.on b{color:var(--gold);font-weight:600}
+.rst.on.fail{color:#E2A0A0}
+.rst .rp{display:block;height:2px;border-radius:1px;background:rgba(255,255,255,.1);margin-top:3px;overflow:hidden}
+.rst .rp i{display:block;height:100%;background:var(--gold)}
+.btn-dark.wide{width:100%;margin-top:8px;height:38px;gap:7px;font-size:12px;color:#EDE7D6;border-radius:12px}
+.dlwhy{margin-top:9px;font-size:10.5px;line-height:1.6;color:#C8B68C;background:rgba(214,179,108,.07);border:1px solid rgba(214,179,108,.18);border-radius:10px;padding:7px 10px;text-align:center}
+
+.dlrws{display:flex;gap:6px;overflow-x:auto;margin-top:9px;scrollbar-width:none}
+.dlrws::-webkit-scrollbar{display:none}
+.dlrws .chip{white-space:nowrap;font-size:10.5px}
+.dlrws .chip.on{background:rgba(214,179,108,.18);color:var(--gold);border-color:rgba(214,179,108,.5)}
+
 </style>
 </head>
 <body>
@@ -402,6 +416,7 @@ a.facet{text-decoration:none;color:inherit}
 <symbol id="i-repeat1" viewBox="0 0 24 24"><path d="M6.5 7.5h11a2.5 2.5 0 0 1 2.5 2.5v1M17.5 16.5h-11A2.5 2.5 0 0 1 4 14v-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.5 4.8 18.4 7.5l-2.9 2.7M8.5 13.8 5.6 16.5l2.9 2.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12" y="15" font-size="8" font-weight="700" fill="currentColor" text-anchor="middle">1</text></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="7" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="17" r="2.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M14 5.5 7.5 12 14 18.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -914,6 +929,7 @@ function hashFor() {
 const FILTER_FRESH = { home: 1, surahs: 1, juz: 1, riwayat: 1, reciters: 1, library: 1, dash: 1, offline: 1 };
 function resetFilter() { S.filter = { reciter: null, riwayah: null, kind: null, juz: null, surah: null }; }
 function go(name, params = {}, push = true) {
+  S.dlRw = null;
   if (FILTER_FRESH[name]) { resetFilter(); if (name === 'home') S.q = ''; }
   if (push && (S.view.name !== name || JSON.stringify(S.view.params) !== JSON.stringify(params))) S.stack.push({ name: S.view.name, params: S.view.params });
   S.view = { name, params };
@@ -982,7 +998,7 @@ function viewHome() {
       ${BRAND_MARK}
       <div><div class="nm">Tartil</div><div class="tag">مكتبة تلاوات صوتية</div></div>
     </div>
-    <button class="avatar" id="menuBtn" type="button" aria-label="القائمة">ت</button>
+    <button class="avatar" id="menuBtn" type="button" aria-label="القائمة"><svg class="ic" style="width:19px;height:19px"><use href="#i-menu"/></svg></button>
   </div>
 
   <div class="searchrow">
@@ -1036,7 +1052,6 @@ function heroCard(h) {
 
 function reciterRowHTML(r) {
   return `<button class="row" data-reciter="${esc(r.n)}" type="button">
-    <div class="rav">${esc(initial(r.n))}</div>
     <div class="info"><div class="h" style="font-size:15px;font-family:Tajawal;font-weight:500">${esc(r.n)}</div><div class="s">${fmt(r.count)} تلاوة</div></div>
     <div class="end"><svg class="ic" style="width:16px;height:16px;color:#5C6A62"><use href="#i-chev"/></svg></div>
   </button>`;
@@ -1050,6 +1065,7 @@ function rowHTML(item, key, withReciter = true) {
     <div class="info">
       <div class="h">سورة ${esc(surahName(r[0]))}</div>
       <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}</div>
+      ${canDL(r[4]) ? `<div class="rst" data-rst="${esc(r[4])}"></div>` : ''}
     </div>
     <div class="end">
       <span class="d" dir="ltr">${mb(r[5])}</span>
@@ -1113,7 +1129,6 @@ function viewReciter(name) {
     <button class="filterbtn sm ${rf ? 'on' : ''}" id="filterBtnR3" type="button" aria-label="فلتر تلاوات القارئ">
       <svg class="ic"><use href="#i-tune"/></svg>${rf ? `<span class="dot">${rf}</span>` : ''}</button></div>
   <div class="rhero">
-    <div class="av"><span>${esc(initial(name))}</span></div>
     <h1>${esc(name)}</h1>
     <div class="sub">${rws.length ? esc(rws[0]) : 'روايات متعددة'} · ${all.length} تلاوة</div>
     <div class="stats">
@@ -1126,6 +1141,15 @@ function viewReciter(name) {
       <button class="btn-dark ${isFav ? 'on' : ''}" data-fav-reciter="1" type="button" aria-label="حفظ القارئ"><svg class="ic"><use href="${isFav ? '#i-mark-on' : '#i-mark'}"/></svg></button>
       <button class="btn-dark" data-dlrec="1" type="button" aria-label="تحميل للاستماع أوفلاين"><svg class="ic"><use href="#i-dl"/></svg></button>
     </div>
+    ${(() => {
+      const avail = list.filter(r => canDL(r[4]));
+      if (!avail.length) return `<div class="dlwhy">المصدر Way2Quran مش بيسمح بالتنزيل ولا التشغيل أوفلاين — بث فقط.</div>`;
+      const rwsDl = Array.from(new Set(avail.map(r => r[1]).filter(Boolean)));
+      const pick = rwsDl.length > 1 ? (rwsDl.includes(S.dlRw) ? S.dlRw : null) : rwsDl[0];
+      const scoped = pick ? avail.filter(r => r[1] === pick) : avail;
+      const chips = rwsDl.length > 1 ? `<div class="dlrws">${rwsDl.map(w => `<button class="chip ${pick === w ? 'on' : ''}" data-dlrw="${esc(w)}" type="button">${esc(w)}<span class="c">${avail.filter(r => r[1] === w).length}</span></button>`).join('')}${`<button class="chip ${pick ? '' : 'on'}" data-dlrw="" type="button">كل الروايات<span class="c">${avail.length}</span></button>`}</div>` : '';
+      return chips + `<button class="btn-dark wide" data-dlall="1" type="button"><svg class="ic"><use href="#i-dl"/></svg>تحميل كل السور المتاحة (${scoped.length})${pick ? ' · ' + esc(pick) : ''}</button>`;
+    })()}
     ${rws.length > 1 ? `<div class="chips">${rws.map(w => `<button class="chip" data-rw="${esc(w)}" type="button">${esc(w)}<span class="c">${all.filter(r => r[1] === w).length}</span></button>`).join('')}</div>` : ''}
   </div>
   ${chips ? `<div class="chips" style="margin-bottom:6px">${chips}</div>` : ''}
@@ -1343,6 +1367,18 @@ function wire() {
   });
   const dlrec = v.querySelector('[data-dlrec]');
   if (dlrec) dlrec.onclick = () => openDl(S.view.params.name);
+  const dlall = v.querySelector('[data-dlall]');
+  if (dlall) dlall.onclick = () => {
+    const all = dlItems(S.view.params.name);
+    const rwsDl = Array.from(new Set(all.filter(i => canDL(i.u)).map(i => i.rw).filter(Boolean)));
+    const pick = rwsDl.length > 1 ? (rwsDl.includes(S.dlRw) ? S.dlRw : null) : rwsDl[0];
+    const items = all.filter(i => canDL(i.u) && (!pick || i.rw === pick) && !DL.metas.has(i.u));
+    if (!items.length) { toast('كل السور المتاحة محمّلة بالفعل'); return; }
+    dlQueue(items); toast('بدأ تنزيل ' + items.length + ' تلاوة' + (pick ? ' · ' + pick : '')); paintFloat();
+  };
+  v.querySelectorAll('[data-dlrw]').forEach(b => b.onclick = () => { S.dlRw = b.dataset.dlrw || null; render(); });
+  v.querySelectorAll('[data-dlrec-open]').forEach(b => b.onclick = () => go('offline', { reciter: b.dataset.dlrecOpen }, false));
+  v.querySelectorAll('[data-offback]').forEach(b => b.onclick = () => go('offline', {}, false));
   v.querySelectorAll('[data-dlplay]').forEach(b => b.onclick = async () => {
     const u = b.dataset.dlplay, m = DL.metas.get(u);
     if (!m) return;
@@ -1840,7 +1876,18 @@ async function dlQueue(items) {
   setTimeout(() => { if (!DL.running) { DL.qTotal = 0; paintFloat(); } }, 9000);
 }
 
+function paintRowStates() {
+  document.querySelectorAll('[data-rst]').forEach(el => {
+    const u = el.dataset.rst, ds = DL.status[u], pr = DL.prog[u];
+    if (DL.metas.has(u)) { el.className = 'rst on'; el.innerHTML = '<b>محمّلة ✓</b>'; }
+    else if (ds === 'run') { el.className = 'rst on'; el.innerHTML = `بيتحمّل ${Math.round(pr || 0)}%<span class="rp"><i style="width:${Math.max(3, Math.round(pr || 0))}%"></i></span>`; }
+    else if (ds === 'wait') { el.className = 'rst on'; el.innerHTML = 'في الانتظار'; }
+    else if (ds === 'fail') { el.className = 'rst on fail'; el.innerHTML = 'فشل — اضغط التنزيل تاني'; }
+    else { el.className = 'rst'; el.innerHTML = ''; }
+  });
+}
 function paintFloat() {
+  try { paintRowStates(); } catch (e) {}
   const el = $('#dlFloat'); if (!el) return;
   const show = !!DL.qTotal && !(S.sheet && S.sheet.open) && S.view.name !== 'offline';
   el.hidden = !show;
@@ -1922,31 +1969,46 @@ function viewOffline() {
   const total = DL.total();
   const byRec = {};
   metas.forEach(m => { (byRec[m.n] = byRec[m.n] || []).push(m); });
-  return `<div class="lhead"><button class="iconbtn" data-back="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
-    <div class="t"><h2>الاستماع أوفلاين</h2><div class="s">${fmt(metas.length)} تلاوة · ${bytes(total)} على الجهاز</div></div>
-    ${metas.length ? '<button class="iconbtn" id="dlClear" type="button" aria-label="مسح الكل"><svg class="ic"><use href="#i-x"/></svg></button>' : ''}</div>
-  ${DL.qTotal ? (() => {
+  const sel = S.view.params && S.view.params.reciter;
+  const qcard = DL.qTotal ? (() => {
     const pct = Math.round(DL.qDone / DL.qTotal * 100);
     const cur = Object.keys(DL.prog)[0];
     return `<div class="dcard" style="margin-bottom:12px">
       <div class="dt"><span class="dn">${DL.running ? 'بيتنزّل دلوقتي' : 'آخر عملية تنزيل'}</span><span class="dc">\u200F${fmt(DL.qDone)} من ${fmt(DL.qTotal)} · ${pct}%</span></div>
       <div class="drail"><i style="width:${Math.max(2, pct)}%"></i></div>
       <div class="dlqnote">${cur ? 'بيتحمّل: سورة ' + esc(surahName((DL.jobs.find(j => j.u === cur) || {}).s || '')) + ' · ' + (DL.prog[cur] || 0) + '%' : (DL.failed.length ? DL.failed.length + ' تلاوة فشلت — تقدر تعيد المحاولة من صفحة القارئ.' : 'كل التلاوات المختارة اتخزنت على الجهاز.')}</div>
-    </div>`; })() : ''}
-  <div class="dcard" style="margin-bottom:12px">
-    <div class="dt"><span class="dn">مساحة مستخدمة</span><span class="dc">\u200F${bytes(total)}</span></div>
-    <div class="drail"><i style="width:${Math.min(100, Math.max(2, Math.round(total / 104857600 * 100)))}%"></i></div>
-    <div class="dlnote" style="margin:10px 0 0">التلاوات المحمّلة بتتخزن على جهازك وبتشتغل من غير نت. تلاوات Way2Quran بث فقط ومش بتتنزّل حسب شروط المصدر.</div>
-  </div>
-  ${metas.length ? Object.keys(byRec).map(n => `
-    <div class="sec"><h3>${esc(n)}</h3><span class="more">${byRec[n].length} تلاوة</span></div>
-    <div>${byRec[n].sort((a, b) => a.s - b.s).map(m => `<div class="row">
+    </div>`; })() : '';
+
+  if (sel) {
+    const list = (byRec[sel] || []).slice().sort((a, b) => a.s - b.s);
+    const sz = list.reduce((a, m) => a + (m.sz || 0), 0);
+    const byRw = {};
+    list.forEach(m => { const k = m.rw || 'روايات متعددة'; (byRw[k] = byRw[k] || []).push(m); });
+    const rwKeys = Object.keys(byRw);
+    const rowOf = m => `<div class="row">
       <div class="n">${m.s}</div>
       <div class="info"><div class="h">سورة ${esc(surahName(m.s))}</div><div class="s">${esc(m.rw || '')} · ${bytes(m.sz)} · محمّلة</div></div>
       <div class="end"><button class="pb" data-dlplay="${esc(m.u)}" type="button" aria-label="تشغيل"><svg class="ic"><use href="#i-play"/></svg></button>
         <button class="dlb del" data-dldel="${esc(m.u)}" type="button" aria-label="حذف"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    </div>`).join('')}</div>`).join('')
-  : '<div class="empty">مفيش تلاوات محمّلة لسه.<br>افتح صفحة أي قارئ ودوس «تحميل» عشان تنزّل تلاواته وتسمعها من غير نت.</div>'}`;
+    </div>`;
+    return `<div class="lhead"><button class="iconbtn" data-offback="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
+      <div class="t"><h2 style="font-size:17px">${esc(sel)}</h2><div class="s">${fmt(list.length)} تلاوة محمّلة · ${bytes(sz)}</div></div></div>
+    ${rwKeys.length > 1 ? `<div class="dlrws" style="margin-bottom:8px">${rwKeys.map(k => `<span class="chip on" style="pointer-events:none">${esc(k)}<span class="c">${byRw[k].length}</span></span>`).join('')}</div>` : ''}
+    ${rwKeys.map(k => `<div class="sec"><h3>${esc(k)}</h3><span class="more">${byRw[k].length} تلاوة</span></div>
+      <div>${byRw[k].sort((a, b) => a.s - b.s).map(rowOf).join('')}</div>`).join('')}`;
+  }
+
+  const recs = Object.keys(byRec).map(n => ({ n, items: byRec[n], sz: byRec[n].reduce((a, m) => a + (m.sz || 0), 0), rws: new Set(byRec[n].map(m => m.rw).filter(Boolean)).size }))
+    .sort((a, b) => b.items.length - a.items.length);
+  return `<div class="lhead"><button class="iconbtn" data-back="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
+    <div class="t"><h2>التحميلات</h2><div class="s">${fmt(recs.length)} قارئ · ${fmt(metas.length)} تلاوة · ${bytes(total)}</div></div>
+    ${metas.length ? '<button class="iconbtn" id="dlClear" type="button" aria-label="مسح الكل"><svg class="ic"><use href="#i-x"/></svg></button>' : ''}</div>
+  ${qcard}
+  ${recs.length ? recs.map(r => `<button class="row" data-dlrec-open="${esc(r.n)}" type="button">
+      <div class="info"><div class="h" style="font-size:15px;font-family:Tajawal;font-weight:500">${esc(r.n)}</div>
+        <div class="s">${fmt(r.items.length)} تلاوة${r.rws > 1 ? ' · ' + r.rws + ' روايات' : ''} · ${bytes(r.sz)}</div></div>
+      <div class="end"><svg class="ic" style="width:16px;height:16px;color:#5C6A62"><use href="#i-chev"/></svg></div>
+    </button>`).join('') : `<div class="empty">مفيش تلاوات محمّلة لسه.<br>افتح صفحة أي قارئ ودوس «تحميل كل السور المتاحة» عشان تسمعها من غير نت.</div>`}`;
 }
 
 /* ---------- deep links ---------- */
