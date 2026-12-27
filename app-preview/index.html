@@ -367,6 +367,19 @@ a.facet{text-decoration:none;color:inherit}
   border-radius:8px;padding:3px 6px;flex:0 0 auto;white-space:nowrap}
 .w2no{color:#B79C6A;font-size:10px;display:block;margin-top:3px}
 
+/* download progress */
+.dlp{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}
+.dlp i{display:block;height:100%;background:var(--gold);border-radius:2px;transition:width .25s}
+.dlp.wide{height:5px;margin-top:6px}
+.dlrow.fail .c{color:#E2A0A0}
+.dlsum{display:flex;flex-direction:column;gap:2px;font-size:11px;color:#C8B68C;margin-bottom:8px}
+.dlfloat{position:absolute;left:10px;right:10px;bottom:148px;z-index:60;background:rgba(19,34,29,.97);
+  border:1px solid rgba(214,179,108,.35);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px;
+  font-size:11px;color:#EDE7D6;box-shadow:0 10px 24px -12px rgba(0,0,0,.7);cursor:pointer}
+.dlfloat-per{color:var(--gold);font-size:10px}
+.dlfloat-rail{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.dlfloat-rail i{display:block;height:100%;background:var(--gold);transition:width .25s}
+
 </style>
 </head>
 <body>
@@ -406,6 +419,12 @@ a.facet{text-decoration:none;color:inherit}
   </div>
 
   <main class="view" id="view" hidden></main>
+  <div class="dlfloat" id="dlFloat" hidden>
+    <span id="dlFloatTxt">بيتنزّل…</span>
+    <span class="dlfloat-per" id="dlFloatPer"></span>
+    <span class="dlfloat-rail"><i id="dlFloatBar"></i></span>
+  </div>
+
 
   <div class="mini" id="mini" hidden>
     <div class="mini-art" id="miniArt"></div>
@@ -1325,6 +1344,8 @@ function wire() {
     await DL.del(b.dataset.dldel);
     render();
   });
+  const dlf = $('#dlFloat');
+  if (dlf) dlf.onclick = () => go('offline');
   const dlc = $('#dlClear');
   if (dlc) dlc.onclick = async () => { await DL.clearAll(); render(); toast('اتمسحت كل التلاوات المحمّلة'); };
   const fbr3 = $('#filterBtnR3'); if (fbr3) fbr3.onclick = () => openSheet('main');
@@ -1692,7 +1713,7 @@ function bytes(n) {
   return Math.max(1, Math.round(n / 1024)) + ' كيلو';
 }
 const DL = {
-  db: null, metas: new Map(), objUrls: new Map(), prog: {}, jobs: [], running: false, failed: [],
+  db: null, metas: new Map(), objUrls: new Map(), prog: {}, status: {}, jobs: [], running: false, failed: [], done: 0, total: 0,
   open() {
     return new Promise((res, rej) => {
       if (this.db) return res(this.db);
@@ -1752,11 +1773,12 @@ const DL = {
 async function dlOne(it) {
   const u = it.u;
   DL.prog[u] = 0;
-  paintDl();
+  DL.status[u] = 'run';
+  paintDl(); paintFloat();
   let res;
   try { res = await fetch(u, { mode: 'cors', cache: 'no-store' }); }
-  catch (e) { delete DL.prog[u]; paintDl(); throw new Error('مش قادر أوصل للمصدر (CORS أو الشبكة)'); }
-  if (!res.ok) { delete DL.prog[u]; paintDl(); throw new Error('المصدر رد بـ ' + res.status); }
+  catch (e) { delete DL.prog[u]; DL.status[u] = 'fail'; paintDl(); paintFloat(); throw new Error('مش قادر أوصل للمصدر (CORS أو الشبكة)'); }
+  if (!res.ok) { delete DL.prog[u]; DL.status[u] = 'fail'; paintDl(); paintFloat(); throw new Error('المصدر رد بـ ' + res.status); }
   const total = +res.headers.get('content-length') || 0;
   let blob;
   if (res.body && res.body.getReader) {
@@ -1766,7 +1788,7 @@ async function dlOne(it) {
       if (r.done) break;
       chunks.push(r.value); got += r.value.length;
       DL.prog[u] = total ? Math.min(99, Math.round(got / total * 100)) : 0;
-      paintDl();
+      paintDl(); paintFloat();
     }
     blob = new Blob(chunks, { type: res.headers.get('content-type') || 'audio/mpeg' });
   } else {
@@ -1776,29 +1798,49 @@ async function dlOne(it) {
   await DL.put(meta, blob);
   DL.metas.set(u, meta);
   delete DL.prog[u];
-  paintDl();
+  DL.status[u] = 'done';
+  paintDl(); paintFloat();
   return meta;
 }
 
 async function dlQueue(items) {
+  if (DL.running) { items.forEach(it => DL.jobs.push(it)); return; }
   DL.jobs = items.slice();
-  if (DL.running) return;
   DL.running = true; DL.failed = [];
-  let done = 0;
-  const total = DL.jobs.length;
+  DL.done = 0; DL.total = DL.jobs.length;
+  DL.jobs.forEach(it => { if (!DL.metas.has(it.u)) DL.status[it.u] = DL.status[it.u] || 'wait'; });
+  paintFloat(); paintDl();
   for (const it of DL.jobs) {
-    if (DL.metas.has(it.u)) { done++; continue; }
-    try { await dlOne(it); done++; }
+    if (DL.metas.has(it.u)) { DL.status[it.u] = 'done'; DL.done++; paintFloat(); continue; }
+    try { await dlOne(it); }
     catch (e) { DL.failed.push({ it: it, why: e.message }); }
-    if (S.sheet.facet === 'dl') paintDl();
+    DL.done++;
+    paintFloat(); if (S.sheet.facet === 'dl') paintDl();
   }
   DL.running = false;
   if (S.view.name === 'offline') render();
   if (S.sheet.facet === 'dl') paintDl();
+  const total = DL.total;
   const ok = total - DL.failed.length;
+  paintFloat();
   toast(DL.failed.length
     ? `تم تحميل ${ok} من ${total} — ${DL.failed.length} فشلوا (${DL.failed[0].why})`
     : `تم تحميل ${ok} تلاوة للاستماع أوفلاين`);
+  setTimeout(() => { if (!DL.running) { DL.total = 0; paintFloat(); } }, 9000);
+}
+
+function paintFloat() {
+  const el = $('#dlFloat'); if (!el) return;
+  if (!DL.total || (S.sheet && S.sheet.open)) { el.hidden = true; return; }
+  el.hidden = false;
+  const pct = Math.round(DL.done / DL.total * 100);
+  const cur = Object.keys(DL.prog)[0];
+  const per = cur ? DL.prog[cur] : 0;
+  $('#dlFloatTxt').textContent = DL.running
+    ? `بيتنزّل ${DL.done + (cur ? 1 : 0)} من ${DL.total} · ${pct}%`
+    : DL.failed.length ? `${DL.failed.length} فشلوا · اضغط تشوف` : `خلص التنزيل · ${DL.done} تلاوة`;
+  $('#dlFloatBar').style.width = Math.max(3, pct) + '%';
+  $('#dlFloatPer').textContent = DL.running && cur ? per + '%' : '';
 }
 
 /* download sheet for one reciter */
@@ -1826,9 +1868,13 @@ function paintDl() {
     const ok = canDL(i.u);
     const st = DL.stateOf(i.u);
     const on = sel.has(i.u);
-    return `<button class="opt dlrow ${on ? 'on' : ''} ${ok ? '' : 'off'}" data-dlsel="${esc(i.u)}" type="button" ${ok ? '' : 'disabled'}>
-      <span class="t">سورة ${esc(surahName(i.s))}<span class="dls">${esc(rwLabel(i.rw))} · ${bytes(i.sz)}</span></span>
-      <span class="c">${ok ? (st === 'on' ? 'محمّلة ✓' : st === 'busy' ? Math.round(DL.prog[i.u] || 0) + '%' : (on ? '✓' : '＋')) : esc(whyNoDL(i.u))}</span>
+    const ds = DL.status[i.u];
+    const pr = DL.prog[i.u];
+    let stat = ok ? (st === 'on' || ds === 'done' ? 'محمّلة ✓' : ds === 'run' ? `بيتحمّل ${Math.round(pr || 0)}%` : ds === 'fail' ? 'فشل · إعادة المحاولة' : ds === 'wait' ? 'في الانتظار' : (on ? 'محددة ✓' : '＋')) : esc(whyNoDL(i.u));
+    const bar = (ds === 'run' || ds === 'wait') ? `<span class="dlp"><i style="width:${ds === 'wait' ? 2 : Math.max(3, Math.round(pr || 0))}%"></i></span>` : '';
+    return `<button class="opt dlrow ${on ? 'on' : ''} ${ok ? '' : 'off'} ${ds === 'fail' ? 'fail' : ''}" ${ok ? `data-dlsel="${esc(i.u)}"` : `data-dlretry=""`} type="button" ${ok ? '' : 'disabled'}>
+      <span class="t">سورة ${esc(surahName(i.s))}<span class="dls">${esc(rwLabel(i.rw))} · ${bytes(i.sz)}</span>${bar}</span>
+      <span class="c">${stat}</span>
     </button>`;
   }).join('');
   body.innerHTML = `
@@ -1837,7 +1883,16 @@ function paintDl() {
       <button class="chip" id="dlNone" type="button">إلغاء التحديد</button></div>
     ${bodyRows}`;
   const running = DL.running;
-  foot.innerHTML = `<button class="apply" id="dlGo" type="button" ${running || !selItems.length ? 'disabled' : ''}>${running ? 'بيحمّل…' : `تحميل المحدد · ${selItems.length} تلاوة · ${bytes(selSize)}`}</button>`;
+  const pctAll = DL.total ? Math.round(DL.done / DL.total * 100) : 0;
+  const curU = Object.keys(DL.prog)[0];
+  const doneNow = Math.min(DL.total, DL.done + (curU ? 1 : 0));
+  foot.innerHTML = (DL.total ? `<div class="dlsum"><span>${running ? `بيتنزّل ${doneNow} من ${DL.total} · ${pctAll}%` : `خلص ${DL.done} من ${DL.total}${DL.failed.length ? ' · ' + DL.failed.length + ' فشلوا' : ''}`}</span>
+    <span class="dlp wide"><i style="width:${Math.max(3, pctAll)}%"></i></span></div>` : '')
+    + `<button class="apply" id="dlGo" type="button" ${running || !selItems.length ? 'disabled' : ''}>${running ? 'بيحمّل…' : `تحميل المحدد · ${selItems.length} تلاوة · ${bytes(selSize)}`}</button>`;
+  body.querySelectorAll('[data-dlretry]').forEach(b => b.onclick = () => {
+    const u = b.dataset.dlretry; const it = items.find(x => x.u === u);
+    if (it) dlQueue([it]);
+  });
   body.querySelectorAll('[data-dlsel]').forEach(b => b.onclick = () => {
     const u = b.dataset.dlsel;
     if (sel.has(u)) sel.delete(u); else sel.add(u);
