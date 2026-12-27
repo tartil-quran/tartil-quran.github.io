@@ -1104,7 +1104,7 @@ function rowHTML(item, key, withReciter = true) {
     <div class="n">${r[0]}</div>
     <div class="info">
       <div class="h">سورة ${esc(surahName(r[0]))}</div>
-      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(kindLabel(r[2]))} · ${esc(rwLabel(r[1]))}</div>
+      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}</div>
       ${canDL(r[4]) ? `<div class="rst" data-rst="${esc(r[4])}"></div>` : ''}
     </div>
     <div class="end">
@@ -2257,7 +2257,7 @@ function dlRowOf(e) {
   return `<div class="row dqi">
     <div class="n">${e.s}</div>
     <div class="info"><div class="h">سورة ${esc(surahName(e.s))}</div>
-      <div class="s">${esc(kindLabel(e.k))}${e.rw ? ' · ' + esc(e.rw) : ''} · ${dlStCell(e)}</div></div>
+      <div class="s">${e.rw ? esc(e.rw) + ' · ' : ''}${esc(kindLabel(e.k))} · ${dlStCell(e)}</div></div>
     <div class="end">${acts}</div></div>`;
 }
 function viewOffline() {
