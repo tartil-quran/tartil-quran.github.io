@@ -445,7 +445,7 @@ a.facet{text-decoration:none;color:inherit}
 .dlrow .dlno{font-size:10px;color:#9FB3A8}
 
 </style>
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-180.png"><meta name="theme-color" content="#0B1512">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM2EPSBG3B"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-QM2EPSBG3B",{send_page_view:false});</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-180.png"><meta name="theme-color" content="#0B1512">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -587,6 +587,16 @@ const S = {
 const P = { queue: [], i: -1, playing: false, repeat: 'off', shuffle: false, speed: 1, cur: null, listKey: '' };
 const audio = new Audio();
 audio.preload = 'metadata';
+
+/* ---------- analytics (GA4, same measurement id as the site) ---------- */
+/* every app event carries app:'app' so app usage can be told apart from the site */
+function track(name, params) {
+  try {
+    if (typeof gtag !== 'function') return;
+    const p = Object.assign({ app: 'app' }, params || {});
+    gtag('event', name, p);
+  } catch (e) {}
+}
 
 /* ---------- helpers ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -835,6 +845,7 @@ async function boot() {
     if (fresh) applySnapshot(live.files);
     D.stamp = live.stamp; D.at = Date.now(); D.fromCache = false; D.fails = 0;
     S.ready = true;
+    if (!S.opened) { S.opened = 1; track('app_open'); }
     setBar(100, 'جاهز');
     paint();
     repaintAfterRefresh();
@@ -1003,6 +1014,7 @@ function go(name, params = {}, push = true) {
   if (FILTER_FRESH[name]) { resetFilter(); if (name === 'home') S.q = ''; }
   if (push && (S.view.name !== name || JSON.stringify(S.view.params) !== JSON.stringify(params))) S.stack.push({ name: S.view.name, params: S.view.params });
   S.view = { name, params };
+  track('page_view', { page_title: name, page_path: hashFor() });
   S.limit = 60;
   render();
   if (push) history.pushState({ v: 1 }, '', hashFor());
@@ -1428,7 +1440,7 @@ function wire() {
   if (q) {
     q.oninput = () => { S.q = q.value; renderSug(); };
     q.onkeydown = e => {
-      if (e.key === 'Enter') { e.preventDefault(); if (S.q.trim()) go('search', { q: S.q }); }
+      if (e.key === 'Enter') { e.preventDefault(); if (S.q.trim()) { track('search', { search_term: S.q.trim() }); go('search', { q: S.q }); } }
     };
   }
   const fb = $('#filterBtn'); if (fb) fb.onclick = () => openSheet('main');
@@ -1659,6 +1671,8 @@ function paintSheet() {
 /* ---------- player ---------- */
 function playQueue(queue, i) {
   P.queue = queue; P.i = i;
+  const it = queue[i];
+  if (it && it.r) track('play_recitation', { surah: surahName(it.r[0]), reciter: it.n || '', riwayah: it.r[1] || '', kind: it.r[2] || '', source: dlSource(it.r[4]) || '' });
   loadTrack(queue[i]);
   openPlayer();
   P.noAuto = false;
@@ -2121,6 +2135,7 @@ async function dlOne(it) {
 }
 
 async function dlQueue(items) {
+  try { (items || []).slice(0, 5).forEach(it => it && it.s && track('download_recitation', { surah: surahName(it.s), reciter: it.n || '', riwayah: it.rw || '', source: dlSource(it.u) || '' })); } catch (e) {}
   if (DL.running) {
     items.forEach(it => {
       if (!it || !it.u) return;
