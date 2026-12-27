@@ -2222,8 +2222,9 @@ function dlEntries() {
   DL.metas.forEach(m => map.set(m.u, { u: m.u, n: m.n, s: m.s, rw: m.rw, k: m.k, sz: m.sz, st: 'done' }));
   DL.items.forEach(it => {
     if (map.has(it.u)) return;
-    const st = DL.cancelled.has(it.u) ? 'off' : (DL.status[it.u] || 'wait');
-    if (!DL.cancelled.has(it.u) && !DL.status[it.u]) return;
+    if (DL.cancelled.has(it.u)) return;
+    const st = DL.status[it.u] || 'wait';
+    if (!DL.status[it.u]) return;
     map.set(it.u, { u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k, sz: 0,
       st: st === 'run' ? 'run' : st === 'fail' ? 'fail' : st === 'off' ? 'off' : 'wait' });
   });
