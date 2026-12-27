@@ -423,6 +423,9 @@ a.facet{text-decoration:none;color:inherit}
 .dlx2{background:none;border:0;color:#E2A0A0;font-size:10px;font-family:inherit;text-decoration:underline}
 .chip.del{color:#E2A0A0;border-color:rgba(226,160,160,.3)}
 
+.rstx{background:none;border:0;color:#E2A0A0;font-family:inherit;font-size:9.5px;text-decoration:underline;padding:0 4px}
+.dlb.fail{color:#E2A0A0}
+
 </style>
 </head>
 <body>
@@ -1987,6 +1990,19 @@ function dlBarW(u) {
   const got = DL.recv[u] || 0, tot = DL.tot[u] || 0;
   return tot ? Math.max(3, Math.round(Math.min(99, got / tot * 100))) : 0;
 }
+function ringHTML(u) {
+  return `<span class="ring" data-ring="${esc(u)}"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><b data-ringt="${esc(u)}">0%</b></span>`;
+}
+function paintButtons() {
+  document.querySelectorAll('[data-dl]').forEach(b => {
+    const u = b.dataset.dl, ds = DL.status[u];
+    if (DL.metas.has(u)) { if (!b.classList.contains('on')) { b.className = 'dlb on'; b.innerHTML = '<svg class="ic"><use href="#i-check"/></svg>'; } return; }
+    if (ds === 'run') { if (!b.classList.contains('busy')) { b.className = 'dlb busy'; b.innerHTML = ringHTML(u); } ringPaint(u, DL.prog[u] || 0, !!DL.tot[u]); return; }
+    if (ds === 'wait') { if (!b.classList.contains('wait')) { b.className = 'dlb wait'; b.innerHTML = '<svg class="ic"><use href="#i-clock"/></svg>'; } return; }
+    if (ds === 'fail') { if (!b.classList.contains('fail')) { b.className = 'dlb fail'; b.innerHTML = '<svg class="ic"><use href="#i-x"/></svg>'; } return; }
+    if (!b.classList.contains('dlb') || b.className !== 'dlb') { b.className = 'dlb'; b.innerHTML = '<svg class="ic"><use href="#i-dl"/></svg>'; }
+  });
+}
 function ringPaint(u, pct, known) {
   document.querySelectorAll('[data-ring="' + u + '"]').forEach(el => {
     const fg = el.querySelector('.fg');
@@ -2000,13 +2016,14 @@ function paintRowStates() {
   document.querySelectorAll('[data-rst]').forEach(el => {
     const u = el.dataset.rst, ds = DL.status[u], pr = DL.prog[u];
     if (DL.metas.has(u)) { el.className = 'rst on'; el.innerHTML = '<b>محمّلة ✓</b>'; }
-    else if (ds === 'run') { const ind = !(DL.tot[u] || 0); el.className = 'rst on'; el.innerHTML = `بيتحمّل ${dlAmt(u)}<span class="rp ${ind ? 'ind' : ''}"><i style="width:${ind ? 35 : dlBarW(u)}%"></i></span>`; ringPaint(u, DL.prog[u] || 0, !!DL.tot[u]); }
-    else if (ds === 'wait') { el.className = 'rst on'; el.innerHTML = 'في الانتظار'; }
+    else if (ds === 'run') { const ind = !(DL.tot[u] || 0); el.className = 'rst on'; el.innerHTML = `بيتحمّل ${dlAmt(u)} <button class="rstx" data-dlcancel="${esc(u)}" type="button">إلغاء</button><span class="rp ${ind ? 'ind' : ''}"><i style="width:${ind ? 35 : dlBarW(u)}%"></i></span>`; ringPaint(u, DL.prog[u] || 0, !!DL.tot[u]); }
+    else if (ds === 'wait') { el.className = 'rst on'; el.innerHTML = 'في الانتظار <button class="rstx" data-dlcancel="' + esc(u) + '" type="button">إلغاء</button>'; }
     else if (ds === 'fail') { el.className = 'rst on fail'; el.innerHTML = 'فشل — اضغط التنزيل تاني'; }
     else { el.className = 'rst'; el.innerHTML = ''; }
   });
 }
 function paintFloat() {
+  try { paintButtons(); } catch (e) {}
   try { paintRowStates(); } catch (e) {}
   const el = $('#dlFloat'); if (!el) return;
   const show = !!DL.qTotal && !(S.sheet && S.sheet.open) && S.view.name !== 'offline';
@@ -2190,6 +2207,10 @@ function applyHash() {
 const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
 window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES };
 resetFilter(); S.q = '';
+document.addEventListener('click', e => {
+  const c = e.target.closest && e.target.closest('[data-dlcancel]');
+  if (c) { e.stopPropagation(); dlCancel(c.dataset.dlcancel); }
+}, true);
 boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); DL.resumeQueue(); });
 window.addEventListener('popstate', () => {
   if (location.hash.indexOf('#/player') !== 0) hidePlayer();
