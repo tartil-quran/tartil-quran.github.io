@@ -5,15 +5,17 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A1210">
-<title>ترتيل — نموذج تجريبي</title>
+<title>Tartil — مكتبة تلاوات صوتية</title>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ترتيل">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Crect width='40' height='44' fill='%230A1210'/%3E%3Cpath d='M20 4C11 12 5 17 5 26v14h30V26C35 17 29 12 20 4z' fill='%2312402F' stroke='%23D6B36C' stroke-width='1.4'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
-<style>
-
+<meta name="apple-mobile-web-app-title" content="Tartil">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' shape-rendering='geometricPrecision'><path d='M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z' fill='%23C9A24A' fill-rule='evenodd'/><path d='M188.00 456.00 L188.00 328.00' fill='none' stroke='%23C9A24A' stroke-width='42' stroke-linecap='round'/><path d='M256.00 456.00 L256.00 220.00' fill='none' stroke='%23C9A24A' stroke-width='42' stroke-linecap='round'/><path d='M324.00 456.00 L324.00 328.00' fill='none' stroke='%23C9A24A' stroke-width='42' stroke-linecap='round'/><path d='M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z' fill='%23C9A24A'/></svg>">
+<link rel="icon" sizes="32x32" type="image/png" href="https://tartil-quran.github.io/assets/brand/favicon-32.png">
+<link rel="icon" sizes="64x64" type="image/png" href="https://tartil-quran.github.io/assets/brand/favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://tartil-quran.github.io/assets/brand/apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap"><style>
 :root{
   --bg:#0A1210; --ink:#F3EFE3; --muted:#8B9C93; --gold:#D6B36C; --gold-dim:#9C7C42;
   --line:rgba(214,179,108,.16); --card:#13221D; --card2:#17281F; --danger:#E2A0A0;
@@ -35,7 +37,8 @@ a{color:inherit;text-decoration:none}
 .splash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:60;background:radial-gradient(125% 55% at 50% 0%,#1C3E2F,#0C1713 46%,#070D0A);transition:opacity .35s}
 .splash.off{opacity:0;pointer-events:none}
 .splash-mark{width:66px;height:72px}
-.splash-name{font-family:'Amiri',serif;font-size:34px;color:#F8F1DC}
+.splash-mark{width:96px;height:96px;display:block;margin:0 auto 14px}
+.splash-name{font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:.3px;font-size:32px;color:#F8F1DC}
 .splash-sub{font-size:12.5px;color:var(--muted)}
 .splash-bar{width:168px;height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
 .splash-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
@@ -66,6 +69,8 @@ a{color:inherit;text-decoration:none}
 .filterbtn{width:48px;height:48px;border-radius:15px;background:rgba(214,179,108,.12);border:1px solid rgba(214,179,108,.32);
   color:var(--gold);display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 48px}
 .filterbtn.on{background:var(--gold);color:#0B1512;border-color:var(--gold)}
+.filterbtn.sm{width:38px;height:38px;border-radius:12px;flex:0 0 38px}
+.filterbtn.sm .ic{width:18px;height:18px}
 .filterbtn .dot{position:absolute;top:-3px;left:-3px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);
   color:#0B1512;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #0C1713}
 
@@ -331,6 +336,12 @@ a.facet{text-decoration:none;color:inherit}
   border:1px solid rgba(214,179,108,.28);display:flex;align-items:center;justify-content:center;
   font-family:'Amiri',serif;font-size:16px;color:#E7CE9A}
 
+/* site brand mark (same artwork as tartil-quran.github.io/assets/brand/favicon.svg) */
+.brand .b .mark{width:40px;height:40px;color:var(--gold);flex:0 0 40px}
+.brand .b .nm{font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:.3px}
+.dmark svg{width:44px;height:44px;color:var(--gold)}
+.dhero .dt0{font-family:'Tajawal',sans-serif;font-weight:700;font-size:22px;color:#F8F1DC;letter-spacing:.3px;margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -361,8 +372,8 @@ a.facet{text-decoration:none;color:inherit}
 
 <div class="app" id="app">
   <div class="splash" id="splash">
-    <svg class="splash-mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2C10.5 10.5 4 16.5 4 26.5V42h32V26.5C36 16.5 29.5 10.5 20 2z" fill="none" stroke="#D6B36C" stroke-width="1.6"/><path d="M20 8.5c-6.6 6-11 10.4-11 17.6V37h22V26.1c0-7.2-4.4-11.6-11-17.6z" fill="#12402F" opacity=".55"/></svg>
-    <div class="splash-name">ترتيل</div>
+    <svg class="splash-mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="#C9A24A" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="#C9A24A" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="#C9A24A" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="#C9A24A" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="#C9A24A"/></svg>
+    <div class="splash-name">Tartil</div>
     <div class="splash-sub">بنجهّز المكتبة…</div>
     <div class="splash-bar"><i id="splashBar"></i></div>
     <div class="splash-note" id="splashNote">…</div>
@@ -793,6 +804,32 @@ function facetLabel(key, v) {
   return v;
 }
 
+/* reciter-level filtering: the القراء tab and the sheikh page respect the library filter
+   (riwayah / kind / juz / surah) but never the reciter facet itself */
+const RF_KEYS = ['riwayah', 'kind', 'juz', 'surah'];
+function reciterFilterCount() {
+  return RF_KEYS.filter(k => S.filter[k] !== null && S.filter[k] !== undefined).length;
+}
+function reciterFilterChips() {
+  return RF_KEYS.filter(k => S.filter[k] !== null && S.filter[k] !== undefined)
+    .map(k => `<button class="chip on" data-clear="${k}" type="button">${esc(facetLabel(k, S.filter[k]))} ✕</button>`).join('');
+}
+function reciterList(name) {
+  return (S.byName.get(name) || []).filter(r => matchRec(name, r, 'reciter'));
+}
+function filteredReciters(q) {
+  const qq = norm(q || '');
+  const out = [];
+  S.byName.forEach((list, name) => {
+    if (qq && norm(name).indexOf(qq) < 0) return;
+    let c = 0;
+    for (let i = 0; i < list.length; i++) if (matchRec(name, list[i], 'reciter')) c++;
+    if (c) out.push({ n: name, count: c });
+  });
+  out.sort((a, b) => b.count - a.count || a.n.localeCompare(b.n, 'ar'));
+  return out;
+}
+
 /* ---------- routing ---------- */
 function hashFor() {
   const v = S.view;
@@ -870,8 +907,8 @@ function viewHome() {
   return `
   <div class="brand">
     <div class="b">
-      <svg class="mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2C10.5 10.5 4 16.5 4 26.5V42h32V26.5C36 16.5 29.5 10.5 20 2z" fill="#12402F"/><path d="M20 6c-8 7-13 12-13 20.5V39h26V26.5C33 18 28 13 20 6z" fill="none" stroke="#D6B36C" stroke-opacity=".75" stroke-width="1.2"/></svg>
-      <div><div class="nm">ترتيل</div><div class="tag">مكتبة التلاوات</div></div>
+      ${BRAND_MARK}
+      <div><div class="nm">Tartil</div><div class="tag">مكتبة تلاوات صوتية</div></div>
     </div>
     <button class="avatar" id="menuBtn" type="button" aria-label="القائمة">ت</button>
   </div>
@@ -968,11 +1005,17 @@ function surahCount(n) {
 
 function viewReciters() {
   const letters = ['أ', 'ب', 'ت', 'ث', 'ج', 'ح', 'خ', 'د', 'ذ', 'ر', 'ز', 'س', 'ش', 'ص', 'ض', 'ط', 'ظ', 'ع', 'غ', 'ف', 'ق', 'ك', 'ل', 'م', 'ن', 'ه', 'و', 'ي'];
-  return `<div class="lhead"><div class="t"><h2>القرّاء</h2><div class="s">${fmt(S.reciters.length)} قارئ</div></div></div>
+  const rf = reciterFilterCount();
+  const chips = reciterFilterChips();
+  const list = filteredReciters('');
+  return `<div class="lhead"><div class="t"><h2>القرّاء</h2><div class="s">${fmt(list.length)} قارئ${rf ? ' · حسب الفلتر' : ''}</div></div>
+    <button class="filterbtn sm ${rf ? 'on' : ''}" id="filterBtnR" type="button" aria-label="فلتر القراء">
+      <svg class="ic"><use href="#i-tune"/></svg>${rf ? `<span class="dot">${rf}</span>` : ''}</button></div>
   <div class="search" style="margin-bottom:10px"><svg class="ic"><use href="#i-search"/></svg>
     <input id="rq" type="search" autocomplete="off" placeholder="ابحث باسم الشيخ"></div>
+  ${chips ? `<div class="chips" style="margin-top:0;margin-bottom:8px">${chips}</div>` : ''}
   <div class="letters">${letters.map(L => `<button data-letter="${L}" type="button">${L}</button>`).join('')}</div>
-  <div id="rlist">${S.reciters.map(r => reciterRowHTML(r)).join('')}</div>`;
+  <div id="rlist">${list.map(r => reciterRowHTML(r)).join('') || '<div class="empty">مفيش قارئ مطابق للفلتر ده.<br>شيل الفلتر أو غيّره من الزرار اللي فوق.</div>'}</div>`;
 }
 
 function viewLibrary() {
@@ -986,27 +1029,33 @@ function viewLibrary() {
 }
 
 function viewReciter(name) {
-  const list = S.byName.get(name) || [];
-  const rws = Array.from(new Set(list.map(r => r[1]).filter(Boolean)));
+  const all = S.byName.get(name) || [];
+  const list = reciterList(name);
+  const rf = reciterFilterCount();
+  const chips = reciterFilterChips();
+  const rws = Array.from(new Set(all.map(r => r[1]).filter(Boolean)));
   const isFav = load(LS.fav, []).some(f => f.n === name);
   return `<div class="lhead"><button class="iconbtn" data-back="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
-    <div class="t"><h2 style="font-size:17px">القارئ</h2></div></div>
+    <div class="t"><h2 style="font-size:17px">القارئ</h2><div class="s">${fmt(list.length)} تلاوة${rf ? ' من ' + fmt(all.length) + ' · حسب الفلتر' : ''}</div></div>
+    <button class="filterbtn sm ${rf ? 'on' : ''}" id="filterBtnR3" type="button" aria-label="فلتر تلاوات القارئ">
+      <svg class="ic"><use href="#i-tune"/></svg>${rf ? `<span class="dot">${rf}</span>` : ''}</button></div>
   <div class="rhero">
     <div class="av"><span>${esc(initial(name))}</span></div>
     <h1>${esc(name)}</h1>
-    <div class="sub">${rws.length ? esc(rws[0]) : 'روايات متعددة'} · ${list.length} تلاوة</div>
+    <div class="sub">${rws.length ? esc(rws[0]) : 'روايات متعددة'} · ${all.length} تلاوة</div>
     <div class="stats">
-      <div class="st"><div class="v">${list.length}</div><div class="k">تلاوة</div></div>
-      <div class="st"><div class="v">${new Set(list.map(r => r[0])).size}</div><div class="k">سورة</div></div>
+      <div class="st"><div class="v">${all.length}</div><div class="k">تلاوة</div></div>
+      <div class="st"><div class="v">${new Set(all.map(r => r[0])).size}</div><div class="k">سورة</div></div>
       <div class="st"><div class="v">${rws.length}</div><div class="k">رواية</div></div>
     </div>
     <div class="rbtns">
       <button class="btn-gold" data-play-reciter="1" type="button"><svg class="ic"><use href="#i-play"/></svg>استمع من البداية</button>
       <button class="btn-dark ${isFav ? 'on' : ''}" data-fav-reciter="1" type="button" aria-label="حفظ القارئ"><svg class="ic"><use href="${isFav ? '#i-mark-on' : '#i-mark'}"/></svg></button>
     </div>
-    ${rws.length > 1 ? `<div class="chips">${rws.map(w => `<button class="chip" data-rw="${esc(w)}" type="button">${esc(w)}<span class="c">${list.filter(r => r[1] === w).length}</span></button>`).join('')}</div>` : ''}
+    ${rws.length > 1 ? `<div class="chips">${rws.map(w => `<button class="chip" data-rw="${esc(w)}" type="button">${esc(w)}<span class="c">${all.filter(r => r[1] === w).length}</span></button>`).join('')}</div>` : ''}
   </div>
-  <div class="sec"><h3>السور</h3><span class="more">${list.length} تلاوة</span></div>
+  ${chips ? `<div class="chips" style="margin-bottom:6px">${chips}</div>` : ''}
+  <div class="sec"><h3>السور</h3><span class="more">${fmt(list.length)} تلاوة${rf ? ' · فلتر' : ''}</span></div>
   <div id="rrecs">${list.slice(0, S.limit).map((r, i) => rowHTML({ n: name, r }, 'r' + i, false)).join('')}</div>
   ${list.length > S.limit ? `<div class="empty"><button class="chip" data-more="1" type="button">عرض المزيد (${list.length - S.limit})</button></div>` : ''}`;
 }
@@ -1118,7 +1167,8 @@ function viewDash() {
   return `
   <div class="lhead"><div class="t" style="text-align:right"><h2>لوحة المكتبة</h2><div class="s">أرقام محسوبة من بيانات الموقع الحية</div></div></div>
   <div class="dhero">
-    <div class="dmark"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2C10.5 10.5 4 16.5 4 26.5V42h32V26.5C36 16.5 29.5 10.5 20 2z" fill="#12402F"/><path d="M20 6c-8 7-13 12-13 20.5V39h26V26.5C33 18 28 13 20 6z" fill="none" stroke="#D6B36C" stroke-opacity=".75" stroke-width="1.2"/></svg></div>
+    <div class="dmark">${BRAND_MARK}</div>
+    <div class="dt0">Tartil</div>
     <div class="dt1">${fmt(S.total)} تلاوة صوتية لـ${fmt(S.surahSet.size)} سورة</div>
     <div class="dt2">مكتبة تلاوات القرآن الكريم — بدون حسابات</div>
   </div>
@@ -1186,7 +1236,10 @@ function wire() {
   v.querySelectorAll('[data-back]').forEach(b => b.onclick = () => back());
   v.querySelectorAll('[data-reciter]').forEach(b => b.onclick = () => go('reciter', { name: b.dataset.reciter }));
   v.querySelectorAll('[data-surah]').forEach(b => b.onclick = () => { S.filter = { reciter: null, riwayah: null, kind: null, juz: null, surah: +b.dataset.surah }; go('results'); });
-  v.querySelectorAll('[data-facet-set]').forEach(b => b.onclick = () => { S.filter[b.dataset.facetSet] = b.dataset.facetSet === 'juz' || b.dataset.facetSet === 'surah' ? +b.dataset.val : b.dataset.val; go('results'); });
+  v.querySelectorAll('[data-facet-set]').forEach(b => b.onclick = () => {
+    S.filter[b.dataset.facetSet] = b.dataset.facetSet === 'juz' || b.dataset.facetSet === 'surah' ? +b.dataset.val : b.dataset.val;
+    if (S.view.name === 'reciters' || S.view.name === 'reciter') render(); else go('results');
+  });
   v.querySelectorAll('[data-clear]').forEach(b => b.onclick = () => { S.filter[b.dataset.clear] = null; render(); });
   v.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.limit += 60; render(); });
   v.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { S.filter.riwayah = b.dataset.rw; S.filter.reciter = S.view.params.name; go('results'); });
@@ -1203,12 +1256,14 @@ function wire() {
   }
   const fb = $('#filterBtn'); if (fb) fb.onclick = () => openSheet('main');
   const fb2 = $('#filterBtn2'); if (fb2) fb2.onclick = () => openSheet('main');
+  const fbr = $('#filterBtnR'); if (fbr) fbr.onclick = () => openSheet('main');
+  const fbr3 = $('#filterBtnR3'); if (fbr3) fbr3.onclick = () => openSheet('main');
 
   const rq = $('#rq');
   if (rq) {
     rq.oninput = () => {
       const qq = rq.value.trim();
-      $('#rlist').innerHTML = S.reciters.filter(r => r.n.indexOf(qq) >= 0).map(r => reciterRowHTML(r)).join('') || '<div class="empty">مفيش اسم مطابق</div>';
+      $('#rlist').innerHTML = filteredReciters(qq).map(r => reciterRowHTML(r)).join('') || '<div class="empty">مفيش اسم مطابق</div>';
       wireList($('#rlist'));
     };
     $$('.letters button', v).forEach(b => b.onclick = () => {
@@ -1224,7 +1279,7 @@ function wire() {
   const keys = {};
   const cur = S.view.name;
   if (cur === 'results') { const c = collectCached(S.limit); c.items.forEach((it, i) => keys['x' + i] = it); }
-  if (cur === 'reciter') { (S.byName.get(S.view.params.name) || []).slice(0, S.limit).forEach((r, i) => keys['r' + i] = { n: S.view.params.name, r }); }
+  if (cur === 'reciter') { reciterList(S.view.params.name).slice(0, S.limit).forEach((r, i) => keys['r' + i] = { n: S.view.params.name, r }); }
   if (cur === 'home') { load(LS.hist, []).slice(0, 5).forEach((h, i) => keys['hist' + i] = { n: h.n, r: [h.s, h.rw, h.k, [], h.u, h.sz, h.x] }); }
   if (cur === 'library') {
     load(LS.fav, []).forEach((f, i) => keys['fav' + i] = { n: f.n, r: [f.s, f.rw, f.k, [], f.u, f.sz, f.x] });
@@ -1282,9 +1337,17 @@ function closeSheet() {
   setTimeout(() => { $('#sheetWrap').hidden = true; }, 260);
   S.sheet.open = false;
 }
+/* applying the filter from inside القراء / a sheikh page filters in place
+   instead of jumping to the whole-library results list */
+function applySheet() {
+  closeSheet();
+  if (S.view.name === 'reciters' || S.view.name === 'reciter') { render(); return; }
+  go('results');
+}
 function paintSheet() {
   const body = $('#sheetBody'), foot = $('#sheetFoot'), title = $('#sheetTitle');
-  const keys = ['reciter', 'riwayah', 'kind', 'juz', 'surah'];
+  const onRec = S.view.name === 'reciters' || S.view.name === 'reciter';
+  const keys = onRec ? RF_KEYS : ['reciter', 'riwayah', 'kind', 'juz', 'surah'];
   const names = { reciter: 'القارئ', riwayah: 'الرواية', kind: 'نوع التلاوة', juz: 'الجزء', surah: 'السورة' };
   if (S.sheet.facet === 'menu') {
     title.textContent = 'القائمة';
@@ -1303,11 +1366,12 @@ function paintSheet() {
         <span class="k">${names[k]}</span>
         <span class="v ${S.filter[k] !== null ? 'set' : ''}">${esc(facetLabel(k, S.filter[k]))}</span>
         <svg class="ic"><use href="#i-chev"/></svg></button>`).join('');
-    const n = countAll();
-    foot.innerHTML = `<button class="apply" id="applyBtn" type="button">عرض ${fmt(n)} تلاوة</button>
+    const n = onRec ? (S.view.name === 'reciter' ? reciterList(S.view.params.name).length : filteredReciters('').length) : countAll();
+    const lbl0 = S.view.name === 'reciters' ? 'قارئ' : 'تلاوة';
+    foot.innerHTML = `<button class="apply" id="applyBtn" type="button">عرض ${fmt(n)} ${lbl0}</button>
       ${activeCount() ? `<button class="chip" id="resetBtn" type="button" style="margin-top:8px;width:100%;justify-content:center">إعادة تعيين الفلتر</button>` : ''}`;
     body.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.sheet.facet = b.dataset.f; paintSheet(); });
-    $('#applyBtn').onclick = () => { closeSheet(); go('results'); };
+    $('#applyBtn').onclick = () => applySheet();
     const rb = $('#resetBtn'); if (rb) rb.onclick = () => { S.filter = { reciter: null, riwayah: null, kind: null, juz: null, surah: null }; paintSheet(); };
     return;
   }
@@ -1341,9 +1405,12 @@ function paintSheet() {
       vals.filter(v => v.v !== NONE && String(v.v).indexOf(q) >= 0).map(v => optHTML(v.v, v.c, cur === v.v)).join('');
     $('#opts').querySelectorAll('[data-opt]').forEach(b => b.onclick = () => setVal(b.dataset.opt));
   };
-  const n = countAll();
-  foot.innerHTML = `<button class="apply" id="applyBtn2" type="button">عرض ${fmt(n)} تلاوة</button>`;
-  $('#applyBtn2').onclick = () => { closeSheet(); go('results'); };
+  const n2 = S.view.name === 'reciters' ? filteredReciters('').length
+    : S.view.name === 'reciter' ? reciterList(S.view.params.name).length
+    : countAll();
+  const lbl = S.view.name === 'reciters' ? 'قارئ' : 'تلاوة';
+  foot.innerHTML = `<button class="apply" id="applyBtn2" type="button">تطبيق الفلتر · ${fmt(n2)} ${lbl}</button>`;
+  $('#applyBtn2').onclick = () => applySheet();
 }
 
 /* ---------- player ---------- */
@@ -1555,6 +1622,7 @@ function applyHash() {
 }
 
 
+const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
 window.TARTIL = { go, openSheet, playQueue, state: S, player: P, data: D, refresh: refreshNow, surahs: SURAH_NAMES };
 boot().then(() => { applyHash(); });
 window.addEventListener('popstate', () => {
