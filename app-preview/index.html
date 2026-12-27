@@ -440,6 +440,11 @@ a.facet{text-decoration:none;color:inherit}
 .dqi .end{gap:6px;align-items:center}
 .dlx2.gold{color:var(--gold)}
 
+/* source that does not allow downloads */
+.dlb.dlno{opacity:.45;color:#9FB3A8;border-color:rgba(255,255,255,.12);cursor:pointer}
+.nondl{color:#C9A87C}
+.dlrow .dlno{font-size:10px;color:#9FB3A8}
+
 </style>
 </head>
 <body>
@@ -616,13 +621,12 @@ function srcOf(u) {
     if (host.indexOf('islamic.network') >= 0) return { l: 'alquran.cloud', u: 'https://alquran.cloud/reciters' };
     if (host.indexOf('archive.org') >= 0) return { l: 'archive.org', u: 'https://archive.org/' };
     if (host.indexOf('quranicaudio') >= 0) return { l: 'quranicaudio.com', u: 'https://quranicaudio.com/' };
+    if (host) return { l: host.replace(/^www\./, ''), u: 'https://' + host + '/' };
   } catch (e) {}
   return null;
 }
 function dlBtnHTML(u, name, rec) {
-  const lab = dlSource(u);
-  if (lab === 'Way2Quran') return `<button class="dlno" data-dlwhy="1" type="button" aria-label="بث فقط">بث فقط</button>`;
-  if (!canDL(u)) return '';
+  if (!canDL(u)) return `<button class="dlb dlno" data-dlwhy="1" type="button" aria-disabled="true" aria-label="التنزيل غير متاح"><svg class="ic"><use href="#i-dl"/></svg></button>`;
   const st = DL.stateOf(u);
   const ds = DL.status[u];
   const attrs = `data-dl="${esc(u)}" data-dln="${esc(name || '')}" data-dls="${rec[0]}" data-dlrw="${esc(rec[1] || '')}" data-dlk="${esc(rec[2] || '')}" data-dlsz="${rec[5] || 0}"`;
@@ -1104,7 +1108,7 @@ function rowHTML(item, key, withReciter = true) {
     <div class="n">${r[0]}</div>
     <div class="info">
       <div class="h">سورة ${esc(surahName(r[0]))}</div>
-      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}</div>
+      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}${canDL(r[4]) ? '' : ' · <span class="nondl">المصدر لا يسمح بالتحميل</span>'}</div>
       ${canDL(r[4]) ? `<div class="rst" data-rst="${esc(r[4])}"></div>` : ''}
     </div>
     <div class="end">
