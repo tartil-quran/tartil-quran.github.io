@@ -23,10 +23,21 @@ jobs:
           node-version: '20'
       - name: Install bubblewrap
         run: npm install -g @bubblewrap/cli
-      - name: Accept SDK licenses and install
+      - name: Ensure signing keystore
+        run: |
+          if [ ! -f tartil.keystore ]; then
+            keytool -genkeypair -v -keystore tartil.keystore -alias tartil -keyalg RSA -keysize 2048 \
+              -validity 10000 -storepass tartil-build -keypass tartil-build \
+              -dname "CN=Tartil, O=Tartil, C=EG" -storetype PKCS12
+            git config user.email "github-actions@users.noreply.github.com"
+            git config user.name "github-actions"
+            git add -f tartil.keystore
+            git commit -m "build: add signing keystore" || true
+            git push || true
+          fi
+      - name: Install android sdk
         run: |
           yes | bubblewrap install --skipPwaValidation || true
-          ls -la ~/.bubblewrap 2>/dev/null || true
       - name: Build APK
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: tartil-build
