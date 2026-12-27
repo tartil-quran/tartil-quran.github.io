@@ -426,6 +426,20 @@ a.facet{text-decoration:none;color:inherit}
 .rstx{background:none;border:0;color:#E2A0A0;font-family:inherit;font-size:9.5px;text-decoration:underline;padding:0 4px}
 .dlb.fail{color:#E2A0A0}
 
+/* full download queue in the downloads page */
+.dlst{display:inline-block;padding:1px 6px;border-radius:6px;font-size:10.5px;line-height:1.7;background:rgba(255,255,255,.06);color:#9FB3A8;vertical-align:1px}
+.dlst.on{color:#8FD3AE;background:rgba(80,190,130,.13)}
+.dlst.off{color:#C9A87C;background:rgba(200,160,90,.13)}
+.dlst.fail{color:#E39A9A;background:rgba(220,110,110,.13)}
+.dqi .s .dlb{width:24px;height:24px;flex:0 0 24px;vertical-align:-8px;margin-inline-start:4px;border-width:1px}
+.dqi .s .dlb.busy{background:transparent;border-color:transparent}
+.dqi .s .dlb .ring{width:24px;height:24px}
+.dqi .s .dlb .ring b{font-size:8px}
+.dqi .s .dlb .ic{width:12px;height:12px}
+.sec .more .dlx2{margin-inline-start:10px}
+.dqi .end{gap:6px;align-items:center}
+.dlx2.gold{color:var(--gold)}
+
 </style>
 </head>
 <body>
@@ -1409,6 +1423,13 @@ function wire() {
     for (const m of Array.from(DL.metas.values())) if (m.n === n && (m.rw || 'روايات متعددة') === rw) await DL.del(m.u);
     render(); toast('اتمسح تصنيف ' + rw);
   });
+  v.querySelectorAll('[data-dlretry]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const u = b.dataset.dlretry, it = DL.items.get(u); if (!it) return;
+    DL.uncancel(u); delete DL.status[u];
+    DL.failed = (DL.failed || []).filter(f => (f.it || {}).u !== u);
+    dlQueue([{ u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k }]);
+  });
   v.querySelectorAll('[data-offback]').forEach(b => b.onclick = () => go('offline', {}, false));
   v.querySelectorAll('[data-dlplay]').forEach(b => b.onclick = async () => {
     const u = b.dataset.dlplay, m = DL.metas.get(u);
@@ -1791,7 +1812,7 @@ function bytes(n) {
   return Math.max(1, Math.round(n / 1024)) + ' كيلو';
 }
 const DL = {
-  db: null, ctrl: {}, cancelled: new Set(), metas: new Map(), objUrls: new Map(), prog: {}, status: {}, recv: {}, tot: {}, jobs: [], running: false, failed: [], qDone: 0, qTotal: 0,
+  db: null, ctrl: {}, cancelled: new Set(), items: new Map(), metas: new Map(), objUrls: new Map(), prog: {}, status: {}, recv: {}, tot: {}, jobs: [], running: false, failed: [], qDone: 0, qTotal: 0,
   open() {
     return new Promise((res, rej) => {
       if (this.db) return res(this.db);
@@ -1842,15 +1863,37 @@ const DL = {
   partsPut(u, got, chunks) { return new Promise(res => { try { const q = this.st('parts', 'readwrite').put({ u: u, got: got, chunks: chunks }); q.onsuccess = () => res(true); q.onerror = () => res(false); } catch (e) { res(false); } }); },
   partsDel(u) { return new Promise(res => { try { const q = this.st('parts', 'readwrite').delete(u); q.onsuccess = () => res(true); q.onerror = () => res(false); } catch (e) { res(false); } }); },
   qGet() { return new Promise(res => { try { const q = this.st('queue', 'readonly').get('q'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } }); },
+  cLoad() {
+    try {
+      const a = JSON.parse(localStorage.getItem('tartil-dlcancel') || '[]') || [];
+      const cut = Date.now() - 14 * 864e5;
+      a.filter(x => x && x.u && (x.at || 0) > cut).forEach(x => this.cancelled.add(x.u));
+      this.cSave();
+    } catch (e) {}
+  },
+  cSave() {
+    try { localStorage.setItem('tartil-dlcancel', JSON.stringify(Array.from(this.cancelled).map(u => ({ u: u, at: Date.now() })))); } catch (e) {}
+  },
+  uncancel(u) { if (this.cancelled.delete(u)) this.cSave(); },
   saveQ() {
-    const pending = (this.jobs || []).filter(it => !this.metas.has(it.u));
-    const rec = { jobs: this.jobs || [], pending: pending.map(it => it.u), at: Date.now() };
+    const live = (this.jobs || []).filter(it => !this.metas.has(it.u) && !this.cancelled.has(it.u));
+    const rec = { jobs: live, pending: live.map(it => it.u), items: Array.from(this.items.values()),
+      cancelled: Array.from(this.cancelled), failed: (this.failed || []).map(f => ({ u: f.it.u, why: f.why })), at: Date.now() };
     try { this.st('queue', 'readwrite').put(rec, 'q'); } catch (e) {}
+  },
+  async restore() {
+    const q = await this.qGet(); if (!q) return;
+    (q.items || []).forEach(it => { if (it && it.u) this.items.set(it.u, it); });
+    (q.cancelled || []).forEach(u => this.cancelled.add(u));
+    this.cSave();
+    this.failed = (q.failed || []).map(f => ({ it: this.items.get(f.u) || { u: f.u }, why: f.why }));
+    (q.jobs || []).forEach(it => { if (it && it.u && !this.metas.has(it.u) && !this.cancelled.has(it.u)) this.status[it.u] = 'wait'; });
   },
   clearQ() { try { this.st('queue', 'readwrite').delete('q'); } catch (e) {} },
   async resumeQueue() {
     const q = await this.qGet(); if (!q || !q.jobs || !q.jobs.length) return;
-    const pending = q.jobs.filter(it => !this.metas.has(it.u));
+    const pending = q.jobs.filter(it => !this.metas.has(it.u) && !this.cancelled.has(it.u));
+    for (const it of q.jobs) { if (this.cancelled.has(it.u)) { this.status[it.u] = 'off'; await this.partsDel(it.u); } }
     if (!pending.length) { this.clearQ(); return; }
     toast('بيكمّل تنزيل ' + pending.length + ' تلاوة من آخر مرة');
     dlQueue(pending);
@@ -1867,6 +1910,8 @@ const DL = {
     try {
       await this.open();
       await this.migrateOld();
+      this.cLoad();
+      await this.restore();
       (await this.all()).forEach(m => this.metas.set(m.u, m));
     } catch (e) { console.warn('offline store', e); }
   },
@@ -1947,6 +1992,7 @@ async function dlOne(it) {
 async function dlQueue(items) {
   if (DL.running) { items.forEach(it => DL.jobs.push(it)); return; }
   DL.jobs = items.slice();
+  items.forEach(it => { if (it && it.u) DL.items.set(it.u, { u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k }); });
   DL.running = true; DL.failed = [];
   DL.qDone = 0; DL.qTotal = DL.jobs.length;
   DL.jobs.forEach(it => { if (!DL.metas.has(it.u)) DL.status[it.u] = DL.status[it.u] || 'wait'; });
@@ -1955,12 +2001,12 @@ async function dlQueue(items) {
     if (DL.cancelled.has(it.u)) { DL.status[it.u] = 'off'; delete DL.prog[it.u]; DL.qDone++; paintFloat(); continue; }
     if (DL.metas.has(it.u)) { DL.status[it.u] = 'done'; DL.qDone++; paintFloat(); continue; }
     try { await dlOne(it); }
-    catch (e) { DL.failed.push({ it: it, why: e.message }); }
+    catch (e) { if (DL.cancelled.has(it.u)) { DL.status[it.u] = 'off'; delete DL.prog[it.u]; } else DL.failed.push({ it: it, why: e.message }); }
     DL.qDone++;
     DL.saveQ(); paintFloat(); if (S.sheet.facet === 'dl') paintDl();
   }
   DL.running = false;
-  DL.clearQ();
+  if (!DL.cancelled.size && !DL.failed.length) DL.clearQ(); else DL.saveQ();
   if (S.view.name === 'offline') render();
   if (S.sheet.facet === 'dl') paintDl();
   const total = DL.qTotal;
@@ -1973,13 +2019,16 @@ async function dlQueue(items) {
 }
 
 function dlCancel(u) {
-  DL.cancelled.add(u);
+  DL.cancelled.add(u); DL.cSave();
+  DL.jobs = (DL.jobs || []).filter(it => it.u !== u);
+  if (!DL.items.has(u)) { const j = (DL.jobs || []).find(x => x.u === u); if (j) DL.items.set(u, { u: j.u, n: j.n, s: j.s, rw: j.rw, k: j.k }); }
   const ac = DL.ctrl[u];
   if (ac) { try { ac.abort(); } catch (e) {} delete DL.ctrl[u]; }
-  delete DL.prog[u]; DL.status[u] = 'off';
-  DL.partsDel(u);
+  delete DL.prog[u]; delete DL.recv[u]; delete DL.tot[u]; DL.status[u] = 'off';
+  Promise.resolve().then(() => DL.partsDel(u));
+  DL.saveQ();
   paintDl(); paintFloat();
-  toast('اتلغى تنزيل السورة');
+  toast('اتلغى التنزيل — مش هيكمّل بعد الريفريش');
 }
 function dlAmt(u) {
   const got = DL.recv[u] || 0, tot = DL.tot[u] || 0;
@@ -2022,8 +2071,20 @@ function paintRowStates() {
     else { el.className = 'rst'; el.innerHTML = ''; }
   });
 }
+function dlSig() {
+  let o = '';
+  DL.items.forEach((it, u) => { o += u + ':' + (DL.metas.has(u) ? 'd' : DL.cancelled.has(u) ? 'o' : (DL.status[u] || 'w')) + ','; });
+  DL.metas.forEach((m, u) => { if (!DL.items.has(u)) o += u + ':d,'; });
+  return o;
+}
 function paintFloat() {
   try { paintButtons(); } catch (e) {}
+  try {
+    if (S.view.name === 'offline') {
+      const g = dlSig();
+      if (g !== DL._sig) { DL._sig = g; clearTimeout(DL._t); DL._t = setTimeout(() => { if (S.view.name === 'offline') render(); }, 300); }
+    }
+  } catch (e) {}
   try { paintRowStates(); } catch (e) {}
   const el = $('#dlFloat'); if (!el) return;
   const show = !!DL.qTotal && !(S.sheet && S.sheet.open) && S.view.name !== 'offline';
@@ -2117,55 +2178,98 @@ function paintDl() {
   const all = $('#dlAll'); if (all) all.onclick = () => { scoped.forEach(i => { if (!DL.metas.has(i.u)) sel.add(i.u); }); paintDl(); };
   const none = $('#dlNone'); if (none) none.onclick = () => { sel.clear(); paintDl(); };
   const delAll = $('#dlDelAll'); if (delAll) delAll.onclick = async () => { await DL.clearAll(); S.sheet.sel.clear(); paintDl(); toast('اتمسحت التلاوات المحمّلة'); };
-  const go = $('#dlGo'); if (go) go.onclick = () => { DL.cancelled = new Set(); dlQueue(selItems); paintDl(); };
+  const go = $('#dlGo'); if (go) go.onclick = () => { selItems.forEach(it => DL.uncancel(it.u)); dlQueue(selItems); paintDl(); };
 }
 
+function dlEntries() {
+  const map = new Map();
+  DL.metas.forEach(m => map.set(m.u, { u: m.u, n: m.n, s: m.s, rw: m.rw, k: m.k, sz: m.sz, st: 'done' }));
+  DL.items.forEach(it => {
+    if (map.has(it.u)) return;
+    const st = DL.cancelled.has(it.u) ? 'off' : (DL.status[it.u] || 'wait');
+    if (!DL.cancelled.has(it.u) && !DL.status[it.u]) return;
+    map.set(it.u, { u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k, sz: 0,
+      st: st === 'run' ? 'run' : st === 'fail' ? 'fail' : st === 'off' ? 'off' : 'wait' });
+  });
+  return Array.from(map.values());
+}
+function dlCount(list) {
+  return { done: list.filter(x => x.st === 'done').length, run: list.filter(x => x.st === 'run').length,
+    wait: list.filter(x => x.st === 'wait').length, off: list.filter(x => x.st === 'off').length,
+    fail: list.filter(x => x.st === 'fail').length };
+}
+function dlSub(c, sz) {
+  return [c.done ? fmt(c.done) + ' محمّلة' : '', c.run ? fmt(c.run) + ' بيتحمّل' : '',
+    c.wait ? fmt(c.wait) + ' في الانتظار' : '', c.off ? fmt(c.off) + ' ملغي' : '',
+    c.fail ? fmt(c.fail) + ' فشل' : ''].filter(Boolean).join(' · ') + (c.done && sz ? ' · ' + bytes(sz) : '');
+}
+function dlStCell(e) {
+  if (e.st === 'done') return `<span class="dlst on">محمّلة · ${bytes(e.sz)}</span>`;
+  if (e.st === 'run') return `<span class="dlb busy" data-dl="${esc(e.u)}">${ringHTML(e.u)}</span>`;
+  if (e.st === 'wait') return `<span class="dlb wait" data-dl="${esc(e.u)}"><svg class="ic"><use href="#i-clock"/></svg></span>`;
+  if (e.st === 'fail') return `<span class="dlst fail">فشل</span>`;
+  return `<span class="dlst off">ملغي</span>`;
+}
+function dlRowOf(e) {
+  const acts = e.st === 'done'
+    ? `<button class="pb" data-dlplay="${esc(e.u)}" type="button" aria-label="تشغيل"><svg class="ic"><use href="#i-play"/></svg></button>
+       <button class="dlb del" data-dldel="${esc(e.u)}" type="button" aria-label="حذف"><svg class="ic"><use href="#i-x"/></svg></button>`
+    : (e.st === 'run' || e.st === 'wait')
+      ? `<button class="dlx2" data-dlcancel="${esc(e.u)}" type="button">إلغاء</button>`
+      : `<button class="dlx2 gold" data-dlretry="${esc(e.u)}" type="button">${e.st === 'fail' ? 'إعادة المحاولة' : 'تنزيل'}</button>`;
+  return `<div class="row dqi">
+    <div class="n">${e.s}</div>
+    <div class="info"><div class="h">سورة ${esc(surahName(e.s))}</div>
+      <div class="s">${esc(kindLabel(e.k))}${e.rw ? ' · ' + esc(e.rw) : ''} · ${dlStCell(e)}</div></div>
+    <div class="end">${acts}</div></div>`;
+}
 function viewOffline() {
-  const metas = Array.from(DL.metas.values()).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const ents = dlEntries();
+  const doneAll = ents.filter(e => e.st === 'done');
   const total = DL.total();
-  const byRec = {};
-  metas.forEach(m => { (byRec[m.n] = byRec[m.n] || []).push(m); });
   const sel = S.view.params && S.view.params.reciter;
-  const qcard = DL.qTotal ? (() => {
-    const pct = Math.round(DL.qDone / DL.qTotal * 100);
+  const active = ents.filter(e => e.st === 'run' || e.st === 'wait');
+  const qcard = active.length ? (() => {
+    const c = dlCount(ents);
     const cur = Object.keys(DL.prog)[0];
+    const pct = c.done + c.run + c.wait ? Math.round(c.done / (c.done + c.run + c.wait) * 100) : 0;
     return `<div class="dcard" style="margin-bottom:12px">
-      <div class="dt"><span class="dn">${DL.running ? 'بيتنزّل دلوقتي' : 'آخر عملية تنزيل'}</span><span class="dc">\u200F${fmt(Math.min(DL.qTotal, DL.qDone + (cur ? 1 : 0)))} من ${fmt(DL.qTotal)} · ${cur ? dlAmt(cur) : pct + '%'}</span></div>
+      <div class="dt"><span class="dn">${DL.running ? 'بيتنزّل دلوقتي' : 'في الانتظار'}</span><span class="dc">\u200F${fmt(c.done)} خلصوا · ${fmt(c.run + c.wait)} فاضلين</span></div>
       <div class="drail"><i style="width:${Math.max(2, pct)}%"></i></div>
-      <div class="dlqnote">${cur ? 'بيتحمّل: سورة ' + esc(surahName((DL.jobs.find(j => j.u === cur) || {}).s || '')) + ' · ' + dlAmt(cur) : (DL.failed.length ? DL.failed.length + ' تلاوة فشلت — تقدر تعيد المحاولة من صفحة القارئ.' : 'كل التلاوات المختارة اتخزنت على الجهاز.')}</div>
+      <div class="dlqnote">${cur ? 'بيتحمّل: سورة ' + esc(surahName((DL.items.get(cur) || {}).s || '')) + ' · ' + dlAmt(cur) : 'الطابور مستني يبدأ.'}</div>
     </div>`; })() : '';
+
+  const byRec = {};
+  ents.forEach(e => { const n = e.n || 'قارئ'; (byRec[n] = byRec[n] || []).push(e); });
 
   if (sel) {
     const list = (byRec[sel] || []).slice().sort((a, b) => a.s - b.s);
-    const sz = list.reduce((a, m) => a + (m.sz || 0), 0);
+    const c = dlCount(list);
+    const sz = list.filter(e => e.st === 'done').reduce((a, e) => a + (e.sz || 0), 0);
     const byRw = {};
-    list.forEach(m => { const k = m.rw || 'روايات متعددة'; (byRw[k] = byRw[k] || []).push(m); });
-    const rwKeys = Object.keys(byRw);
-    const rowOf = m => `<div class="row">
-      <div class="n">${m.s}</div>
-      <div class="info"><div class="h">سورة ${esc(surahName(m.s))}</div><div class="s">${esc(m.n || '')} · ${esc(kindLabel(m.k))} · ${esc(m.rw || '')} · ${bytes(m.sz)} · محمّلة</div></div>
-      <div class="end"><button class="pb" data-dlplay="${esc(m.u)}" type="button" aria-label="تشغيل"><svg class="ic"><use href="#i-play"/></svg></button>
-        <button class="dlb del" data-dldel="${esc(m.u)}" type="button" aria-label="حذف"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    </div>`;
+    list.forEach(e => { const k = e.rw || 'روايات متعددة'; (byRw[k] = byRw[k] || []).push(e); });
+    const rwKeys = Object.keys(byRw).sort();
     return `<div class="lhead"><button class="iconbtn" data-offback="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
-      <div class="t"><h2 style="font-size:17px">${esc(sel)}</h2><div class="s">${fmt(list.length)} تلاوة محمّلة · ${bytes(sz)}</div></div></div>
-    ${rwKeys.length > 1 ? `<div class="dlrws" style="margin-bottom:8px">${rwKeys.map(k => `<span class="chip on" style="pointer-events:none">${esc(k)}<span class="c">${byRw[k].length}</span></span>`).join('')}</div>` : ''}
-    ${rwKeys.map(k => `<div class="sec"><h3>${esc(k)}</h3><span class="more">${byRw[k].length} تلاوة <button class="dlx2" data-dlrwdel="${esc(sel)}|${esc(k)}" type="button">حذف الكل</button></span></div>
-      <div>${byRw[k].sort((a, b) => a.s - b.s).map(rowOf).join('')}</div>`).join('')}`;
+      <div class="t"><h2 style="font-size:17px">${esc(sel)}</h2><div class="s">${dlSub(c, sz)}</div></div></div>
+    ${rwKeys.map(k => { const cc = dlCount(byRw[k]);
+      return `<div class="sec"><h3>${esc(k)}</h3><span class="more">${dlSub(cc, 0).replace(/^ · /, '')}${cc.done ? ` <button class="dlx2" data-dlrwdel="${esc(sel)}|${esc(k)}" type="button">حذف الكل</button>` : ''}</span></div>
+      <div>${byRw[k].sort((a, b) => a.s - b.s).map(dlRowOf).join('')}</div>`; }).join('')}`;
   }
 
-  const recs = Object.keys(byRec).map(n => ({ n, items: byRec[n], sz: byRec[n].reduce((a, m) => a + (m.sz || 0), 0), rws: new Set(byRec[n].map(m => m.rw).filter(Boolean)).size }))
+  const recs = Object.keys(byRec).map(n => { const c = dlCount(byRec[n]);
+      return { n, items: byRec[n], c, sz: byRec[n].filter(e => e.st === 'done').reduce((a, e) => a + (e.sz || 0), 0),
+        rws: new Set(byRec[n].map(e => e.rw).filter(Boolean)).size }; })
     .sort((a, b) => b.items.length - a.items.length);
   return `<div class="lhead"><button class="iconbtn" data-back="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
-    <div class="t"><h2>التحميلات</h2><div class="s">${fmt(recs.length)} قارئ · ${fmt(metas.length)} تلاوة · ${bytes(total)}</div></div>
-    ${metas.length ? '<button class="iconbtn" id="dlClear" type="button" aria-label="مسح الكل"><svg class="ic"><use href="#i-x"/></svg></button>' : ''}</div>
+    <div class="t"><h2>التحميلات</h2><div class="s">${fmt(recs.length)} قارئ · ${fmt(doneAll.length)} محمّلة${active.length ? ' · ' + fmt(active.length) + ' في الطابور' : ''} · ${bytes(total)}</div></div>
+    ${doneAll.length ? '<button class="iconbtn" id="dlClear" type="button" aria-label="مسح الكل"><svg class="ic"><use href="#i-x"/></svg></button>' : ''}</div>
   ${qcard}
   ${recs.length ? recs.map(r => `<div class="row" data-dlrec-open="${esc(r.n)}">
       <div class="info"><div class="h" style="font-size:15px;font-family:Tajawal;font-weight:500">${esc(r.n)}</div>
-        <div class="s">${fmt(r.items.length)} تلاوة${r.rws > 1 ? ' · ' + r.rws + ' روايات' : ''} · ${bytes(r.sz)}</div></div>
-      <div class="end"><button class="dlb del" data-dlrecdel="${esc(r.n)}" type="button" aria-label="حذف تلاوات الشيخ"><svg class="ic"><use href="#i-x"/></svg></button>
+        <div class="s">${dlSub(r.c, r.sz)}${r.rws > 1 ? ' · ' + r.rws + ' روايات' : ''}</div></div>
+      <div class="end">${r.c.done ? `<button class="dlb del" data-dlrecdel="${esc(r.n)}" type="button" aria-label="حذف تلاوات الشيخ"><svg class="ic"><use href="#i-x"/></svg></button>` : ''}
         <svg class="ic" style="width:16px;height:16px;color:#5C6A62"><use href="#i-chev"/></svg></div>
-    </div>`).join('') : `<div class="empty">مفيش تلاوات محمّلة لسه.<br>افتح صفحة أي قارئ ودوس «تحميل كل السور المتاحة» عشان تسمعها من غير نت.</div>`}`;
+    </div>`).join('') : `<div class="empty">مفيش حاجة في التحميلات لسه.<br>افتح صفحة أي قارئ ودوس أيقونة التنزيل عشان تسمعها من غير نت.</div>`}`;
 }
 
 /* ---------- deep links ---------- */
