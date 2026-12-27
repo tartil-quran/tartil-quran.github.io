@@ -1415,6 +1415,7 @@ function wire() {
     e.stopPropagation();
     const u = b.dataset.dl;
     if (DL.metas.has(u) || DL.prog[u] != null) return;
+    DL.uncancel(u); delete DL.status[u]; DL.failed = (DL.failed || []).filter(f => (f.it || {}).u !== u);
     dlQueue([{ u: u, n: b.dataset.dln, s: +b.dataset.dls, rw: b.dataset.dlrw, k: b.dataset.dlk, sz: +b.dataset.dlsz }]);
   });
   const dlrec = v.querySelector('[data-dlrec]');
