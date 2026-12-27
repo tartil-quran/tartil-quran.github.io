@@ -9,7 +9,9 @@ out.innerHTML=items.slice(0,60).map(function(x){return '<li><a class="qv-row" hr
 form.addEventListener('submit',function(e){e.preventDefault();var t=(q.value||'').trim();if(t.length<2)return;
   load().then(function(d){if(!d){out.innerHTML='<li class="qv-empty">تعذّر تحميل الفهرس.</li>';return;}
   var norm=function(s){return s.replace(/[\u064B-\u0652\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');};
-  var nt=norm(t);render(d.filter(function(x){return norm(x.n).indexOf(nt)>-1;}));});});
+  var nt=norm(t);
+  var rank=function(n){var nn=norm(n);if(nn.indexOf(nt)===0)return 0;var ws=nn.split(/\s+/);for(var i=0;i<ws.length;i++){if(ws[i].indexOf(nt)===0)return 1;}return 2;};
+  render(d.filter(function(x){return norm(x.n).indexOf(nt)>-1;}).sort(function(a,b){var ra=rank(a.n),rb=rank(b.n);return ra!==rb?ra-rb:norm(a.n).localeCompare(norm(b.n),'ar');}));});});
 if(location.search){var m=/[?&]q=([^&]*)/.exec(location.search);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '));
   form.dispatchEvent(new Event('submit'));}}
 })();(function(){'use strict';
