@@ -947,7 +947,7 @@ function filteredReciters(q) {
     for (let i = 0; i < list.length; i++) if (matchRec(name, list[i], 'reciter')) c++;
     if (c) out.push({ n: name, count: c });
   });
-  out.sort((a, b) => b.count - a.count || a.n.localeCompare(b.n, 'ar'));
+  out.sort((a, b) => (qq ? rankName(a.n, q) - rankName(b.n, q) : 0) || b.count - a.count || a.n.localeCompare(b.n, 'ar'));
   return out;
 }
 
@@ -1222,6 +1222,21 @@ function norm(s) {
     .trim().toLowerCase();
 }
 const normLoose = s => norm(s).replace(/\s+/g, '');
+/* ترتيب نتائج البحث: 0 الاسم يبدأ بالكلمة، 1 كلمة جوّه الاسم تبدأ بيها، 2 الكلمة جوّه الاسم، 3 كل الكلمات موجودة، 9 مش مطابق */
+function rankName(name, q) {
+  const nq = normLoose(q);
+  if (!nq) return 9;
+  const nn = normLoose(name);
+  const toks = norm(q).split(' ').filter(Boolean);
+  if (!toks.length) return 9;
+  const first = toks[0];
+  if (nn.indexOf(nq) === 0) return 0;
+  const words = norm(name).split(' ').filter(Boolean);
+  if (words.some(w => w.indexOf(first) === 0)) return 1;
+  if (nn.indexOf(nq) > 0) return 2;
+  if (toks.length > 1 && toks.every(t => nn.indexOf(t) >= 0)) return 3;
+  return 9;
+}
 
 function hitName(name, slug, q) {
   const nq = normLoose(q);
@@ -1237,8 +1252,10 @@ function hitName(name, slug, q) {
 function searchAll(q) {
   const query = (q || '').trim();
   if (!query) return { recs: [], surahs: [] };
-  const recs = S.reciters.filter(r => hitName(r.n, r.slug, query));
-  const surahs = SURAH_NAMES.map((n, i) => ({ n, i: i + 1 })).filter(s => s.n && hitName(s.n, '', query));
+  const recs = S.reciters.filter(r => hitName(r.n, r.slug, query))
+    .sort((a, b) => rankName(a.n, query) - rankName(b.n, query) || a.n.localeCompare(b.n, 'ar'));
+  const surahs = SURAH_NAMES.map((n, i) => ({ n, i: i + 1 })).filter(s => s.n && hitName(s.n, '', query))
+    .sort((a, b) => rankName(a.n, query) - rankName(b.n, query));
   return { recs, surahs };
 }
 
