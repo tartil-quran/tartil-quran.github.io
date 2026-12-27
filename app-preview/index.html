@@ -1147,7 +1147,7 @@ function viewReciter(name) {
       const rwsDl = Array.from(new Set(avail.map(r => r[1]).filter(Boolean)));
       const pick = rwsDl.length > 1 ? (rwsDl.includes(S.dlRw) ? S.dlRw : null) : rwsDl[0];
       const scoped = pick ? avail.filter(r => r[1] === pick) : avail;
-      const chips = rwsDl.length > 1 ? `<div class="dlrws">${rwsDl.map(w => `<button class="chip ${pick === w ? 'on' : ''}" data-dlrw="${esc(w)}" type="button">${esc(w)}<span class="c">${avail.filter(r => r[1] === w).length}</span></button>`).join('')}${`<button class="chip ${pick ? '' : 'on'}" data-dlrw="" type="button">كل الروايات<span class="c">${avail.length}</span></button>`}</div>` : '';
+      const chips = rwsDl.length > 1 ? `<div class="dlrws">${rwsDl.map(w => `<button class="chip ${pick === w ? 'on' : ''}" data-dlrwpick="${esc(w)}" type="button">${esc(w)}<span class="c">${avail.filter(r => r[1] === w).length}</span></button>`).join('')}${`<button class="chip ${pick ? '' : 'on'}" data-dlrwpick="" type="button">كل الروايات<span class="c">${avail.length}</span></button>`}</div>` : '';
       return chips + `<button class="btn-dark wide" data-dlall="1" type="button"><svg class="ic"><use href="#i-dl"/></svg>تحميل كل السور المتاحة (${scoped.length})${pick ? ' · ' + esc(pick) : ''}</button>`;
     })()}
     ${rws.length > 1 ? `<div class="chips">${rws.map(w => `<button class="chip" data-rw="${esc(w)}" type="button">${esc(w)}<span class="c">${all.filter(r => r[1] === w).length}</span></button>`).join('')}</div>` : ''}
@@ -1376,7 +1376,7 @@ function wire() {
     if (!items.length) { toast('كل السور المتاحة محمّلة بالفعل'); return; }
     dlQueue(items); toast('بدأ تنزيل ' + items.length + ' تلاوة' + (pick ? ' · ' + pick : '')); paintFloat();
   };
-  v.querySelectorAll('[data-dlrw]').forEach(b => b.onclick = () => { S.dlRw = b.dataset.dlrw || null; render(); });
+  v.querySelectorAll('[data-dlrwpick]').forEach(b => b.onclick = () => { S.dlRw = b.dataset.dlrwpick || null; render(); });
   v.querySelectorAll('[data-dlrec-open]').forEach(b => b.onclick = () => go('offline', { reciter: b.dataset.dlrecOpen }, false));
   v.querySelectorAll('[data-offback]').forEach(b => b.onclick = () => go('offline', {}, false));
   v.querySelectorAll('[data-dlplay]').forEach(b => b.onclick = async () => {
