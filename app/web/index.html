@@ -463,6 +463,18 @@ a.facet{text-decoration:none;color:inherit}
 .cf .cfa .no{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#E9E3D4}
 .cf .cfa .yes{background:rgba(226,160,160,.16);border:1px solid rgba(226,160,160,.45);color:#F2BBBB}
 .cf .cfa .yes:active{background:rgba(226,160,160,.28)}
+/* ---------- update banner ---------- */
+.upbar{position:absolute;top:0;left:0;right:0;z-index:75;display:flex;align-items:center;gap:8px;
+  padding:calc(6px + env(safe-area-inset-top)) 12px 6px;
+  background:linear-gradient(90deg,#2C4F3B,#1B3327);border-bottom:1px solid rgba(214,179,108,.38);
+  box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.upbar .upt{flex:1;min-width:0;font-size:12px;line-height:1.45;color:#EDDCB2}
+.upbar .upgo{flex:0 0 auto;height:30px;padding:0 14px;border-radius:15px;background:var(--gold);color:#0B1512;
+  font-size:12px;font-weight:500;display:flex;align-items:center;text-decoration:none}
+.upbar .upx{flex:0 0 auto;width:28px;height:28px;border-radius:14px;background:rgba(255,255,255,.09);
+  display:flex;align-items:center;justify-content:center;color:#D6CDB8}
+.upbar .upx .ic{width:15px;height:15px}
+.app.hasup .view{padding-top:56px}
 
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-87YTJ8MNTX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-87YTJ8MNTX",{send_page_view:false});</script><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon-180.png"><meta name="theme-color" content="#0B1512">
@@ -748,45 +760,167 @@ function artSVG(name, seed) {
 /* ---------- data layer: live site snapshot + offline cache ---------- */
 const DATA_FILES = ['index.json', 'records-1.json', 'records-2.json', 'records-3.json', 'records-4.json',
   'records-5.json', 'records-6.json', 'records-7.json', 'records-8.json'];
-const CACHE = 'tartil-data-v1';
-const D = { stamp: '', at: 0, fromCache: false, busy: false, lastCheck: 0, fails: 0 };
+const DATA_LOCAL = './data/';                 /* اللي جوّا الـAPK — احتياطي أول تشغيل */
+const LIB_DB = 'tartil-lib-v1';
+const LIB_CHECK_KEY = 'tartil-libcheck';
+const D = { stamp: '', at: 0, fromCache: false, busy: false };
 
-async function openCache() { try { return ('caches' in window) ? await caches.open(CACHE) : null; } catch (e) { return null; } }
+/* المكتبة بتتخزّن في IndexedDB (أثبت من Cache Storage على WebView القديم):
+   كل ملف بيتكتب تحت مفتاح "<stamp>/<file>"، والمؤشر 'cur' مبيتحركش غير بعد ما
+   كل الملفات تتحفظ وتتحقق — فأي تنزيل يقطع في النص مابيخرّبش النسخة الشغّالة. */
+const LIB = {
+  db: null, stamp: '', at: 0, busy: false, pending: false,
+  open() {
+    return new Promise((res, rej) => {
+      if (LIB.db) return res(LIB.db);
+      let r;
+      try { r = indexedDB.open(LIB_DB, 1); } catch (e) { return rej(e); }
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        if (!db.objectStoreNames.contains('files')) db.createObjectStore('files');
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
+      };
+      r.onsuccess = () => { LIB.db = r.result; res(LIB.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  get(store, key) {
+    return this.open().then(db => new Promise((res, rej) => {
+      try {
+        const q = db.transaction(store, 'readonly').objectStore(store).get(key);
+        q.onsuccess = () => res(q.result || null);
+        q.onerror = () => rej(q.error);
+      } catch (e) { rej(e); }
+    }));
+  },
+  put(store, key, val) {
+    return this.open().then(db => new Promise((res, rej) => {
+      try {
+        const t = db.transaction(store, 'readwrite');
+        t.objectStore(store).put(val, key);
+        t.oncomplete = () => res(true);
+        t.onerror = () => rej(t.error);
+      } catch (e) { rej(e); }
+    }));
+  },
+  async meta() { try { return await this.get('meta', 'cur'); } catch (e) { return null; } },
+  async load() {
+    const m = await this.meta();
+    if (!m || !m.stamp) return null;
+    const names = (m.names && m.names.length) ? m.names : DATA_FILES;
+    const files = {};
+    for (const f of names) {
+      const t = await this.get('files', m.stamp + '/' + f);
+      if (!t) return null;
+      files[f] = JSON.parse(t);
+    }
+    return { stamp: String(m.stamp), at: m.at || 0, files, names };
+  },
+  async download(spec) {
+    const names = (spec.files && spec.files.length) ? spec.files : DATA_FILES;
+    const stamp = String(spec.stamp || '');
+    if (!stamp) return false;
+    for (const f of names) {                       /* ملف ورا ملف — مفيش ٢١ ميجا في الرام مرة واحدة */
+      const res = await fetch(DATA_BASE + f + '?v=' + encodeURIComponent(stamp), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + f);
+      const txt = await res.text();
+      if (!txt || txt.length < 2) throw new Error('ملف فاضي · ' + f);
+      if (f === 'index.json') { const o = JSON.parse(txt); if (!Array.isArray(o)) throw new Error('index غلط'); }
+      await this.put('files', stamp + '/' + f, txt);
+    }
+    for (const f of names) {                       /* تحقق قبل ما نفعّل */
+      const t = await this.get('files', stamp + '/' + f);
+      if (!t) throw new Error('ناقص · ' + f);
+    }
+    await this.put('meta', 'cur', { stamp: stamp, at: Date.now(), names: names });
+    return true;
+  },
+  async prune(keep) {
+    return this.open().then(db => new Promise(res => {
+      try {
+        const t = db.transaction('files', 'readwrite');
+        const st = t.objectStore('files');
+        const q = st.openKeyCursor();
+        q.onsuccess = e => {
+          const c = e.target.result;
+          if (!c) return;
+          if (String(c.key).indexOf(keep + '/') !== 0) st.delete(c.key);
+          c.continue();
+        };
+        t.oncomplete = () => res(true);
+        t.onerror = () => res(false);
+      } catch (e) { res(false); }
+    }));
+  },
+  async applyNow(stamp, names) {
+    const m = { stamp: stamp, at: Date.now(), names: (names && names.length) ? names : DATA_FILES };
+    const files = {};
+    for (const f of m.names) {
+      const t = await this.get('files', stamp + '/' + f);
+      if (!t) return false;
+      files[f] = JSON.parse(t);
+    }
+    applySnapshot(files);
+    LIB.stamp = D.stamp = stamp; LIB.at = D.at = m.at; D.fromCache = false; LIB.pending = false;
+    S.ready = true;
+    repaintAfterRefresh();
+    toast('المكتبة اتحدثت · ' + fmt(S.total) + ' تلاوة');
+    return true;
+  },
+  idle() {
+    try {
+      if (P.playing) return false;
+      if (S.sheet && S.sheet.open) return false;
+      if (P.cur && $('#player') && $('#player').getAttribute('aria-hidden') === 'false') return false;
+    } catch (e) {}
+    return true;
+  },
+  async check(force) {
+    if (LIB.busy) return false;
+    if (navigator.onLine === false) return false;                 /* من غير نت: مفيش أي حاجة */
+    if (!force) {
+      let last = 0;
+      try { last = +(localStorage.getItem(LIB_CHECK_KEY) || 0); } catch (e) {}
+      if (Date.now() - last < 86400000) return false;             /* مرة واحدة كل ٢٤ ساعة */
+    }
+    LIB.busy = true; D.busy = true;
+    try {
+      const r = await fetch(DATA_BASE + 'library-version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return false;
+      const j = await r.json();
+      try { localStorage.setItem(LIB_CHECK_KEY, String(Date.now())); } catch (e) {}
+      const stamp = String(j.stamp || '');
+      if (!stamp || stamp === LIB.stamp) return false;            /* زي ما هو: مفيش أي حاجة */
+      await LIB.download(j);
+      LIB.prune(stamp).catch(() => {});
+      if (LIB.idle()) await LIB.applyNow(stamp, j.files);
+      else { LIB.pending = true; toast('فيه نسخة جديدة من المكتبة — هتتفعّل بعد ما تخلص'); }
+      return true;
+    } catch (e) {
+      return false;                                                /* نت مقطوع أو نص تنزيل: نسكت ونكمل بالقديمة */
+    } finally { LIB.busy = false; D.busy = false; }
+  }
+};
 
-async function cacheReadAll() {
-  const c = await openCache(); if (!c) return null;
+async function fetchAllFrom(base, onStep, names) {
+  const list = (names && names.length) ? names : DATA_FILES;
   const files = {};
-  for (const f of DATA_FILES) {
-    const r = await c.match(DATA_BASE + f);
-    if (!r) return null;
-    files[f] = await r.json();
-  }
-  const st = await c.match(DATA_BASE + '__stamp');
-  const stamp = st ? await st.json() : null;
-  const at = c.match(DATA_BASE + '__at');
-  return { files, stamp, at: at ? await (await at).json() : 0 };
-}
-
-async function fetchAll(onStep) {
-  const files = {}, tags = [];
-  for (let i = 0; i < DATA_FILES.length; i++) {
-    const f = DATA_FILES[i];
-    const res = await fetch(DATA_BASE + f, { cache: 'no-cache' });
+  for (let i = 0; i < list.length; i++) {
+    const f = list[i];
+    const res = await fetch(base + f, { cache: 'no-cache' });
     if (!res.ok) throw new Error('HTTP ' + res.status + ' · ' + f);
-    tags.push(res.headers.get('etag') || res.headers.get('last-modified') || String(i));
     files[f] = await res.json();
-    if (onStep) onStep(i + 1, DATA_FILES.length);
+    if (onStep) onStep(i + 1, list.length);
   }
-  return { files, stamp: tags.join('|') };
+  return files;
 }
-
-async function cacheWrite(snap) {
-  const c = await openCache(); if (!c) return;
-  for (const f of DATA_FILES) {
-    await c.put(DATA_BASE + f, new Response(JSON.stringify(snap.files[f]), { headers: { 'content-type': 'application/json' } }));
-  }
-  await c.put(DATA_BASE + '__stamp', new Response(JSON.stringify(snap.stamp), { headers: { 'content-type': 'application/json' } }));
-  await c.put(DATA_BASE + '__at', new Response(JSON.stringify(Date.now()), { headers: { 'content-type': 'application/json' } }));
+async function readStamp(base) {
+  try {
+    const r = await fetch(base + 'library-version.json', { cache: 'no-cache' });
+    if (!r.ok) return '';
+    const j = await r.json();
+    return String(j.stamp || '');
+  } catch (e) { return ''; }
 }
 
 /* rebuild every derived number from one snapshot, atomically */
@@ -812,15 +946,15 @@ function applySnapshot(files) {
   for (let i = 0; i < names.length; i++) if (names[i]) SURAH_NAMES[i] = names[i];
 
   const rwSet = new Set(), kSet = new Set();
-  for (const f of DATA_FILES) {
-    if (f === 'index.json') continue;
+  const list = Object.keys(files).filter(f => f !== 'index.json').sort();
+  for (const f of list) {
     const data = files[f] || {};
     Object.keys(data).forEach(name => {
-      const list = data[name];
-      if (!Array.isArray(list)) return;
-      S.byName.set(name, list);
-      for (let x = 0; x < list.length; x++) {
-        const rec = list[x];
+      const arr = data[name];
+      if (!Array.isArray(arr)) return;
+      S.byName.set(name, arr);
+      for (let x = 0; x < arr.length; x++) {
+        const rec = arr[x];
         S.total++;
         S.surahSet.add(rec[0]);
         const sl = srcLabel(rec[4]);
@@ -847,31 +981,13 @@ function repaintAfterRefresh() {
   render();
 }
 
-/* revalidate against the live site; rebuild only when its ETags moved */
+/* تحديث يدوي: نفس فحص النسخة بس من غير انتظار الـ٢٤ ساعة */
 async function refreshNow() {
-  if (D.busy) return;
-  D.busy = true; D.lastCheck = Date.now();
-  try {
-    const live = await fetchAll();
-    D.fails = 0;
-    if (live.stamp !== D.stamp) {
-      applySnapshot(live.files);
-      D.stamp = live.stamp; D.at = Date.now(); D.fromCache = false;
-      cacheWrite(live).catch(() => {});
-      repaintAfterRefresh();
-      toast('المكتبة اتحدثت · ' + fmt(S.total) + ' تلاوة');
-    } else {
-      D.at = Date.now(); D.fromCache = false;
-    }
-  } catch (e) {
-    D.fails++;
-  } finally { D.busy = false; }
+  if (navigator.onLine === false) { toast('مفيش نت — بتشوف نسخة محفوظة'); return; }
+  const changed = await LIB.check(true);
+  if (!changed) toast('المكتبة محدّثة');
 }
-function maybeRefresh(minGapMs) {
-  if (D.busy) return;
-  if (Date.now() - D.lastCheck < (minGapMs || 0)) return;
-  refreshNow();
-}
+function maybeRefresh() { LIB.check(false); }
 
 /* ---------- boot ---------- */
 async function boot() {
@@ -887,47 +1003,55 @@ async function boot() {
     setTimeout(() => { const sp = $('#splash'); if (sp) sp.style.display = 'none'; }, 420);
   };
 
-  /* 1. cached snapshot first: instant start, works offline */
+  /* 1. النسخة المخزّنة على الجهاز: فتح فوري وشغل من غير نت */
   let cached = null;
-  try { cached = await cacheReadAll(); } catch (e) {}
+  try { cached = await LIB.load(); } catch (e) {}
   if (cached) {
     applySnapshot(cached.files);
     S.ready = true;
-    D.stamp = cached.stamp || ''; D.at = cached.at || 0; D.fromCache = true;
-    setBar(45, 'نسخة محفوظة · بتحديث');
+    LIB.stamp = D.stamp = cached.stamp; LIB.at = D.at = cached.at || 0; D.fromCache = true;
+    setBar(60, 'نسخة محفوظة');
     paint();
   }
 
-  /* 2. live snapshot: replaces the cache and the screen when anything changed */
-  try {
-    const live = await fetchAll((i, total) => setBar(cached ? 45 + Math.round(i / total * 55) : Math.round(i / total * 100), `تحديث المكتبة ${i}/${total}`));
-    const fresh = !cached || live.stamp !== D.stamp;
-    if (fresh) applySnapshot(live.files);
-    D.stamp = live.stamp; D.at = Date.now(); D.fromCache = false; D.fails = 0;
-    S.ready = true;
-    if (!S.opened) { S.opened = 1; track('app_open'); }
-    setBar(100, 'جاهز');
-    paint();
-    repaintAfterRefresh();
-    if (fresh) cacheWrite(live).catch(() => {});   /* cache in the background, never block the screen */
-    if (cached && fresh) toast('المكتبة اتحدثت · ' + fmt(S.total) + ' تلاوة');
-  } catch (e) {
-    console.error(e);
-    D.fails++;
-    if (!painted) {
-      setBar(100, 'مش قدرنا نحمّل بيانات المكتبة. تأكد من الاتصال وجرّب تحديث الصفحة.');
-    } else {
-      D.fromCache = true;
-      repaintAfterRefresh();
-      toast('مفيش نت — بتشوف نسخة محفوظة');
+  /* 2. أول تشغيل: جوّا التطبيق من الملفات المرفقة (بيشتغل من غير نت)، وفي المتصفح من الموقع */
+  if (!cached) {
+    const inApp = !!UP.installed();
+    let files = null, stamp = '';
+    if (inApp) {
+      try {
+        files = await fetchAllFrom(DATA_LOCAL, (i, t) => setBar(Math.round(i / t * 100), `تحميل المكتبة ${i}/${t}`));
+        stamp = await readStamp(DATA_LOCAL);
+      } catch (e) { files = null; }
     }
+    if (!files) {
+      try {
+        files = await fetchAllFrom(DATA_BASE, (i, t) => setBar(Math.round(i / t * 100), `تحميل المكتبة ${i}/${t}`));
+        stamp = await readStamp(DATA_BASE);
+      } catch (e) { files = null; }
+    }
+    if (files) {
+      applySnapshot(files);
+      S.ready = true;
+      LIB.stamp = D.stamp = stamp; LIB.at = D.at = Date.now(); D.fromCache = !inApp;
+      setBar(100, 'جاهز');
+      paint();
+      repaintAfterRefresh();
+    } else if (!painted) {
+      setBar(100, 'مش قدرنا نحمّل بيانات المكتبة. تأكد من الاتصال وجرّب تحديث الصفحة.');
+    }
+  } else {
+    setBar(100, 'جاهز');
   }
+
+  if (S.ready && !S.opened) { S.opened = 1; track('app_open'); }
+  if (LIB.pending && S.ready) { LIB.check(false); }
 }
 
 /* keep the snapshot current: on launch, on network return, on resume, every 30 min */
-window.addEventListener('online', () => maybeRefresh(0));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) maybeRefresh(5 * 60 * 1000); });
-setInterval(() => { if (!document.hidden) maybeRefresh(0); }, 30 * 60 * 1000);
+window.addEventListener('online', () => maybeRefresh());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) maybeRefresh(); });
+setInterval(() => { if (!document.hidden) maybeRefresh(); }, 30 * 60 * 1000);
 
 /* ---------- filtering ---------- */
 /* the page you're standing in is the universe: on a sheikh page the filter is built
@@ -2025,6 +2149,66 @@ function bytes(n) {
   if (n <= 0) return '0 كيلو';
   return Math.max(1, Math.round(n / 1024)) + ' كيلو';
 }
+/* ---------- update banner ---------- */
+const SITE_BASE = 'https://tartil-quran.github.io';
+const UP = {
+  key: 'tartil-updismiss', busy: false,
+  installed() {
+    try { if (window.TartilApp && typeof window.TartilApp.versionCode === 'function') { const c = +window.TartilApp.versionCode(); if (c) return c; } } catch (e) {}
+    try { if (window.__TARTIL_APP && +window.__TARTIL_APP.code) return +window.__TARTIL_APP.code; } catch (e) {}
+    return 0;
+  },
+  dismissed(code) {
+    try {
+      const d = JSON.parse(localStorage.getItem(UP.key) || 'null');
+      if (!d || !d.at) return false;
+      if (Date.now() - d.at > 3 * 86400000) return false;
+      return +d.code >= +code;
+    } catch (e) { return false; }
+  },
+  dismiss(code) { try { localStorage.setItem(UP.key, JSON.stringify({ code: +code, at: Date.now() })); } catch (e) {} },
+  hide() {
+    const b = document.getElementById('upbar'); if (b) b.remove();
+    const a = document.querySelector('.app'); if (a) a.classList.remove('hasup');
+  },
+  show(name, code, apk) {
+    UP.hide();
+    const app = document.querySelector('.app'); if (!app) return;
+    const bar = document.createElement('div');
+    bar.className = 'upbar'; bar.id = 'upbar';
+    bar.innerHTML = `<span class="upt">فيه نسخة جديدة ${esc(name)} — نزّل التحديث</span>
+      <a class="upgo" href="${esc(apk)}" rel="noopener">تنزيل</a>
+      <button class="upx" type="button" aria-label="إغلاق"><svg class="ic"><use href="#i-x"/></svg></button>`;
+    app.appendChild(bar);
+    app.classList.add('hasup');
+    const go = bar.querySelector('.upgo');
+    if (go) go.onclick = () => { track('app_update_click', { version: String(name) }); };
+    const x = bar.querySelector('.upx');
+    if (x) x.onclick = () => { UP.dismiss(code); UP.hide(); };
+  },
+  async check() {
+    if (UP.busy) return;
+    const inst = UP.installed();
+    if (!inst) { UP.hide(); return; }
+    UP.busy = true;
+    try {
+      const r = await fetch(SITE_BASE + '/app/version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) { UP.hide(); return; }
+      const j = await r.json();
+      const code = +j.versionCode || 0;
+      if (!code || code <= inst) { UP.hide(); return; }
+      if (UP.dismissed(code)) { UP.hide(); return; }
+      let apk = SITE_BASE + '/tartil.apk';
+      try { apk = new URL(j.apk || '/tartil.apk', SITE_BASE + '/').href; } catch (e) {}
+      UP.show(j.versionName || String(code), code, apk);
+    } catch (e) { UP.hide(); }
+    finally { UP.busy = false; }
+  }
+};
+window.TARTIL_UP = UP;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') UP.check(); });
+window.addEventListener('pageshow', () => UP.check());
+
 const DL = {
   db: null, ctrl: {}, cancelled: new Set(), items: new Map(), metas: new Map(), objUrls: new Map(), prog: {}, status: {}, recv: {}, tot: {}, jobs: [], running: false, failed: [], qDone: 0, qTotal: 0,
   open() {
@@ -2573,13 +2757,13 @@ function applyHash() {
 
 
 const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
-window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES };
+window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES, checkUpdate: () => UP.check(), update: UP, lib: LIB };
 resetFilter(); S.q = '';
 document.addEventListener('click', e => {
   const c = e.target.closest && e.target.closest('[data-dlcancel]');
   if (c) { e.stopPropagation(); dlCancel(c.dataset.dlcancel); }
 }, true);
-boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); DL.resumeQueue(); });
+boot().then(() => DL.init()).then(() => { setTimeout(() => UP.check(), 1500); applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); DL.resumeQueue(); });
 window.addEventListener('popstate', () => {
   if (location.hash.indexOf('#/player') !== 0) hidePlayer();
   if (S.stack.length) S.stack.pop();
