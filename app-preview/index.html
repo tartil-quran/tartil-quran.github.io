@@ -1611,6 +1611,30 @@ function playQueue(queue, i) {
   loadTrack(queue[i]);
   openPlayer();
   P.noAuto = false;
+  scopeOffline(queue[i]);
+}
+function isOfflineNow() { try { return navigator.onLine === false; } catch (e) { return false; } }
+async function offlineSetFor(name) {
+  const list = Array.from(DL.metas.values()).filter(m => m.n === name).sort((a, b) => a.s - b.s);
+  if (!list.length) return null;
+  const out = [];
+  for (const m of list) {
+    const u = await DL.urlFor(m.u);
+    out.push({ n: m.n, u: m.u, r: [m.s, m.rw, m.k, [], u, m.sz, ''] });
+  }
+  return out;
+}
+async function scopeOffline(item) {
+  if (!item) return;
+  const curU = item.u || (item.r && item.r[4]);
+  const off = isOfflineNow() || (curU && DL.metas.has(curU));
+  if (!off) { P.offline = false; paintPlayer(); return; }
+  const set = await offlineSetFor(item.n);
+  if (!set || !set.length) { P.offline = false; paintPlayer(); return; }
+  const at = Math.max(0, set.findIndex(x => x.u === curU));
+  P.queue = set; P.i = at; P.offline = true;
+  loadTrack(set[at]);
+  paintPlayer();
 }
 function loadTrack(item) {
   if (!item) return;
@@ -1673,7 +1697,8 @@ function paintPlayer() {
   const item = P.queue[P.i] || { n: '' };
   $('#plArt').innerHTML = artSVG(surahName(r[0]), r[0]);
   $('#plTitle').textContent = 'سورة ' + surahName(r[0]);
-  $('#plSub').textContent = (item.n ? item.n + ' · ' : '') + rwLabel(r[1]) + ' · ' + kindLabel(r[2]);
+  $('#plSub').textContent = (item.n ? item.n + ' · ' : '') + rwLabel(r[1]) + ' · ' + kindLabel(r[2])
+    + (P.offline || isOfflineNow() ? ' · أوفلاين: تسجيلات ' + (item.n || 'الشيخ') + ' المحمّلة (' + P.queue.length + ')' : '');
   $('#plPlay').innerHTML = `<svg class="ic"><use href="${P.playing ? '#i-pause' : '#i-play'}"/></svg>`;
   $('#plShuffle').classList.toggle('on', P.shuffle);
   const rp = $('#plRepeat');
@@ -1779,6 +1804,7 @@ $('#plPlay').onclick = togglePlay;
 $('#plNext').onclick = () => step(1);
 $('#plPrev').onclick = () => { if (audio.currentTime > 3) { audio.currentTime = 0; return; } step(-1); };
 $('#plShuffle').onclick = () => { P.shuffle = !P.shuffle; paintPlayer(); };
+window.addEventListener('offline', () => { try { scopeOffline(P.queue[P.i]); } catch (e) {} });
 $('#plRepeat').onclick = () => { P.repeat = P.repeat === 'off' ? 'all' : P.repeat === 'all' ? 'one' : 'off'; paintPlayer(); };
 $('#plFav').onclick = () => { if (P.cur) { const it = P.queue[P.i] || {}; toggleFav({ n: it.n || '', s: P.cur[0], rw: P.cur[1], k: P.cur[2], u: P.cur[4], sz: P.cur[5], x: P.cur[6] }); paintPlayer(); } };
 $('#plBar').onclick = e => {
