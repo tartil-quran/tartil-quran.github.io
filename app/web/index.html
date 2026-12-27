@@ -1135,7 +1135,7 @@ function rowHTML(item, key, withReciter = true) {
     <div class="n">${r[0]}</div>
     <div class="info">
       <div class="h">سورة ${esc(surahName(r[0]))}</div>
-      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}${dlSource(r[4]) ? ' · ' + esc(dlSource(r[4])) : ''}</div>
+      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}</div>
       ${canDL(r[4]) ? '' : '<div class="s nondl">المصدر لا يسمح بالتحميل</div>'}
       ${canDL(r[4]) ? `<div class="rst" data-rst="${esc(r[4])}"></div>` : ''}
     </div>
