@@ -1,6 +1,6 @@
 /* Tartil service worker — network-first للصفحات، stale-while-revalidate للأصول */
-var V = 'tartil-1798330395';
-var CORE = ['/', '/favorites/', '/assets/site.css', '/assets/theme.css', '/assets/app.js'];
+var V = 'tartil-1798333000';
+var CORE = ['/', '/app/', '/app/manifest.webmanifest', '/favorites/', '/assets/site.css', '/assets/theme.css', '/assets/app.js'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
