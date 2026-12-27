@@ -881,7 +881,11 @@ function hashFor() {
   return '#/' + v.name;
 }
 
+/* the filter is per-visit, never sticky: entering any library page (or home) starts it clean */
+const FILTER_FRESH = { home: 1, surahs: 1, juz: 1, riwayat: 1, reciters: 1, library: 1, dash: 1, offline: 1 };
+function resetFilter() { S.filter = { reciter: null, riwayah: null, kind: null, juz: null, surah: null }; }
 function go(name, params = {}, push = true) {
+  if (FILTER_FRESH[name]) { resetFilter(); if (name === 'home') S.q = ''; }
   if (push && (S.view.name !== name || JSON.stringify(S.view.params) !== JSON.stringify(params))) S.stack.push({ name: S.view.name, params: S.view.params });
   S.view = { name, params };
   S.limit = 60;
@@ -1906,6 +1910,7 @@ function applyHash() {
 
 const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
 window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES };
+resetFilter(); S.q = '';
 boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); });
 window.addEventListener('popstate', () => {
   if (location.hash.indexOf('#/player') !== 0) hidePlayer();
