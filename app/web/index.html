@@ -914,13 +914,14 @@ async function fetchAllFrom(base, onStep, names) {
   }
   return files;
 }
-async function readStamp(base) {
+async function readManifest(base) {
   try {
     const r = await fetch(base + 'library-version.json', { cache: 'no-cache' });
-    if (!r.ok) return '';
+    if (!r.ok) return { stamp: '', files: DATA_FILES };
     const j = await r.json();
-    return String(j.stamp || '');
-  } catch (e) { return ''; }
+    const files = (j.files && j.files.length) ? j.files : DATA_FILES;
+    return { stamp: String(j.stamp || ''), files: files };
+  } catch (e) { return { stamp: '', files: DATA_FILES }; }
 }
 
 /* rebuild every derived number from one snapshot, atomically */
@@ -1016,24 +1017,21 @@ async function boot() {
 
   /* 2. أول تشغيل: جوّا التطبيق من الملفات المرفقة (بيشتغل من غير نت)، وفي المتصفح من الموقع */
   if (!cached) {
-    const inApp = !!UP.installed();
-    let files = null, stamp = '';
-    if (inApp) {
+    const onStep = (i, t) => setBar(Math.round(i / t * 100), `تحميل المكتبة ${i}/${t}`);
+    let files = null, stamp = '', fromLocal = false;
+    /* الملفات المرفقة جوّا التطبيق الأول (بتشتغل من غير نت)، وبعدها الموقع */
+    for (const base of [DATA_LOCAL, DATA_BASE]) {
       try {
-        files = await fetchAllFrom(DATA_LOCAL, (i, t) => setBar(Math.round(i / t * 100), `تحميل المكتبة ${i}/${t}`));
-        stamp = await readStamp(DATA_LOCAL);
-      } catch (e) { files = null; }
-    }
-    if (!files) {
-      try {
-        files = await fetchAllFrom(DATA_BASE, (i, t) => setBar(Math.round(i / t * 100), `تحميل المكتبة ${i}/${t}`));
-        stamp = await readStamp(DATA_BASE);
+        const m = await readManifest(base);
+        files = await fetchAllFrom(base, onStep, m.files);
+        stamp = m.stamp; fromLocal = (base === DATA_LOCAL);
+        break;
       } catch (e) { files = null; }
     }
     if (files) {
       applySnapshot(files);
       S.ready = true;
-      LIB.stamp = D.stamp = stamp; LIB.at = D.at = Date.now(); D.fromCache = !inApp;
+      LIB.stamp = D.stamp = stamp; LIB.at = D.at = Date.now(); D.fromCache = fromLocal;
       setBar(100, 'جاهز');
       paint();
       repaintAfterRefresh();
