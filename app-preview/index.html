@@ -1990,7 +1990,17 @@ async function dlOne(it) {
 }
 
 async function dlQueue(items) {
-  if (DL.running) { items.forEach(it => DL.jobs.push(it)); return; }
+  if (DL.running) {
+    items.forEach(it => {
+      if (!it || !it.u) return;
+      DL.items.set(it.u, { u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k });
+      if (!DL.metas.has(it.u) && !DL.cancelled.has(it.u)) DL.status[it.u] = 'wait';
+      DL.jobs.push(it);
+    });
+    DL.qTotal = DL.qDone + DL.jobs.length;
+    DL.saveQ(); paintFloat(); if (S.sheet && S.sheet.facet === 'dl') paintDl();
+    return;
+  }
   DL.jobs = items.slice();
   items.forEach(it => { if (it && it.u) DL.items.set(it.u, { u: it.u, n: it.n, s: it.s, rw: it.rw, k: it.k }); });
   DL.running = true; DL.failed = [];
