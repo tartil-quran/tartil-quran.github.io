@@ -2009,7 +2009,7 @@ async function dlCheckBlob(blob, total) {
   try {
     const head = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
     const ascii = String.fromCharCode.apply(null, Array.from(head.slice(0, 4)));
-    const audio = ascii === 'ID3' || ascii === 'OggS' || ascii === 'RIFF' || ascii === 'fLaC' ||
+    const audio = ascii.slice(0, 3) === 'ID3' || ascii === 'OggS' || ascii === 'RIFF' || ascii === 'fLaC' ||
       (head[0] === 0xFF && (head[1] & 0xE0) === 0xE0) || ascii === 'ftyp' ||
       (ascii[0] === 0x1A && ascii[1] === 0x45);
     if (!audio) return 'الرد مش ملف صوت — المصدر رجّع صفحة خطأ';
