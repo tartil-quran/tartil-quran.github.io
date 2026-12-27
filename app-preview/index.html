@@ -342,6 +342,31 @@ a.facet{text-decoration:none;color:inherit}
 .dmark svg{width:44px;height:44px;color:var(--gold)}
 .dhero .dt0{font-family:'Tajawal',sans-serif;font-weight:700;font-size:22px;color:#F8F1DC;letter-spacing:.3px;margin-top:6px}
 
+/* offline downloads */
+.dlb{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:#B9C6BC;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex:0 0 30px}
+.dlb .ic{width:16px;height:16px}
+.dlb.on{background:rgba(214,179,108,.16);border-color:rgba(214,179,108,.45);color:var(--gold)}
+.dlb.busy{background:rgba(214,179,108,.22);color:#0B1512;background:var(--gold);font-size:9px}
+.dlb.del{color:#E2A0A0;border-color:rgba(226,160,160,.25)}
+.dlrow{display:flex;align-items:center;gap:10px;width:100%;text-align:right;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.05);background:none;border-left:0;border-right:0;border-top:0}
+.dlrow .t{flex:1;min-width:0;font-size:13px;color:#EDE7D6;display:flex;flex-direction:column;gap:2px}
+.dlrow .t .dls{font-size:10px;color:var(--muted)}
+.dlrow .c{font-size:10.5px;color:var(--muted);max-width:45%;text-align:left}
+.dlrow.on{background:rgba(214,179,108,.07)}
+.dlrow.on .c{color:var(--gold)}
+.dlrow.off{opacity:.5}
+.dlrow.off .c{color:#8A7A6A}
+.dlnote{font-size:11px;line-height:1.7;color:#9DB3A7;background:rgba(214,179,108,.07);border:1px solid rgba(214,179,108,.18);
+  border-radius:12px;padding:9px 11px;margin:0 0 10px}
+.dlbar{display:flex;gap:8px;margin:0 0 6px}
+.dlbar .chip{cursor:pointer}
+.apply[disabled]{opacity:.45}
+
+.dlno{font-size:9px;color:#A79B86;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:8px;padding:3px 6px;flex:0 0 auto;white-space:nowrap}
+.w2no{color:#B79C6A;font-size:10px;display:block;margin-top:3px}
+
 </style>
 </head>
 <body>
@@ -367,6 +392,7 @@ a.facet{text-decoration:none;color:inherit}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
 <symbol id="i-juz" viewBox="0 0 24 24"><path d="M4 8h16M4 12h16M4 16h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 <symbol id="i-riwa" viewBox="0 0 24 24"><path d="M4 12h3l2-5 3 10 2.5-7 1.8 4H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4.5v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8 10.5 12 14.6l4-4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 19h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
 
@@ -510,6 +536,16 @@ function srcOf(u) {
     if (host.indexOf('quranicaudio') >= 0) return { l: 'quranicaudio.com', u: 'https://quranicaudio.com/' };
   } catch (e) {}
   return null;
+}
+function dlBtnHTML(u, name, rec) {
+  const lab = dlSource(u);
+  if (lab === 'Way2Quran') return `<button class="dlno" data-dlwhy="1" type="button" aria-label="بث فقط">بث فقط</button>`;
+  if (!canDL(u)) return '';
+  const st = DL.stateOf(u);
+  const inner = st === 'on' ? '<svg class="ic"><use href="#i-check"/></svg>'
+    : st === 'busy' ? Math.round(DL.prog[u] || 0) + '%'
+    : '<svg class="ic"><use href="#i-dl"/></svg>';
+  return `<button class="dlb ${st}" data-dl="${esc(u)}" data-dln="${esc(name || '')}" data-dls="${rec[0]}" data-dlrw="${esc(rec[1] || '')}" data-dlk="${esc(rec[2] || '')}" data-dlsz="${rec[5] || 0}" type="button" aria-label="تحميل">${inner}</button>`;
 }
 function srcTagHTML(u) {
   const s = srcOf(u);
@@ -880,6 +916,7 @@ function render() {
   else if (name === 'results') v.innerHTML = viewResults();
   else if (name === 'search') v.innerHTML = viewSearch();
   else if (name === 'dash') v.innerHTML = viewDash();
+  else if (name === 'offline') v.innerHTML = viewOffline();
   else if (name === 'juz') v.innerHTML = viewSimpleList('juz');
   else if (name === 'riwayat') v.innerHTML = viewSimpleList('riwayah');
   else if (name === 'kinds') v.innerHTML = viewSimpleList('kind');
@@ -981,6 +1018,7 @@ function rowHTML(item, key, withReciter = true) {
     </div>
     <div class="end">
       <span class="d" dir="ltr">${mb(r[5])}</span>
+      ${dlBtnHTML(r[4], n, r)}
       ${srcTagHTML(r[4])}
       <button class="pb ${playing ? 'playing' : ''}" data-play="${esc(key)}" type="button" aria-label="تشغيل">
         <svg class="ic"><use href="${playing ? '#i-pause' : '#i-play'}"/></svg>
@@ -1051,6 +1089,7 @@ function viewReciter(name) {
     <div class="rbtns">
       <button class="btn-gold" data-play-reciter="1" type="button"><svg class="ic"><use href="#i-play"/></svg>استمع من البداية</button>
       <button class="btn-dark ${isFav ? 'on' : ''}" data-fav-reciter="1" type="button" aria-label="حفظ القارئ"><svg class="ic"><use href="${isFav ? '#i-mark-on' : '#i-mark'}"/></svg></button>
+      <button class="btn-dark" data-dlrec="1" type="button" aria-label="تحميل للاستماع أوفلاين"><svg class="ic"><use href="#i-dl"/></svg></button>
     </div>
     ${rws.length > 1 ? `<div class="chips">${rws.map(w => `<button class="chip" data-rw="${esc(w)}" type="button">${esc(w)}<span class="c">${all.filter(r => r[1] === w).length}</span></button>`).join('')}</div>` : ''}
   </div>
@@ -1257,6 +1296,32 @@ function wire() {
   const fb = $('#filterBtn'); if (fb) fb.onclick = () => openSheet('main');
   const fb2 = $('#filterBtn2'); if (fb2) fb2.onclick = () => openSheet('main');
   const fbr = $('#filterBtnR'); if (fbr) fbr.onclick = () => openSheet('main');
+  v.querySelectorAll('[data-dlwhy]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    toast('تلاوات Way2Quran بث فقط — المصدر مش بيسمح بالتنزيل ولا التشغيل أوفلاين');
+  });
+  v.querySelectorAll('[data-dl]').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const u = b.dataset.dl;
+    if (DL.metas.has(u) || DL.prog[u] != null) return;
+    dlQueue([{ u: u, n: b.dataset.dln, s: +b.dataset.dls, rw: b.dataset.dlrw, k: b.dataset.dlk, sz: +b.dataset.dlsz }]);
+  });
+  const dlrec = v.querySelector('[data-dlrec]');
+  if (dlrec) dlrec.onclick = () => openDl(S.view.params.name);
+  v.querySelectorAll('[data-dlplay]').forEach(b => b.onclick = async () => {
+    const u = b.dataset.dlplay, m = DL.metas.get(u);
+    if (!m) return;
+    const list = Array.from(DL.metas.values()).filter(x => x.n === m.n).sort((a, b) => a.s - b.s);
+    const q = list.map(x => ({ n: x.n, r: [x.s, x.rw, x.k, [], x.u, x.sz, ''] }));
+    playQueue(q, Math.max(0, list.findIndex(x => x.u === u)));
+  });
+  v.querySelectorAll('[data-dldel]').forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    await DL.del(b.dataset.dldel);
+    render();
+  });
+  const dlc = $('#dlClear');
+  if (dlc) dlc.onclick = async () => { await DL.clearAll(); render(); toast('اتمسحت كل التلاوات المحمّلة'); };
   const fbr3 = $('#filterBtnR3'); if (fbr3) fbr3.onclick = () => openSheet('main');
 
   const rq = $('#rq');
@@ -1349,10 +1414,12 @@ function paintSheet() {
   const onRec = S.view.name === 'reciters' || S.view.name === 'reciter';
   const keys = onRec ? RF_KEYS : ['reciter', 'riwayah', 'kind', 'juz', 'surah'];
   const names = { reciter: 'القارئ', riwayah: 'الرواية', kind: 'نوع التلاوة', juz: 'الجزء', surah: 'السورة' };
+  if (S.sheet.facet === 'dl') { paintDl(); return; }
   if (S.sheet.facet === 'menu') {
     title.textContent = 'القائمة';
     body.innerHTML = `
       <button class="facet" data-go="library" type="button"><span class="k">مكتبتي</span><span class="v">المفضلة وآخر ما سمعت</span><svg class="ic"><use href="#i-chev"/></svg></button>
+      <button class="facet" data-go="offline" type="button"><span class="k">الاستماع أوفلاين</span><span class="v">${DL.metas.size ? fmt(DL.metas.size) + ' تلاوة · ' + bytes(DL.total()) : 'حمّل تلاوات واسمعها بدون نت'}</span><svg class="ic"><use href="#i-dl"/></svg></button>
       <button class="facet" data-go="dash" type="button"><span class="k">الإحصائيات</span><span class="v">${fmt(S.total)} تلاوة · ${fmt(S.reciters.length)} قارئ</span><svg class="ic"><use href="#i-chart"/></svg></button>
       <a class="facet" href="https://tartil-quran.github.io/sources/" target="_blank" rel="noopener"><span class="k">المصادر</span><span class="v">mp3quran · Way2Quran · archive.org</span><svg class="ic"><use href="#i-chev"/></svg></a>
       <a class="facet" href="https://tartil-quran.github.io/" target="_blank" rel="noopener"><span class="k">الموقع</span><span class="v">tartil-quran.github.io</span><svg class="ic"><use href="#i-chev"/></svg></a>`;
@@ -1423,7 +1490,19 @@ function playQueue(queue, i) {
 function loadTrack(item) {
   if (!item) return;
   P.cur = item.r;
-  audio.src = item.r[4];
+  const _u = item.r[4];
+  audio.src = _u;
+  if (DL.metas.has(_u)) {
+    DL.urlFor(_u).then(local => {
+      if (!P.cur || P.cur[4] !== _u || local === _u) return;
+      const wasPlaying = !audio.paused, at = audio.currentTime || 0;
+      audio.src = local;
+      audio.playbackRate = P.speed;
+      if (wasPlaying) audio.play().catch(() => {});
+      if (at > 0.5) { try { audio.currentTime = at; } catch (e) {} }
+      syncMini();
+    });
+  }
   audio.playbackRate = P.speed;
   if (!P.noAuto) { audio.play().catch(() => {}); P.playing = true; }
   else { P.playing = false; }
@@ -1480,9 +1559,10 @@ function paintPlayer() {
   const w2 = isW2Q(r[4]);
   const src = $('#plSrc');
   const sInfo = srcOf(r[4]);
-  src.innerHTML = sInfo ? `المصدر: <a href="${esc(sInfo.u)}" target="_blank" rel="noopener nofollow">${esc(sInfo.l)}</a>` : '';
+  src.innerHTML = (sInfo ? `المصدر: <a href="${esc(sInfo.u)}" target="_blank" rel="noopener nofollow">${esc(sInfo.l)}</a>` : '')
+    + (w2 ? ' <span class="w2no">· بث فقط: Way2Quran مش بيسمح بالتنزيل ولا التشغيل أوفلاين</span>' : '');
   const dl = $('#plDl');
-  if (w2) dl.hidden = true; else { dl.hidden = false; dl.href = r[4]; }
+  if (!canDL(r[4])) dl.hidden = true; else { dl.hidden = false; dl.href = r[4]; }
   const favs = load(LS.fav, []);
   const isFav = favs.some(f => f.u === r[4]);
   $('#plFav').innerHTML = `<svg class="ic"><use href="${isFav ? '#i-mark-on' : '#i-mark'}"/></svg>`;
@@ -1586,6 +1666,207 @@ $('#sheetX').onclick = closeSheet;
 $('#backdrop').onclick = closeSheet;
 
 
+
+/* ---------- offline downloads ----------
+   Only sources whose terms and headers allow it: mp3quran.net, archive.org, quranicaudio.com.
+   Way2Quran is stream-only by its terms (no download, no stored copy).
+   alquran.cloud / islamic.network sends no CORS header, so a browser page cannot read its bytes. */
+const DL_SRC = { 'mp3quran.net': 1, 'archive.org': 1, 'quranicaudio.com': 1 };
+function dlSource(u) { const s = srcOf(u); return s ? s.l : ''; }
+function canDL(u) { return !!DL_SRC[dlSource(u)]; }
+function whyNoDL(u) {
+  const l = dlSource(u);
+  if (l === 'Way2Quran') return 'بث فقط — شروط Way2Quran تمنع التنزيل';
+  if (l === 'alquran.cloud') return 'المصدر مش بيسمح بالتنزيل من المتصفح';
+  return 'مش متاح للتنزيل';
+}
+function bytes(n) {
+  n = +n || 0;
+  if (n >= 1073741824) return (n / 1073741824).toFixed(2) + ' جيجا';
+  if (n >= 1048576) return (n / 1048576).toFixed(1) + ' ميجا';
+  return Math.max(1, Math.round(n / 1024)) + ' كيلو';
+}
+const DL = {
+  db: null, metas: new Map(), objUrls: new Map(), prog: {}, jobs: [], running: false, failed: [],
+  open() {
+    return new Promise((res, rej) => {
+      if (this.db) return res(this.db);
+      let r;
+      try { r = indexedDB.open('tartil-offline', 1); } catch (e) { return rej(e); }
+      r.onupgradeneeded = () => {
+        const db = r.result;
+        if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'u' });
+        if (!db.objectStoreNames.contains('blob')) db.createObjectStore('blob');
+      };
+      r.onsuccess = () => { this.db = r.result; res(this.db); };
+      r.onerror = () => rej(r.error);
+    });
+  },
+  st(name, mode) { return this.db.transaction(name, mode).objectStore(name); },
+  all() {
+    return new Promise((res, rej) => {
+      const out = [], q = this.st('meta', 'readonly').openCursor();
+      q.onsuccess = e => { const c = e.target.result; if (c) { out.push(c.value); c.continue(); } else res(out); };
+      q.onerror = () => rej(q.error);
+    });
+  },
+  get(u) { return new Promise((res, rej) => { const q = this.st('blob', 'readonly').get(u); q.onsuccess = () => res(q.result || null); q.onerror = () => rej(q.error); }); },
+  put(meta, blob) {
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(['meta', 'blob'], 'readwrite');
+      t.objectStore('meta').put(meta); t.objectStore('blob').put(blob, meta.u);
+      t.oncomplete = () => res(true); t.onerror = () => rej(t.error);
+    });
+  },
+  del(u) {
+    return new Promise((res, rej) => {
+      const t = this.db.transaction(['meta', 'blob'], 'readwrite');
+      t.objectStore('meta').delete(u); t.objectStore('blob').delete(u);
+      t.oncomplete = () => {
+        this.metas.delete(u);
+        const o = this.objUrls.get(u); if (o) { URL.revokeObjectURL(o); this.objUrls.delete(u); }
+        res(true);
+      };
+      t.onerror = () => rej(t.error);
+    });
+  },
+  async clearAll() { for (const u of Array.from(this.metas.keys())) await this.del(u); },
+  total() { let n = 0; this.metas.forEach(m => n += (m.sz || 0)); return n; },
+  stateOf(u) { return this.prog[u] != null ? 'busy' : this.metas.has(u) ? 'on' : 'off'; },
+  async urlFor(u) {
+    if (!this.metas.has(u)) return u;
+    const o = this.objUrls.get(u); if (o) return o;
+    const b = await this.get(u); if (!b) return u;
+    const nu = URL.createObjectURL(b); this.objUrls.set(u, nu); return nu;
+  },
+  async init() {
+    try { await this.open(); (await this.all()).forEach(m => this.metas.set(m.u, m)); } catch (e) { console.warn('offline store', e); }
+  }
+};
+
+async function dlOne(it) {
+  const u = it.u;
+  DL.prog[u] = 0;
+  paintDl();
+  let res;
+  try { res = await fetch(u, { mode: 'cors', cache: 'no-store' }); }
+  catch (e) { delete DL.prog[u]; paintDl(); throw new Error('مش قادر أوصل للمصدر (CORS أو الشبكة)'); }
+  if (!res.ok) { delete DL.prog[u]; paintDl(); throw new Error('المصدر رد بـ ' + res.status); }
+  const total = +res.headers.get('content-length') || 0;
+  let blob;
+  if (res.body && res.body.getReader) {
+    const reader = res.body.getReader(), chunks = []; let got = 0;
+    for (;;) {
+      const r = await reader.read();
+      if (r.done) break;
+      chunks.push(r.value); got += r.value.length;
+      DL.prog[u] = total ? Math.min(99, Math.round(got / total * 100)) : 0;
+      paintDl();
+    }
+    blob = new Blob(chunks, { type: res.headers.get('content-type') || 'audio/mpeg' });
+  } else {
+    blob = await res.blob();
+  }
+  const meta = { u: u, n: it.n || '', s: it.s || 0, rw: it.rw || '', k: it.k || '', sz: blob.size, at: Date.now() };
+  await DL.put(meta, blob);
+  DL.metas.set(u, meta);
+  delete DL.prog[u];
+  paintDl();
+  return meta;
+}
+
+async function dlQueue(items) {
+  DL.jobs = items.slice();
+  if (DL.running) return;
+  DL.running = true; DL.failed = [];
+  let done = 0;
+  const total = DL.jobs.length;
+  for (const it of DL.jobs) {
+    if (DL.metas.has(it.u)) { done++; continue; }
+    try { await dlOne(it); done++; }
+    catch (e) { DL.failed.push({ it: it, why: e.message }); }
+    if (S.sheet.facet === 'dl') paintDl();
+  }
+  DL.running = false;
+  if (S.view.name === 'offline') render();
+  if (S.sheet.facet === 'dl') paintDl();
+  const ok = total - DL.failed.length;
+  toast(DL.failed.length
+    ? `تم تحميل ${ok} من ${total} — ${DL.failed.length} فشلوا (${DL.failed[0].why})`
+    : `تم تحميل ${ok} تلاوة للاستماع أوفلاين`);
+}
+
+/* download sheet for one reciter */
+function openDl(name) {
+  S.sheet = { open: true, facet: 'dl', name: name, sel: new Set() };
+  $('#sheetWrap').hidden = false;
+  requestAnimationFrame(() => $('#sheetWrap').classList.add('on'));
+  paintDl();
+}
+function dlItems(name) {
+  const list = S.byName.get(name) || [];
+  return list.map(r => ({ u: r[4], n: name, s: r[0], rw: r[1], k: r[2], sz: r[5] }));
+}
+function paintDl() {
+  if (S.sheet.facet !== 'dl') return;
+  const name = S.sheet.name || '';
+  const items = dlItems(name);
+  const sel = S.sheet.sel || (S.sheet.sel = new Set());
+  const body = $('#sheetBody'), foot = $('#sheetFoot'), title = $('#sheetTitle');
+  title.textContent = 'تحميل للاستماع أوفلاين';
+  const okItems = items.filter(i => canDL(i.u));
+  const selItems = okItems.filter(i => sel.has(i.u));
+  const selSize = selItems.reduce((a, i) => a + (+i.sz || 0), 0);
+  const bodyRows = items.map(i => {
+    const ok = canDL(i.u);
+    const st = DL.stateOf(i.u);
+    const on = sel.has(i.u);
+    return `<button class="opt dlrow ${on ? 'on' : ''} ${ok ? '' : 'off'}" data-dlsel="${esc(i.u)}" type="button" ${ok ? '' : 'disabled'}>
+      <span class="t">سورة ${esc(surahName(i.s))}<span class="dls">${esc(rwLabel(i.rw))} · ${bytes(i.sz)}</span></span>
+      <span class="c">${ok ? (st === 'on' ? 'محمّلة ✓' : st === 'busy' ? Math.round(DL.prog[i.u] || 0) + '%' : (on ? '✓' : '＋')) : esc(whyNoDL(i.u))}</span>
+    </button>`;
+  }).join('');
+  body.innerHTML = `
+    <div class="dlnote">تلاوات Way2Quran بث فقط ومش بتتنزّل — حسب شروط المصدر. التنزيل متاح لـ mp3quran و archive.org و quranicaudio.</div>
+    <div class="dlbar"><button class="chip" id="dlAll" type="button">تحديد كل المتاح (${okItems.length})</button>
+      <button class="chip" id="dlNone" type="button">إلغاء التحديد</button></div>
+    ${bodyRows}`;
+  const running = DL.running;
+  foot.innerHTML = `<button class="apply" id="dlGo" type="button" ${running || !selItems.length ? 'disabled' : ''}>${running ? 'بيحمّل…' : `تحميل المحدد · ${selItems.length} تلاوة · ${bytes(selSize)}`}</button>`;
+  body.querySelectorAll('[data-dlsel]').forEach(b => b.onclick = () => {
+    const u = b.dataset.dlsel;
+    if (sel.has(u)) sel.delete(u); else sel.add(u);
+    paintDl();
+  });
+  const all = $('#dlAll'); if (all) all.onclick = () => { okItems.forEach(i => sel.add(i.u)); paintDl(); };
+  const none = $('#dlNone'); if (none) none.onclick = () => { sel.clear(); paintDl(); };
+  const go = $('#dlGo'); if (go) go.onclick = () => { dlQueue(selItems); paintDl(); };
+}
+
+function viewOffline() {
+  const metas = Array.from(DL.metas.values()).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const total = DL.total();
+  const byRec = {};
+  metas.forEach(m => { (byRec[m.n] = byRec[m.n] || []).push(m); });
+  return `<div class="lhead"><button class="iconbtn" data-back="1" type="button" aria-label="رجوع"><svg class="ic"><use href="#i-chev"/></svg></button>
+    <div class="t"><h2>الاستماع أوفلاين</h2><div class="s">${fmt(metas.length)} تلاوة · ${bytes(total)} على الجهاز</div></div>
+    ${metas.length ? '<button class="iconbtn" id="dlClear" type="button" aria-label="مسح الكل"><svg class="ic"><use href="#i-x"/></svg></button>' : ''}</div>
+  <div class="dcard" style="margin-bottom:12px">
+    <div class="dt"><span class="dn">مساحة مستخدمة</span><span class="dc">${bytes(total)}</span></div>
+    <div class="drail"><i style="width:${Math.min(100, Math.max(2, Math.round(total / 104857600 * 100)))}%"></i></div>
+    <div class="dlnote" style="margin:10px 0 0">التلاوات المحمّلة بتتخزن على جهازك وبتشتغل من غير نت. تلاوات Way2Quran بث فقط ومش بتتنزّل حسب شروط المصدر.</div>
+  </div>
+  ${metas.length ? Object.keys(byRec).map(n => `
+    <div class="sec"><h3>${esc(n)}</h3><span class="more">${byRec[n].length} تلاوة</span></div>
+    <div>${byRec[n].sort((a, b) => a.s - b.s).map(m => `<div class="row">
+      <div class="n">${m.s}</div>
+      <div class="info"><div class="h">سورة ${esc(surahName(m.s))}</div><div class="s">${esc(m.rw || '')} · ${bytes(m.sz)} · محمّلة</div></div>
+      <div class="end"><button class="pb" data-dlplay="${esc(m.u)}" type="button" aria-label="تشغيل"><svg class="ic"><use href="#i-play"/></svg></button>
+        <button class="dlb del" data-dldel="${esc(m.u)}" type="button" aria-label="حذف"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    </div>`).join('')}</div>`).join('')
+  : '<div class="empty">مفيش تلاوات محمّلة لسه.<br>افتح صفحة أي قارئ ودوس «تحميل» عشان تنزّل تلاواته وتسمعها من غير نت.</div>'}`;
+}
+
 /* ---------- deep links ---------- */
 function applyHash() {
   const raw = decodeURIComponent((location.hash || '').replace(/^#\/?/, ''));
@@ -1617,14 +1898,14 @@ function applyHash() {
     go('results', {}, false);
     return true;
   }
-  if (['home', 'surahs', 'reciters', 'library', 'juz', 'riwayat', 'dash'].indexOf(head) >= 0) { go(head, {}, false); return true; }
+  if (['home', 'surahs', 'reciters', 'library', 'juz', 'riwayat', 'dash', 'offline'].indexOf(head) >= 0) { go(head, {}, false); return true; }
   return false;
 }
 
 
 const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
-window.TARTIL = { go, openSheet, playQueue, state: S, player: P, data: D, refresh: refreshNow, surahs: SURAH_NAMES };
-boot().then(() => { applyHash(); });
+window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES };
+boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); });
 window.addEventListener('popstate', () => {
   if (location.hash.indexOf('#/player') !== 0) hidePlayer();
   if (S.stack.length) S.stack.pop();
