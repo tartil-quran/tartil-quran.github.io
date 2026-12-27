@@ -1064,7 +1064,7 @@ function rowHTML(item, key, withReciter = true) {
     <div class="n">${r[0]}</div>
     <div class="info">
       <div class="h">سورة ${esc(surahName(r[0]))}</div>
-      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(rwLabel(r[1]))} · ${esc(kindLabel(r[2]))}</div>
+      <div class="s">${withReciter ? esc(n) + ' · ' : ''}${esc(kindLabel(r[2]))} · ${esc(rwLabel(r[1]))}</div>
       ${canDL(r[4]) ? `<div class="rst" data-rst="${esc(r[4])}"></div>` : ''}
     </div>
     <div class="end">
@@ -1441,7 +1441,7 @@ function wire() {
   v.querySelectorAll('.stag').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
   v.querySelectorAll('.row').forEach(r => {
     if (r.onclick) return;   /* reciter/surah rows already navigate */
-    r.onclick = e => { if (e.target.closest('.pb')) return; const b = r.querySelector('.pb'); if (b) b.click(); };
+    r.onclick = e => { if (e.target.closest('.pb,.dlb,.dlno,[data-dl],[data-dlwhy],[data-dldel],[data-dlplay]')) return; const b = r.querySelector('.pb'); if (b) b.click(); };
   });
 
   const pl = v.querySelector('[data-play-last]');
@@ -1765,11 +1765,13 @@ const DL = {
     return new Promise((res, rej) => {
       if (this.db) return res(this.db);
       let r;
-      try { r = indexedDB.open('tartil-offline', 1); } catch (e) { return rej(e); }
+      try { r = indexedDB.open('tartil-offline', 2); } catch (e) { return rej(e); }
       r.onupgradeneeded = () => {
         const db = r.result;
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'u' });
         if (!db.objectStoreNames.contains('blob')) db.createObjectStore('blob');
+        if (!db.objectStoreNames.contains('parts')) db.createObjectStore('parts', { keyPath: 'u' });
+        if (!db.objectStoreNames.contains('queue')) db.createObjectStore('queue');
       };
       r.onsuccess = () => { this.db = r.result; res(this.db); };
       r.onerror = () => rej(r.error);
@@ -1804,6 +1806,23 @@ const DL = {
     });
   },
   async clearAll() { for (const u of Array.from(this.metas.keys())) await this.del(u); },
+  partsGet(u) { return new Promise(res => { try { const q = this.st('parts', 'readonly').get(u); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } }); },
+  partsPut(u, got, chunks) { return new Promise(res => { try { const q = this.st('parts', 'readwrite').put({ u: u, got: got, chunks: chunks }); q.onsuccess = () => res(true); q.onerror = () => res(false); } catch (e) { res(false); } }); },
+  partsDel(u) { return new Promise(res => { try { const q = this.st('parts', 'readwrite').delete(u); q.onsuccess = () => res(true); q.onerror = () => res(false); } catch (e) { res(false); } }); },
+  qGet() { return new Promise(res => { try { const q = this.st('queue', 'readonly').get('q'); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } }); },
+  saveQ() {
+    const pending = (this.jobs || []).filter(it => !this.metas.has(it.u));
+    const rec = { jobs: this.jobs || [], pending: pending.map(it => it.u), at: Date.now() };
+    try { this.st('queue', 'readwrite').put(rec, 'q'); } catch (e) {}
+  },
+  clearQ() { try { this.st('queue', 'readwrite').delete('q'); } catch (e) {} },
+  async resumeQueue() {
+    const q = await this.qGet(); if (!q || !q.jobs || !q.jobs.length) return;
+    const pending = q.jobs.filter(it => !this.metas.has(it.u));
+    if (!pending.length) { this.clearQ(); return; }
+    toast('بيكمّل تنزيل ' + pending.length + ' تلاوة من آخر مرة');
+    dlQueue(pending);
+  },
   total() { let n = 0; this.metas.forEach(m => n += (m.sz || 0)); return n; },
   stateOf(u) { return this.prog[u] != null ? 'busy' : this.metas.has(u) ? 'on' : 'off'; },
   async urlFor(u) {
@@ -1819,23 +1838,28 @@ const DL = {
 
 async function dlOne(it) {
   const u = it.u;
-  DL.prog[u] = 0;
   DL.status[u] = 'run';
-  paintDl(); paintFloat();
+  const part = await DL.partsGet(u);
+  let got = part ? (+part.got || 0) : 0;
+  let chunks = part && Array.isArray(part.chunks) ? part.chunks : [];
+  DL.prog[u] = 0;
+  paintDl(); paintFloat(); DL.saveQ();
   let res;
-  try { res = await fetch(u, { mode: 'cors', cache: 'no-store' }); }
+  try { res = await fetch(u, { mode: 'cors', cache: 'no-store', headers: got ? { Range: 'bytes=' + got + '-' } : {} }); }
   catch (e) { delete DL.prog[u]; DL.status[u] = 'fail'; paintDl(); paintFloat(); throw new Error('مش قادر أوصل للمصدر (CORS أو الشبكة)'); }
+  if (got && res.status !== 206) { chunks = []; got = 0; }
   if (!res.ok) { delete DL.prog[u]; DL.status[u] = 'fail'; paintDl(); paintFloat(); throw new Error('المصدر رد بـ ' + res.status); }
-  const total = +res.headers.get('content-length') || 0;
+  const total = (+res.headers.get('content-length') || 0) + got;
   let blob;
   if (res.body && res.body.getReader) {
-    const reader = res.body.getReader(), chunks = []; let got = 0;
+    const reader = res.body.getReader(); let lastSave = got;
     for (;;) {
       const r = await reader.read();
       if (r.done) break;
       chunks.push(r.value); got += r.value.length;
       DL.prog[u] = total ? Math.min(99, Math.round(got / total * 100)) : 0;
       paintDl(); paintFloat();
+      if (got - lastSave > 2097152) { lastSave = got; DL.partsPut(u, got, chunks); }
     }
     blob = new Blob(chunks, { type: res.headers.get('content-type') || 'audio/mpeg' });
   } else {
@@ -1843,6 +1867,7 @@ async function dlOne(it) {
   }
   const meta = { u: u, n: it.n || '', s: it.s || 0, rw: it.rw || '', k: it.k || '', sz: blob.size, at: Date.now() };
   await DL.put(meta, blob);
+  await DL.partsDel(u);
   DL.metas.set(u, meta);
   delete DL.prog[u];
   DL.status[u] = 'done';
@@ -1856,15 +1881,16 @@ async function dlQueue(items) {
   DL.running = true; DL.failed = [];
   DL.qDone = 0; DL.qTotal = DL.jobs.length;
   DL.jobs.forEach(it => { if (!DL.metas.has(it.u)) DL.status[it.u] = DL.status[it.u] || 'wait'; });
-  paintFloat(); paintDl();
+  DL.saveQ(); paintFloat(); paintDl();
   for (const it of DL.jobs) {
     if (DL.metas.has(it.u)) { DL.status[it.u] = 'done'; DL.qDone++; paintFloat(); continue; }
     try { await dlOne(it); }
     catch (e) { DL.failed.push({ it: it, why: e.message }); }
     DL.qDone++;
-    paintFloat(); if (S.sheet.facet === 'dl') paintDl();
+    DL.saveQ(); paintFloat(); if (S.sheet.facet === 'dl') paintDl();
   }
   DL.running = false;
+  DL.clearQ();
   if (S.view.name === 'offline') render();
   if (S.sheet.facet === 'dl') paintDl();
   const total = DL.qTotal;
@@ -1987,7 +2013,7 @@ function viewOffline() {
     const rwKeys = Object.keys(byRw);
     const rowOf = m => `<div class="row">
       <div class="n">${m.s}</div>
-      <div class="info"><div class="h">سورة ${esc(surahName(m.s))}</div><div class="s">${esc(m.rw || '')} · ${bytes(m.sz)} · محمّلة</div></div>
+      <div class="info"><div class="h">سورة ${esc(surahName(m.s))}</div><div class="s">${esc(m.n || '')} · ${esc(kindLabel(m.k))} · ${esc(m.rw || '')} · ${bytes(m.sz)} · محمّلة</div></div>
       <div class="end"><button class="pb" data-dlplay="${esc(m.u)}" type="button" aria-label="تشغيل"><svg class="ic"><use href="#i-play"/></svg></button>
         <button class="dlb del" data-dldel="${esc(m.u)}" type="button" aria-label="حذف"><svg class="ic"><use href="#i-x"/></svg></button></div>
     </div>`;
@@ -2050,7 +2076,7 @@ function applyHash() {
 const BRAND_MARK = `<svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M129.00 446.00 L129.00 268.68 C129.00 178.66 256.00 144.28 256.00 105.00 C256.00 144.28 383.00 178.66 383.00 268.68 L383.00 446.00 M353.00 446.00 L353.00 284.28 C353.00 202.18 256.00 170.83 256.00 135.00 C256.00 170.83 159.00 202.18 159.00 284.28 L159.00 446.00 Z" fill="currentColor" fill-rule="evenodd"/><path d="M188.00 456.00 L188.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M256.00 456.00 L256.00 220.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M324.00 456.00 L324.00 328.00" fill="none" stroke="currentColor" stroke-width="42" stroke-linecap="round"/><path d="M98.00 446.00 L414.00 446.00 A15.00 15.00 0 0 1 414.00 476.00 L98.00 476.00 A15.00 15.00 0 0 1 98.00 446.00 Z" fill="currentColor"/></svg>`;
 window.TARTIL = { go, openSheet, openDl, playQueue, state: S, player: P, data: D, dl: DL, refresh: refreshNow, surahs: SURAH_NAMES };
 resetFilter(); S.q = '';
-boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); });
+boot().then(() => DL.init()).then(() => { applyHash(); if (S.view.name === 'offline' || S.view.name === 'reciter' || S.view.name === 'library') render(); DL.resumeQueue(); });
 window.addEventListener('popstate', () => {
   if (location.hash.indexOf('#/player') !== 0) hidePlayer();
   if (S.stack.length) S.stack.pop();
