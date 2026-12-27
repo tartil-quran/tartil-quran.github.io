@@ -2002,19 +2002,13 @@ const DL = {
   }
 };
 
-async function dlCheckBlob(blob, total) {
+async function dlCheckBlob(blob, total, ctype) {
   const sz = blob ? blob.size : 0;
+  const ct = String(ctype || '').toLowerCase();
   if (!sz) return 'الملف نزل فاضي (0 بايت)';
-  if (total && sz < total) return 'الملف ناقص: ' + bytes(sz) + ' من ' + bytes(total);
-  if (sz < 8192) return 'الملف صغير جدًا (' + bytes(sz) + ') — غالبًا رد خطأ من المصدر';
-  try {
-    const head = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
-    const ascii = String.fromCharCode.apply(null, Array.from(head.slice(0, 4)));
-    const audio = ascii.slice(0, 3) === 'ID3' || ascii === 'OggS' || ascii === 'RIFF' || ascii === 'fLaC' ||
-      (head[0] === 0xFF && (head[1] & 0xE0) === 0xE0) || ascii === 'ftyp' ||
-      (ascii[0] === 0x1A && ascii[1] === 0x45);
-    if (!audio) return 'الرد مش ملف صوت — المصدر رجّع صفحة خطأ';
-  } catch (e) {}
+  if (sz < 1024) return 'الملف صغير جدًا (' + bytes(sz) + ') — غالبًا رد خطأ من المصدر';
+  if (total && sz + 4096 < total) return 'الملف ناقص: ' + bytes(sz) + ' من ' + bytes(total);
+  if (ct && /text\/html|application\/json|text\/plain|application\/xml/.test(ct)) return 'الرد مش ملف صوت — المصدر رجّع صفحة خطأ';
   return '';
 }
 async function dlOne(it) {
@@ -2049,7 +2043,7 @@ async function dlOne(it) {
   } else {
     blob = await res.blob();
   }
-  const bad = await dlCheckBlob(blob, total);
+  const bad = await dlCheckBlob(blob, total, res.headers.get('content-type'));
   if (bad) {
     await DL.partsDel(u);
     delete DL.prog[u]; delete DL.recv[u]; delete DL.tot[u];
@@ -2060,7 +2054,7 @@ async function dlOne(it) {
   const meta = { u: u, n: it.n || '', s: it.s || 0, rw: it.rw || '', k: it.k || '', sz: blob.size, at: Date.now() };
   await DL.put(meta, blob);
   const saved = await DL.get(u);
-  if (!saved || !saved.size || saved.size !== blob.size) {
+  if (!saved || !saved.size || Math.abs(saved.size - blob.size) > 1024) {
     await DL.del(u);
     delete DL.prog[u]; DL.status[u] = 'fail';
     paintDl(); paintFloat();
