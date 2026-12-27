@@ -683,6 +683,7 @@ function applySnapshot(files) {
 }
 
 function repaintAfterRefresh() {
+  if (S.sheet && S.sheet.open) { try { paintSheet(); } catch (e) {} }
   if (P.cur) { paintPlayer(); syncMini(); }
   render();
 }
