@@ -1765,7 +1765,7 @@ const DL = {
     return new Promise((res, rej) => {
       if (this.db) return res(this.db);
       let r;
-      try { r = indexedDB.open('tartil-offline', 2); } catch (e) { return rej(e); }
+      try { r = indexedDB.open('tartil-offline-v2', 1); } catch (e) { return rej(e); }
       r.onupgradeneeded = () => {
         const db = r.result;
         if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'u' });
@@ -1775,6 +1775,7 @@ const DL = {
       };
       r.onsuccess = () => { this.db = r.result; res(this.db); };
       r.onerror = () => rej(r.error);
+      r.onblocked = () => rej(new Error('blocked'));
     });
   },
   st(name, mode) { return this.db.transaction(name, mode).objectStore(name); },
@@ -1832,7 +1833,41 @@ const DL = {
     const nu = URL.createObjectURL(b); this.objUrls.set(u, nu); return nu;
   },
   async init() {
-    try { await this.open(); (await this.all()).forEach(m => this.metas.set(m.u, m)); } catch (e) { console.warn('offline store', e); }
+    try {
+      await this.open();
+      await this.migrateOld();
+      (await this.all()).forEach(m => this.metas.set(m.u, m));
+    } catch (e) { console.warn('offline store', e); }
+  },
+  migrateOld() {
+    return new Promise(res => {
+      if (localStorage.getItem('dlmig1')) return res(false);
+      let done = false;
+      const fin = v => { if (!done) { done = true; try { localStorage.setItem('dlmig1', '1'); } catch (e) {} res(v); } };
+      setTimeout(() => fin(false), 4000);
+      let o;
+      try { o = indexedDB.open('tartil-offline'); } catch (e) { return fin(false); }
+      o.onerror = () => fin(false);
+      o.onsuccess = () => {
+        const db = o.result;
+        try {
+          if (!db.objectStoreNames.contains('meta') || !db.objectStoreNames.contains('blob')) { db.close(); return fin(false); }
+          const metas = [];
+          const c = db.transaction('meta', 'readonly').objectStore('meta').openCursor();
+          c.onsuccess = e => { const cur = e.target.result; if (cur) { metas.push(cur.value); cur.continue(); } else {
+            const bt = db.transaction('blob', 'readonly').objectStore('blob');
+            let left = metas.length;
+            if (!left) { db.close(); return fin(true); }
+            metas.forEach(m => {
+              const g = bt.get(m.u);
+              g.onsuccess = () => { const b = g.result; if (b) this.put(m, b); if (--left === 0) { db.close(); fin(true); } };
+              g.onerror = () => { if (--left === 0) { db.close(); fin(true); } };
+            });
+          } };
+          c.onerror = () => { db.close(); fin(false); };
+        } catch (e) { try { db.close(); } catch (e2) {} fin(false); }
+      };
+    });
   }
 };
 
