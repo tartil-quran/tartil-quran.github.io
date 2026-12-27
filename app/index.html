@@ -77,6 +77,8 @@ ol.steps li::before{counter-increment:s;content:counter(s,arabic-indic);position
   width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:700;
   color:#20180A;background:linear-gradient(180deg,#E4C784,#CBA45C)}
 ol.steps li b{color:var(--ink);font-weight:500}
+ol.steps li .sub{display:block;margin-top:5px;font-size:11.5px;color:var(--dim);background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);border-radius:9px;padding:7px 10px;line-height:1.9}
 .small{font-size:11.5px;color:var(--dim);margin-top:14px;line-height:1.8}
 /* sources */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -102,7 +104,7 @@ footer a{color:var(--mut)}
     </div>
     <h1>ترتيل</h1>
     <p class="sub">مكتبة تلاوات القرآن الكريم</p>
-    <p class="lead">استمع لتلاوات القرآن الكريم كاملة من قرّاء العالم الإسلامي، مرتّبة بالسورة والجزء والرواية، مع تحميل للاستماع بدون إنترنت.</p>
+    <p class="lead">استمع لتلاوات القرآن الكريم كاملة، مرتّبة بالسورة والجزء والرواية، مع تحميل للاستماع بدون إنترنت.</p>
 
     <div class="stats">
       <div class="bignum"><span id="n-rec">١٧١٬١٧٥</span><em>تلاوة صوتية</em></div>
@@ -161,7 +163,7 @@ footer a{color:var(--mut)}
     <div class="card" style="padding:16px 16px 18px">
       <ol class="steps">
         <li>دوس <b>«تحميل التطبيق (APK)»</b>.</li>
-        <li>لو الموبايل سأل، اسمح بالتثبيت من المتصفح (الإعدادات ← التطبيقات ← المتصفح ← السماح بتثبيت تطبيقات غير معروفة).</li>
+        <li>لو الموبايل سأل، اسمح بالتثبيت من المتصفح.<span class="sub">الإعدادات ← التطبيقات ← المتصفح ← السماح بتثبيت تطبيقات غير معروفة</span></li>
         <li>افتح الملف من التنزيلات ودوس <b>تثبيت</b>.</li>
         <li>لو عندك نسخة قديمة متثبتة، شيلها الأول.</li>
       </ol>
