@@ -303,6 +303,7 @@ a{color:inherit;text-decoration:none}
 .sheet-foot .apply:disabled{opacity:.45}
 .facet{display:flex;align-items:center;gap:10px;width:100%;padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.06);text-align:right}
 .facet:last-child{border-bottom:0}
+a.facet{text-decoration:none;color:inherit}
 .facet .k{font-size:12.5px;color:#C9D2CB;flex:0 0 auto;min-width:74px}
 .facet .v{flex:1;min-width:0;font-size:12.5px;color:#7E8F85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .facet .v.set{color:var(--gold)}
@@ -378,10 +379,10 @@ a{color:inherit;text-decoration:none}
 
   <nav class="nav" id="nav">
     <button class="nav-item on" data-tab="home" type="button"><svg class="ic"><use href="#i-home"/></svg><span>الرئيسية</span></button>
-    <button class="nav-item" data-tab="surahs" type="button"><svg class="ic"><use href="#i-book"/></svg><span>السور</span></button>
     <button class="nav-item" data-tab="reciters" type="button"><svg class="ic"><use href="#i-mic"/></svg><span>القراء</span></button>
-    <button class="nav-item" data-tab="dash" type="button"><svg class="ic"><use href="#i-chart"/></svg><span>الإحصائيات</span></button>
-    <button class="nav-item" data-tab="library" type="button"><svg class="ic"><use href="#i-mark"/></svg><span>مكتبتي</span></button>
+    <button class="nav-item" data-tab="surahs" type="button"><svg class="ic"><use href="#i-book"/></svg><span>السور</span></button>
+    <button class="nav-item" data-tab="juz" type="button"><svg class="ic"><use href="#i-juz"/></svg><span>الأجزاء</span></button>
+    <button class="nav-item" data-tab="riwayat" type="button"><svg class="ic"><use href="#i-riwa"/></svg><span>الروايات</span></button>
   </nav>
 
   <section class="player" id="player" aria-hidden="true">
@@ -821,7 +822,7 @@ function back() {
 function render() {
   const v = $('#view');
   const name = S.view.name;
-  $$('.nav-item').forEach(b => b.classList.toggle('on', b.dataset.tab === name || (name === 'reciter' && b.dataset.tab === 'reciters') || ((name === 'results' || name === 'search') && b.dataset.tab === 'home') || (name === 'dash' && b.dataset.tab === 'dash')));
+  $$('.nav-item').forEach(b => b.classList.toggle('on', b.dataset.tab === name || (name === 'reciter' && b.dataset.tab === 'reciters') || ((name === 'results' || name === 'search') && b.dataset.tab === 'home')));
   if (name === 'home') v.innerHTML = viewHome();
   else if (name === 'surahs') v.innerHTML = viewSurahs();
   else if (name === 'reciters') v.innerHTML = viewReciters();
@@ -860,7 +861,7 @@ function viewHome() {
       <svg class="mark" viewBox="0 0 40 44" aria-hidden="true"><path d="M20 2C10.5 10.5 4 16.5 4 26.5V42h32V26.5C36 16.5 29.5 10.5 20 2z" fill="#12402F"/><path d="M20 6c-8 7-13 12-13 20.5V39h26V26.5C33 18 28 13 20 6z" fill="none" stroke="#D6B36C" stroke-opacity=".75" stroke-width="1.2"/></svg>
       <div><div class="nm">ترتيل</div><div class="tag">مكتبة التلاوات</div></div>
     </div>
-    <div class="avatar">ت</div>
+    <button class="avatar" id="menuBtn" type="button" aria-label="القائمة">ت</button>
   </div>
 
   <div class="searchrow">
@@ -1178,6 +1179,9 @@ function wire() {
   v.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { S.limit += 60; render(); });
   v.querySelectorAll('[data-rw]').forEach(b => b.onclick = () => { S.filter.riwayah = b.dataset.rw; S.filter.reciter = S.view.params.name; go('results'); });
 
+  const mb = $('#menuBtn');
+  if (mb) mb.onclick = () => openSheet('menu');
+
   const q = $('#q');
   if (q) {
     q.oninput = () => { S.q = q.value; renderSug(); };
@@ -1270,6 +1274,17 @@ function paintSheet() {
   const body = $('#sheetBody'), foot = $('#sheetFoot'), title = $('#sheetTitle');
   const keys = ['reciter', 'riwayah', 'kind', 'juz', 'surah'];
   const names = { reciter: 'القارئ', riwayah: 'الرواية', kind: 'نوع التلاوة', juz: 'الجزء', surah: 'السورة' };
+  if (S.sheet.facet === 'menu') {
+    title.textContent = 'القائمة';
+    body.innerHTML = `
+      <button class="facet" data-go="library" type="button"><span class="k">مكتبتي</span><span class="v">المفضلة وآخر ما سمعت</span><svg class="ic"><use href="#i-chev"/></svg></button>
+      <button class="facet" data-go="dash" type="button"><span class="k">الإحصائيات</span><span class="v">${fmt(S.total)} تلاوة · ${fmt(S.reciters.length)} قارئ</span><svg class="ic"><use href="#i-chart"/></svg></button>
+      <a class="facet" href="https://tartil-quran.github.io/sources/" target="_blank" rel="noopener"><span class="k">المصادر</span><span class="v">mp3quran · Way2Quran · archive.org</span><svg class="ic"><use href="#i-chev"/></svg></a>
+      <a class="facet" href="https://tartil-quran.github.io/" target="_blank" rel="noopener"><span class="k">الموقع</span><span class="v">tartil-quran.github.io</span><svg class="ic"><use href="#i-chev"/></svg></a>`;
+    foot.innerHTML = '';
+    body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { closeSheet(); go(b.dataset.go); });
+    return;
+  }
   if (!S.sheet.facet) {
     title.textContent = 'الفلتر';
     body.innerHTML = keys.map(k => `<button class="facet" data-f="${k}" type="button">
