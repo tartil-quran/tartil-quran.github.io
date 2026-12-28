@@ -8,10 +8,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'android/app/**'
-      - 'android/build.gradle'
-      - 'android/settings.gradle'
-      - 'android/gradle.properties'
+      - 'android/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -36,6 +33,15 @@ jobs:
         with:
           gradle-version: '9.9.4'
 
+      - name: Prepare signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -e
+          test -n "$KEYSTORE_BASE64"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tartil.keystore"
+          ls -l "$RUNNER_TEMP/tartil.keystore"
+
       - name: Fetch library data
         run: |
           set -e
@@ -47,7 +53,8 @@ jobs:
 
       - name: Build release APK
         env:
-          KS_PATH: ${{ github.workspace }}/tartil.keystore
+          KS_PATH: ${{ runner.temp }}/tartil.keystore
+          KS_PASS: ${{ secrets.KS_PASS }}
         run: |
           set -e
           cd android
