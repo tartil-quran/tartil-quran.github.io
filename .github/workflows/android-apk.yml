@@ -71,8 +71,11 @@ jobs:
           cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
           SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
           SIZE=$(stat -c%s "$OUT")
-          printf '{"versionName":"%s","versionCode":%s,"apk":"/%s","sha256":"%s","bytes":%s,"builtAt":"%s","commit":"%s"}\n' \
-            "$V" "$C" "$OUT" "$SHA" "$SIZE" "$(date -u +%FT%TZ)" "$GITHUB_SHA" > "builds/tartil-$V-android-project.json"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          CERT=$("$BT/apksigner" verify --print-certs "$OUT" 2>/dev/null | grep -o 'SHA-256 digest: [0-9a-f]*' | head -1 | awk '{print $NF}')
+          echo "cert=$CERT"
+          printf '{"versionName":"%s","versionCode":%s,"apk":"/%s","sha256":"%s","bytes":%s,"certSha256":"%s","builtAt":"%s","commit":"%s"}\n' \
+            "$V" "$C" "$OUT" "$SHA" "$SIZE" "$CERT" "$(date -u +%FT%TZ)" "$GITHUB_SHA" > "builds/tartil-$V-android-project.json"
           cat "builds/tartil-$V-android-project.json"
           git config user.email "github-actions@users.noreply.github.com"
           git config user.name "github-actions"
