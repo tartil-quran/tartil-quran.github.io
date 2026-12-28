@@ -1,310 +1,66 @@
-commit: aa51d49caec65581bf41e02ee30fa5b6a930aeaf
+commit: 447e3d2355334a59f2f8a15b5bef36261d847ec1
 patch: success
 build: success
-date: 2026-12-28T20:01:15Z
+date: 2026-12-28T23:19:25Z
 --- patch log ---
+buildconfig literals replaced in 4 files
 patched: .
 patch_exit=0
-23:include(":mushaf")
-24:project(":mushaf").projectDir = file("app")
+18:include(":mushaf")
+19:project(":mushaf").projectDir = file("app")
 --- build log ---
-> Task :feature:qarilist:packageReleaseResources
-> Task :feature:qarilist:processReleaseNavigationResources
-> Task :feature:qarilist:parseReleaseLocalResources
-> Task :feature:qarilist:generateReleaseRFile
-> Task :feature:qarilist:javaPreCompileRelease FROM-CACHE
-> Task :feature:recitation:generateReleaseResources FROM-CACHE
-> Task :feature:recitation:packageReleaseResources
-> Task :feature:recitation:processReleaseNavigationResources FROM-CACHE
-> Task :feature:recitation:parseReleaseLocalResources FROM-CACHE
-> Task :feature:recitation:generateReleaseRFile
-> Task :feature:recitation:compileReleaseKotlin
-> Task :feature:recitation:javaPreCompileRelease FROM-CACHE
-> Task :feature:recitation:compileReleaseJavaWithJavac NO-SOURCE
-> Task :common:ui:core:compileReleaseKotlin
-> Task :common:ui:core:compileReleaseJavaWithJavac NO-SOURCE
-> Task :common:ui:core:bundleLibCompileToJarRelease
-> Task :common:mapper:imlaei:compileReleaseKotlin
-> Task :common:mapper:imlaei:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:audiobar:kspReleaseKotlin
-> Task :common:mapper:imlaei:bundleLibCompileToJarRelease
-> Task :feature:recitation:bundleLibCompileToJarRelease
-> Task :common:pages:compileReleaseJavaWithJavac
-> Task :common:pages:bundleLibCompileToJarRelease
+Fetching distribution.
+Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
+..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
 
-> Task :feature:pagetheme:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/pagetheme/src/main/kotlin/com/quran/mobile/feature/pagetheme/PageThemeSheetWrapper.kt:49:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/pagetheme/src/main/kotlin/com/quran/mobile/feature/pagetheme/ui/PageThemeSheet.kt:232:5 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/pagetheme/src/main/kotlin/com/quran/mobile/feature/pagetheme/ui/PageThemeSheet.kt:243:5 'fun Slider(value: Float, onValueChange: (Float) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., valueRange: ClosedFloatingPointRange<Float> = ..., steps: Int = ..., onValueChangeFinished: (() -> Unit)? = ..., colors: SliderColors = ..., interactionSource: MutableInteractionSource = ...): Unit' is deprecated. Use the Slider overload that accepts SliderState, onValueChange, and onValueChangeFinished instead.
+Welcome to Gradle 9.8.2!
 
-> Task :feature:autoquran:kspReleaseKotlin
+Here are the highlights of this release:
+ - Java 27 support
+ - Maven mirror settings reuse
+ - Linked problem locations in build output
 
-> Task :feature:audiobar:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/audiobar/src/main/kotlin/com/quran/mobile/feature/audiobar/presenter/AudioBarPresenter.kt:34:25 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+For more details see https://docs.gradle.org/9.8.2/release-notes.html
 
-> Task :feature:qarilist:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/QariListWrapper.kt:85:26 'fun rememberStandardBottomSheetState(initialValue: SheetValue = ..., confirmValueChange: (SheetValue) -> Boolean = ..., skipHiddenState: Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with PartiallyExpanded initial value.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/QariListWrapper.kt:115:19 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/QariListWrapper.kt:118:7 Unused return value of 'invoke'.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/QariListWrapper.kt:164:40 Unused return value of 'invoke'. It was coerced to 'Unit' due to a functional parameter type.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/QariListWrapper.kt:210:11 Unused return value of 'invoke'.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/qarilist/src/main/kotlin/com/quran/mobile/feature/qarilist/presenter/QariListPresenter.kt:19:25 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-
-> Task :feature:audiobar:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:audiobar:bundleLibCompileToJarRelease
-
-> Task :feature:downloadmanager:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/downloadmanager/src/main/kotlin/com/quran/mobile/feature/downloadmanager/presenter/AudioManagerPresenter.kt:15:29 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/downloadmanager/src/main/kotlin/com/quran/mobile/feature/downloadmanager/presenter/SheikhAudioPresenter.kt:35:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-
-> Task :feature:downloadmanager:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:downloadmanager:bundleLibCompileToJarRelease
-
-> Task :feature:ayahbookmark:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/ayahbookmark/src/main/kotlin/com/quran/mobile/feature/ayahbookmark/readingbookmark/ReadingBookmarkSheetWrapper.kt:74:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/ayahbookmark/src/main/kotlin/com/quran/mobile/feature/ayahbookmark/readingbookmark/ui/ReadingBookmarkSlotRow.kt:165:5 'fun BasicTextField(value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText, initialSelection) in composition or TextFieldState(initialText, initialSelection) in a state holder; read text and selection from state.text and state.selection, and update them programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/ayahbookmark/src/main/kotlin/com/quran/mobile/feature/ayahbookmark/ui/NewCollectionRow.kt:100:9 'fun BasicTextField(value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText, initialSelection) in composition or TextFieldState(initialText, initialSelection) in a state holder; read text and selection from state.text and state.selection, and update them programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
-
-> Task :feature:ayahbookmark:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:ayahbookmark:bundleLibCompileToJarRelease
-
-> Task :feature:autoquran:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/BrowsableSurahBuilder.kt:28:29 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/QariArtworkContentProvider.kt:100:9 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/QariArtworkContentProvider.kt:107:7 Unused return value of 'runCatching'.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/QariArtworkContentProvider.kt:108:7 Unused return value of 'runCatching'.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/QariArtworkProvider.kt:23:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/RecentQariManager.kt:12:25 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-
-> Task :feature:autoquran:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:autoquran:bundleLibCompileToJarRelease
-> Task :feature:pagetheme:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:pagetheme:bundleLibCompileToJarRelease
-> Task :feature:qarilist:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:qarilist:bundleLibCompileToJarRelease
-> Task :feature:share:generateReleaseResources
-> Task :feature:share:packageReleaseResources
-> Task :feature:share:processReleaseNavigationResources
-> Task :feature:share:parseReleaseLocalResources
-> Task :feature:share:generateReleaseRFile
-
-> Task :feature:ayahmenu:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
-
-> Task :feature:ayahmenu:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:ayahmenu:bundleLibCompileToJarRelease
-> Task :feature:share:javaPreCompileRelease FROM-CACHE
-> Task :feature:sync:generateReleaseResources
-
-> Task :common:drawing:compileReleaseKotlin
-w: Opt-in requirement marker 'kotlinx.coroutines.ExperimentalCoroutinesApi' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/common/drawing/src/main/java/com/quran/labs/androidquran/common/drawing/AyahMarkerDrawable.kt:44:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/common/drawing/src/main/java/com/quran/labs/androidquran/common/drawing/helper/AyahMarkerDrawer.kt:16:59 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-
-> Task :common:drawing:compileReleaseJavaWithJavac NO-SOURCE
-> Task :common:drawing:bundleLibCompileToJarRelease
-> Task :feature:sync:packageReleaseResources
-> Task :feature:sync:processReleaseNavigationResources
-> Task :feature:sync:parseReleaseLocalResources
-> Task :feature:sync:generateReleaseRFile
-
-> Task :feature:share:compileReleaseKotlin
-w: Opt-in requirement marker 'kotlinx.coroutines.ExperimentalCoroutinesApi' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/share/src/main/kotlin/com/quran/mobile/feature/share/AyahSharer.kt:33:18 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-
-> Task :feature:share:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:share:bundleLibCompileToJarRelease
-> Task :feature:translation:generateReleaseResources
-> Task :feature:translation:packageReleaseResources
-> Task :feature:translation:processReleaseNavigationResources
-> Task :feature:translation:parseReleaseLocalResources
-> Task :feature:translation:generateReleaseRFile
-
-> Task :feature:translation:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
-
-> Task :feature:translation:javaPreCompileRelease FROM-CACHE
-> Task :feature:translation:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:translation:bundleLibCompileToJarRelease
-> Task :pages:madani:generateReleaseResources
-> Task :pages:madani:packageReleaseResources
-> Task :pages:madani:processReleaseNavigationResources
-> Task :pages:madani:parseReleaseLocalResources
-> Task :pages:madani:generateReleaseRFile
-> Task :pages:common:madani:generateReleaseResources
-> Task :pages:common:madani:packageReleaseResources
-> Task :pages:common:madani:processReleaseNavigationResources
-> Task :pages:common:madani:parseReleaseLocalResources
-> Task :pages:common:madani:generateReleaseRFile
-
-> Task :feature:linebyline:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material3.ExperimentalMaterial3Api' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/linebyline/src/main/java/com/quran/labs/androidquran/extra/feature/linebyline/QuranLineByLineWrapperView.kt:88:67 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/linebyline/src/main/java/com/quran/labs/androidquran/extra/feature/linebyline/presenter/QuranLineByLinePresenter.kt:66:32 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/linebyline/src/main/java/com/quran/labs/androidquran/extra/feature/linebyline/presenter/selection/SelectionHelper.kt:8:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/linebyline/src/main/java/com/quran/labs/androidquran/extra/feature/linebyline/resource/ImageBitmapUtil.kt:13:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-
-> Task :pages:common:madani:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/pages/common/madani/src/main/kotlin/com/quran/labs/androidquran/pages/common/madani/upgrade/MadaniDataUpgrade.kt:9:25 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/pages/common/madani/src/main/kotlin/com/quran/labs/androidquran/pages/common/madani/upgrade/MadaniPreferencesUpgrade.kt:14:32 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/pages/common/madani/src/main/kotlin/com/quran/labs/androidquran/pages/common/madani/upgrade/MadaniPreferencesUpgrade.kt:21:21 'class PreferenceManager : Any' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/pages/common/madani/src/main/kotlin/com/quran/labs/androidquran/pages/common/madani/upgrade/MadaniPreferencesUpgrade.kt:21:39 'static fun getDefaultSharedPreferences(p0: Context!): SharedPreferences!' is deprecated. Deprecated in Java.
-
-> Task :pages:common:madani:javaPreCompileRelease FROM-CACHE
-> Task :feature:linebyline:compileReleaseJavaWithJavac NO-SOURCE
-> Task :pages:common:madani:compileReleaseJavaWithJavac NO-SOURCE
-> Task :pages:common:madani:bundleLibCompileToJarRelease
-> Task :feature:linebyline:bundleLibCompileToJarRelease
-> Task :mushaf:generateMadaniReleaseAssets UP-TO-DATE
-> Task :pages:madani:javaPreCompileRelease FROM-CACHE
-> Task :mushaf:mergeMadaniReleaseAssets
-> Task :mushaf:javaPreCompileMadaniRelease FROM-CACHE
-> Task :mushaf:prepareLintJarForPublish
-> Task :mushaf:prepareMadaniReleaseArtProfile
-
-> Task :mushaf:processMadaniReleaseManifest
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/AndroidManifest.xml:29:3-256:17 Warning:
-	application@android:fullBackupContent was tagged at AndroidManifest.xml:29 to replace other declarations but no other declaration present
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/AndroidManifest.xml:29:3-256:17 Warning:
-	application@android:dataExtractionRules was tagged at AndroidManifest.xml:29 to replace other declarations but no other declaration present
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/AndroidManifest.xml:251:7-254:33 Warning:
-	meta-data#androidx.work.WorkManagerInitializer was tagged at AndroidManifest.xml:251 to remove other declarations but no other declaration present
-
-> Task :feature:sync:javaPreCompileRelease FROM-CACHE
-> Task :mushaf:writeMadaniReleaseAarMetadata
-> Task :mushaf:mapMadaniReleaseSourceSetPaths
-
-> Task :feature:notes:compileReleaseKotlin
-w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:83:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:109:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:110:11 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:115:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:117:11 'fun onDestroyOptionsMenu(): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:120:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/notes/src/main/kotlin/com/quran/mobile/feature/notes/NotesFragment.kt:121:59 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
-
-> Task :feature:notes:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:notes:bundleLibCompileToJarRelease
-> Task :common:audio:mapReleaseSourceSetPaths
-> Task :pages:madani:compileReleaseKotlin
-> Task :pages:madani:compileReleaseJavaWithJavac NO-SOURCE
-> Task :pages:madani:bundleLibCompileToJarRelease
-> Task :common:bookmark:mapReleaseSourceSetPaths
-> Task :common:bookmark:compileReleaseLibraryResources
-> Task :common:audio:compileReleaseLibraryResources
-> Task :common:download:mapReleaseSourceSetPaths
-> Task :common:di:mapReleaseSourceSetPaths
-> Task :common:download:compileReleaseLibraryResources
-> Task :common:di:compileReleaseLibraryResources
-> Task :common:networking:mapReleaseSourceSetPaths
-> Task :common:drawing:mapReleaseSourceSetPaths
-> Task :common:networking:compileReleaseLibraryResources FROM-CACHE
-> Task :common:pages:mapReleaseSourceSetPaths
-> Task :common:pages:compileReleaseLibraryResources FROM-CACHE
-> Task :common:preference:mapReleaseSourceSetPaths
-> Task :common:preference:compileReleaseLibraryResources
-> Task :common:recitation:mapReleaseSourceSetPaths
-> Task :common:recitation:compileReleaseLibraryResources FROM-CACHE
-> Task :common:search:mapReleaseSourceSetPaths
-> Task :common:search:compileReleaseLibraryResources FROM-CACHE
-> Task :common:translation:mapReleaseSourceSetPaths
-> Task :common:translation:compileReleaseLibraryResources FROM-CACHE
-> Task :common:upgrade:mapReleaseSourceSetPaths
-> Task :common:upgrade:compileReleaseLibraryResources FROM-CACHE
-> Task :feature:audio:mapReleaseSourceSetPaths
-> Task :feature:audio:compileReleaseLibraryResources FROM-CACHE
-> Task :feature:audiobar:mapReleaseSourceSetPaths
-> Task :feature:audiobar:compileReleaseLibraryResources
-> Task :feature:autoquran:mapReleaseSourceSetPaths
-> Task :common:drawing:compileReleaseLibraryResources
-> Task :feature:ayahbookmark:mapReleaseSourceSetPaths
-> Task :feature:ayahbookmark:compileReleaseLibraryResources
-> Task :feature:autoquran:compileReleaseLibraryResources
-> Task :feature:ayahmenu:mapReleaseSourceSetPaths
-> Task :feature:downloadmanager:mapReleaseSourceSetPaths
-> Task :feature:ayahmenu:compileReleaseLibraryResources
-> Task :feature:linebyline:mapReleaseSourceSetPaths
-> Task :feature:linebyline:compileReleaseLibraryResources FROM-CACHE
-> Task :feature:downloadmanager:compileReleaseLibraryResources
-> Task :feature:notes:mapReleaseSourceSetPaths
-> Task :feature:pagetheme:mapReleaseSourceSetPaths
-> Task :feature:pagetheme:compileReleaseLibraryResources
-> Task :feature:notes:compileReleaseLibraryResources
-> Task :feature:qarilist:mapReleaseSourceSetPaths
-> Task :feature:recitation:mapReleaseSourceSetPaths
-> Task :feature:recitation:compileReleaseLibraryResources FROM-CACHE
-> Task :feature:qarilist:compileReleaseLibraryResources
-> Task :feature:share:mapReleaseSourceSetPaths
-> Task :feature:sync:mapReleaseSourceSetPaths
-> Task :feature:share:compileReleaseLibraryResources
-> Task :feature:translation:mapReleaseSourceSetPaths
-> Task :feature:sync:compileReleaseLibraryResources
-> Task :pages:madani:mapReleaseSourceSetPaths
-> Task :pages:madani:compileReleaseLibraryResources
-> Task :common:linebyline:data:mapReleaseSourceSetPaths
-> Task :common:linebyline:data:compileReleaseLibraryResources FROM-CACHE
-> Task :feature:translation:compileReleaseLibraryResources
-> Task :common:linebyline:ui:mapReleaseSourceSetPaths
-> Task :common:mapper:imlaei:mapReleaseSourceSetPaths
-> Task :common:linebyline:ui:compileReleaseLibraryResources FROM-CACHE
-> Task :common:mapper:imlaei:compileReleaseLibraryResources FROM-CACHE
-> Task :common:ui:core:mapReleaseSourceSetPaths
-> Task :pages:common:madani:mapReleaseSourceSetPaths
-> Task :pages:common:madani:compileReleaseLibraryResources
-> Task :common:ui:core:compileReleaseLibraryResources
-> Task :pages:data:madani:mapReleaseSourceSetPaths
-> Task :pages:data:madani:compileReleaseLibraryResources FROM-CACHE
-> Task :mushaf:mergeMadaniReleaseResources
-> Task :mushaf:verifyMadaniReleaseResources
-
-> Task :feature:sync:compileReleaseKotlin
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/sync/src/main/kotlin/com/quran/mobile/feature/sync/QuranSyncManager.kt:69:39 Using the desugared `Provider<T>` type is discouraged. Prefer the function syntax form `() -> T` instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/sync/src/main/kotlin/com/quran/mobile/feature/sync/QuranSyncManager.kt:280:7 Unused return value of 'runCatching'. It was coerced to 'Unit' due to a functional parameter type.
-
-> Task :feature:sync:compileReleaseJavaWithJavac NO-SOURCE
-> Task :feature:sync:bundleLibCompileToJarRelease
-> Task :mushaf:kspMadaniReleaseKotlin
-
-> Task :mushaf:extractMadaniReleaseAnnotations
-Warning: com.quran.labs.androidquran.view.QuranPageLayout.BorderMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
-
-> Task :mushaf:compileMadaniReleaseKotlin FAILED
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/QuranDataProvider.kt:286:35 Const 'val' initializer must be a constant value.
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/QuranDataProvider.kt:286:47 Unresolved reference 'APPLICATION_ID'.
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/SendLogsActivity.kt:40:36 Unresolved reference 'VERSION_NAME'.
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/SendLogsActivity.kt:40:65 Unresolved reference 'VERSION_CODE'.
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranFileUtils.kt:396:41 Unresolved reference 'APPLICATION_ID'.
-
-> Task :mushaf:extractMadaniReleaseAnnotations
-Warning: com.quran.labs.androidquran.ui.translation.TranslationViewRow.Type: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
-
-[Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
 
 FAILURE: Build failed with an exception.
 
+* Where:
+Build file '/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build.gradle.kts' line: 1
+
 * What went wrong:
-Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: CONST_VAL_WITH_NON_CONST_INITIALIZER
-       Kotlin compiler error
-         Const 'val' initializer must be a constant value.
-         Location: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/QuranDataProvider.kt:286
+Error resolving plugin [id: 'com.android.application', version: '9.4.1', apply: false]
+> A problem occurred configuring project ':build-logic:convention'.
+   > Could not resolve all artifacts for configuration 'classpath'.
+      > Could not find org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom
+        Required by:
+            buildscript of project ':build-logic:convention'
+            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
+      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.10.
+        Required by:
+            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
+         > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.10.
+            > Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.10/kotlin-gradle-plugin-2.4.10.pom
+               > Could not find org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.10.
+                 Searched in the following locations:
+                   - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.10/kotlin-gradle-plugins-bom-2.4.10.pom
+      > Could not find org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.10.
+        Searched in the following locations:
+          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10.pom
+        Required by:
+            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
+> There are 2 more failures with identical causes.
 
 * Try:
+> If the artifact you are trying to retrieve can be found in the repository but without metadata in 'Maven POM' format, you need to adjust the 'metadataSources { ... }' of the repository declaration.
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
 > Get more help at https://help.gradle.org.
 
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 3m 9s
-410 actionable tasks: 326 executed, 84 from cache
+BUILD FAILED in 19s
 exit=1
