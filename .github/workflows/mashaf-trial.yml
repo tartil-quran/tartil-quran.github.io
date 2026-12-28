@@ -70,7 +70,7 @@ jobs:
         run: |
           set +e
           cd android/quran
-          ./gradlew :mushaf:assembleMadaniDebug -PdisableFirebase --console=plain --no-daemon > /tmp/build.log 2>&1
+          ./gradlew :mushaf:assemble -PdisableFirebase --console=plain --no-daemon > /tmp/build.log 2>&1
           echo "exit=$?" | tee -a /tmp/build.log
 
       - name: Save log to repo
