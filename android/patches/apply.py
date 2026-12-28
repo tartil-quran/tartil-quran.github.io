@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""يحوّل شجرة quran_android إلى مكتبة :mushaf ويدمج غلاف ترتيل معها.
+
+يُشغَّل داخل مجلد quran_android بعد فك الضغط:
+    python3 patches/apply.py <quran_dir> <shell_dir>
+حيث <shell_dir> هو android/app من مستودعنا (غلاف الويب).
+"""
+import os
+import re
+import shutil
+import sys
+
+QURAN = sys.argv[1] if len(sys.argv) > 1 else "."
+SHELL = sys.argv[2] if len(sys.argv) > 2 else None
+
+
+def read(p):
+    with open(p, encoding="utf-8") as f:
+        return f.read()
+
+
+def write(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s)
+
+
+def sub1(s, old, new, label):
+    if old not in s:
+        raise SystemExit("MISSING anchor: " + label)
+    return s.replace(old, new, 1)
+
+
+# ---------- 1) settings.gradle.kts : :app -> :mushaf + :tartil ----------
+p = os.path.join(QURAN, "settings.gradle.kts")
+s = read(p)
+extra = '\ninclude(":tartil")' if SHELL else ''
+s = sub1(s, 'include(":app")', 'include(":mushaf")\nproject(":mushaf").projectDir = file("app")' + extra, "settings include app")
+write(p, s)
+
+# ---------- 2) app/build.gradle.kts : application -> library ----------
+p = os.path.join(QURAN, "app", "build.gradle.kts")
+s = read(p)
+s = sub1(s, 'id("quran.android.application")', 'id("quran.android.library.android")', "app plugin")
+s = sub1(s, '    versionCode = 3650\n', '', "versionCode")
+s = sub1(s, '    versionName = "3.6.5"\n', '', "versionName")
+
+# dependenciesInfo (application only)
+s = re.sub(r"\n  dependenciesInfo \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
+
+# signingConfigs (needs STORE_FILE property)
+s = re.sub(r"\n  signingConfigs \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
+
+# productFlavors: drop applicationId
+s = sub1(s, '      applicationId = "com.quran.labs.androidquran"\n', '', "flavor applicationId")
+
+# buildTypes: keep only a debug type without applicationIdSuffix/signing
+s = re.sub(r"\n  buildTypes \{.*?\n  \}\n", "\n  buildTypes {\n    getByName(\"debug\") {}\n    getByName(\"release\") {}\n  }\n", s, count=1, flags=re.S)
+
+# androidComponents block uses applicationId / signing-only helpers -> replace with fixed resValues
+start = s.find("androidComponents {")
+if start >= 0:
+    end = s.find("\nfun syncProperty(", start)
+    if end < 0:
+        raise SystemExit("MISSING syncProperty after androidComponents")
+    fixed = '''androidComponents {
+  onVariants { variant ->
+    val appId = "com.tartilquran.app"
+    variant.resValues.put(variant.makeResValueKey("string", "authority"),
+      ResValue("$appId.data.QuranDataProvider")
+    )
+    variant.resValues.put(variant.makeResValueKey("string", "file_authority"),
+      ResValue("$appId.fileprovider")
+    )
+    variant.resValues.put(variant.makeResValueKey("string", "quran_sync_oauth_redirect_scheme"),
+      ResValue(appId)
+    )
+    variant.resValues.put(variant.makeResValueKey("string", "quran_sync_oauth_client_id"), ResValue(""))
+    variant.resValues.put(variant.makeResValueKey("string", "quran_sync_oauth_issuer_url"), ResValue(""))
+    variant.resValues.put(variant.makeResValueKey("string", "quran_sync_environment"), ResValue(""))
+    mapOf(
+      "oidcRedirectScheme" to appId,
+      "oidcRedirectHost" to "callback",
+      "oidcPostLogoutRedirectScheme" to appId,
+      "oidcPostLogoutRedirectHost" to "callback"
+    ).forEach { (name, value) -> variant.manifestPlaceholders.put(name, value) }
+  }
+}
+'''
+    s = s[:start] + fixed + s[end:]
+
+write(p, s)
+
+# ---------- 3) app manifest : library manifest ----------
+p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
+s = read(p)
+s = sub1(s, '    android:name=".QuranApplication"\n', '', "application name")
+s = sub1(s, '    android:label="@string/app_name"\n', '', "application label")
+s = sub1(s, '    android:icon="@mipmap/ic_launcher"\n', '', "application icon")
+s = sub1(s, '    android:roundIcon="@mipmap/ic_launcher_round"\n', '', "application roundIcon")
+s = sub1(s, '    android:banner="@mipmap/tv_banner"\n', '', "application banner")
+# لا لانشر من المكتبة
+s = re.sub(r"\n      <intent-filter>\s*<action android:name=\"android.intent.action.MAIN\"/>.*?</intent-filter>", "", s, count=1, flags=re.S)
+write(p, s)
+
+# ---------- 4) غلاف ترتيل ----------
+if SHELL:
+    dst = os.path.join(QURAN, "tartil")
+    if os.path.isdir(dst):
+        shutil.rmtree(dst)
+    os.makedirs(dst, exist_ok=True)
+    shutil.copytree(os.path.join(SHELL, "src"), os.path.join(dst, "src"))
+
+    build = '''plugins { id 'com.android.application' }
+
+android {
+  namespace 'com.tartilquran.app'
+  compileSdk 37
+  defaultConfig {
+    applicationId "com.tartilquran.app"
+    minSdk 24
+    targetSdk 34
+    versionCode 12
+    versionName "1.3.5"
+    missingDimensionStrategy 'pageType', 'madani'
+  }
+  signingConfigs {
+    release {
+      storeFile file(System.getenv("KS_PATH") ?: "../../tartil.keystore")
+      storePassword System.getenv("KS_PASS") ?: "tartil-build"
+      keyAlias System.getenv("KS_ALIAS") ?: "tartil"
+      keyPassword System.getenv("KS_PASS") ?: "tartil-build"
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig signingConfigs.release
+    }
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+dependencies {
+  implementation project(':mushaf')
+  implementation 'androidx.webkit:webkit:1.11.0'
+}
+'''
+    write(os.path.join(dst, "build.gradle"), build)
+
+    app = '''package com.tartilquran.app;
+
+import com.quran.labs.androidquran.QuranApplication;
+
+/** تطبيق ترتيل: يورث كلاس تطبيق quran_android عشان حقن التبعيات وشاشات المصحف تشتغل. */
+public class TartilApplication extends QuranApplication {
+}
+'''
+    write(os.path.join(dst, "src", "main", "java", "com", "tartilquran", "app", "TartilApplication.java"), app)
+
+    man = read(os.path.join(dst, "src", "main", "AndroidManifest.xml"))
+    man = man.replace(
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android">',
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android"\n    xmlns:tools="http://schemas.android.com/tools">',
+    )
+    man = man.replace(
+        '    <application\n        android:label="ترتيل"',
+        '    <application\n        android:name=".TartilApplication"\n        tools:replace="android:name"\n        android:label="ترتيل"',
+    )
+    write(os.path.join(dst, "src", "main", "AndroidManifest.xml"), man)
+
+print("patched:", QURAN)
