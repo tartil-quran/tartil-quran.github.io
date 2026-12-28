@@ -1,16 +1,22 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':tartil:processReleaseResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':tartil:releaseCompileClasspath'.
-   > Could not find androidx.compose.runtime:runtime:.
-     Required by:
-         project ':tartil' > project ':mushaf'
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access QuranApplicationComponentProvider
+  public class TartilApplication extends QuranApplication {
+                                         ^
+    class file for com.quran.mobile.di.QuranApplicationComponentProvider not found
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access Configuration
+  public class TartilApplication extends QuranApplication {
+         ^
+    class file for androidx.work.Configuration not found
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  2 errors
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -18,67 +24,71 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 19s
-526 actionable tasks: 439 executed, 87 from cache
+BUILD FAILED in 4m 30s
+820 actionable tasks: 712 executed, 108 from cache
 
 === failing tasks ===
-> Task :tartil:processReleaseResources FAILED
-Execution failed for task ':tartil:processReleaseResources' (registered by plugin 'com.android.internal.application').
+> Task :tartil:compileReleaseJavaWithJavac FAILED
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 
 === errors ===
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access QuranApplicationComponentProvider
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access Configuration
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access QuranApplicationComponentProvider
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access Configuration
 
 === last 60 lines ===
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:433:29 'class ProgressDialog : AlertDialog' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:433:46 'constructor(p0: Context!): ProgressDialog' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:434:11 'fun setMessage(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranPageFragment.kt:79:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranPageFragment.kt:187:39 The corresponding parameter in the supertype 'QuranPageScreen' is named 'coordinates'. This may cause problems when calling this function with named arguments.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/TranslationFragment.kt:60:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/BookmarkUIConverter.kt:10:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/QuranPageLoader.kt:16:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/QuranRowFactory.kt:11:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/util/ToastCompat.kt:32:13 'var view: View?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/AudioUtils.kt:17:18 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/ImageUtil.kt:13:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranFileUtils.kt:38:22 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranFileUtils.kt:121:62 Elvis operator (?:) always returns the left operand of non-nullable type 'File'.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranPartialPageChecker.kt:8:31 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranScreenInfo.kt:12:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranScreenInfo.kt:26:13 'fun getSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/SettingsImpl.kt:18:20 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/ShareUtil.kt:24:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/StorageUtils.kt:52:50 'static fun getExternalFilesDirs(p0: Context, p1: String?): Array<(out) File!>' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/UrlUtil.kt:8:15 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightsDrawer.kt:143:14 'fun clipRect(p0: RectF, p1: Region.Op): Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/InlineTranslationView.kt:123:14 'fun setTextAppearance(p0: Context!, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/JuzView.kt:100:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidget.kt:61:14 'fun setRemoteAdapter(p0: Int, p1: Intent!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetListProvider.kt:34:36 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetListProvider.kt:43:57 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetSubscriber.kt:21:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetSubscriber.kt:23:30 'class BookmarkModel : Any' is deprecated.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetUpdater.kt:26:34 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetUpdater.kt:39:24 'fun notifyAppWidgetViewDataChanged(p0: IntArray!, p1: Int): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/AudioUpdateWorker.kt:126:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/MissingPageDownloadWorker.kt:90:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
-w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/PartialPageCheckingWorker.kt:102:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :mushaf:extractMadaniReleaseAnnotations
+Warning: com.quran.labs.androidquran.ui.translation.TranslationViewRow.Type: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+
+> Task :feature:audiobar:lintVitalAnalyzeRelease
+> Task :mushaf:bundleLibRuntimeToDirMadaniRelease
+> Task :feature:qarilist:lintVitalAnalyzeRelease
+> Task :mushaf:bundleLibCompileToJarMadaniRelease
+> Task :tartil:compileReleaseKotlin NO-SOURCE
+> Task :feature:autoquran:lintVitalAnalyzeRelease
+> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
+
+> Task :tartil:compileReleaseJavaWithJavac FAILED
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access QuranApplicationComponentProvider
+public class TartilApplication extends QuranApplication {
+                                       ^
+  class file for com.quran.mobile.di.QuranApplicationComponentProvider not found
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access Configuration
+public class TartilApplication extends QuranApplication {
+       ^
+  class file for androidx.work.Configuration not found
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+2 errors
+
+> Task :feature:downloadmanager:lintVitalAnalyzeRelease
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':tartil:processReleaseResources' (registered by plugin 'com.android.internal.application').
-> Could not resolve all files for configuration ':tartil:releaseCompileClasspath'.
-   > Could not find androidx.compose.runtime:runtime:.
-     Required by:
-         project ':tartil' > project ':mushaf'
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access QuranApplicationComponentProvider
+  public class TartilApplication extends QuranApplication {
+                                         ^
+    class file for com.quran.mobile.di.QuranApplicationComponentProvider not found
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/TartilApplication.java:6: error: cannot access Configuration
+  public class TartilApplication extends QuranApplication {
+         ^
+    class file for androidx.work.Configuration not found
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  2 errors
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -86,5 +96,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 19s
-526 actionable tasks: 439 executed, 87 from cache
+BUILD FAILED in 4m 30s
+820 actionable tasks: 712 executed, 108 from cache
