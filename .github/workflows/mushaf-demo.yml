@@ -18,8 +18,8 @@ jobs:
 
       - uses: actions/setup-java@v4
         with:
-          distribution: temurin
-          java-version: '21'
+          distribution: zulu
+          java-version: '27'
 
       - name: Clone quran_android at pinned release
         run: |
@@ -43,11 +43,24 @@ jobs:
           set -e
           printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/tartil.keystore"
           chmod +x gradlew
+          set +e
           ./gradlew assembleMadaniRelease --no-daemon --stacktrace \
             -PSTORE_FILE="$RUNNER_TEMP/tartil.keystore" \
             -PSTORE_PASSWORD="$KS_PASS" \
             -PKEY_ALIAS=tartil \
-            -PKEY_PASSWORD="$KS_PASS"
+            -PKEY_PASSWORD="$KS_PASS" 2>&1 | tee /tmp/build.log
+          rc=${PIPESTATUS[0]}
+          if [ "$rc" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/builds"
+            tail -120 /tmp/build.log > "$GITHUB_WORKSPACE/builds/mushaf-demo-log.txt"
+            cd "$GITHUB_WORKSPACE"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add builds/mushaf-demo-log.txt
+            git commit -m "mushaf demo build log (failure)" || true
+            git push || true
+            exit 1
+          fi
 
       - name: Collect APK
         run: |
