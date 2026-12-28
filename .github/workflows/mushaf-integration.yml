@@ -1,3 +1,4 @@
+# build v2
 name: mushaf-integration
 
 # تجربة: تحويل quran_android لمكتبة :mushaf + غلاف ترتيل :tartil وبناء APK واحد.
