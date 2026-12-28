@@ -1,0 +1,93 @@
+name: mushaf-demo
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/mushaf-demo.yml'
+      - 'android/patches/colors.py'
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Clone quran_android at pinned release
+        run: |
+          PIN=$(tr -d '[:space:]' < android/quran-android.version)
+          echo "pin=$PIN"
+          git clone --depth 1 --branch v3.6.5 https://github.com/quran/quran_android.git qa || {
+            git clone --filter=blob:none https://github.com/quran/quran_android.git qa
+            git -C qa checkout "$PIN"
+          }
+          git -C qa log -1 --format='%H %s'
+
+      - name: Apply Tartil colors (colors only, no UI changes)
+        run: python3 android/patches/colors.py qa
+
+      - name: Build release APK
+        working-directory: qa
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KS_PASS }}
+        run: |
+          set -e
+          printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/tartil.keystore"
+          chmod +x gradlew
+          ./gradlew assembleMadaniRelease --no-daemon --stacktrace \
+            -PSTORE_FILE="$RUNNER_TEMP/tartil.keystore" \
+            -PSTORE_PASSWORD="$KS_PASS" \
+            -PKEY_ALIAS=tartil \
+            -PKEY_PASSWORD="$KS_PASS"
+
+      - name: Collect APK
+        run: |
+          set -e
+          APK=$(find qa -name '*madani*release*.apk' -o -name '*Madani*Release*.apk' | head -1)
+          echo "apk=$APK"
+          mkdir -p builds
+          cp "$APK" builds/mushaf-demo.apk
+          ls -l builds/mushaf-demo.apk
+          sha256sum builds/mushaf-demo.apk | cut -d' ' -f1 > /tmp/apk.sha
+          BT=$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs builds/mushaf-demo.apk > /tmp/cert.txt || true
+          grep -i 'SHA-256' /tmp/cert.txt | head -1 | tr -d ' ' | cut -d: -f2 > /tmp/cert.sha || true
+          cat /tmp/apk.sha /tmp/cert.sha
+
+      - name: Publish build metadata
+        run: |
+          set -e
+          SHA=$(cat /tmp/apk.sha)
+          CERT=$(cat /tmp/cert.sha || true)
+          SIZE=$(stat -c%s builds/mushaf-demo.apk)
+          PIN=$(tr -d '[:space:]' < android/quran-android.version)
+          cat > builds/mushaf-demo.json <<JSON
+          {
+            "name": "mushaf-demo",
+            "source": "quran_android",
+            "commit": "$PIN",
+            "version": "3.6.5",
+            "theme": "tartil-colors",
+            "apk": "https://tartil-quran.github.io/builds/mushaf-demo.apk",
+            "sha256": "$SHA",
+            "certSha256": "$CERT",
+            "bytes": $SIZE,
+            "builtAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+            "run": "${{ github.run_id }}"
+          }
+          JSON
+          cat builds/mushaf-demo.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add builds/mushaf-demo.apk builds/mushaf-demo.json
+          git commit -m "mushaf demo build ($SHA)" || echo "nothing to commit"
+          git push
