@@ -216,6 +216,8 @@ dependencies {
   implementation("androidx.compose.ui:ui")
   implementation("androidx.compose.foundation:foundation")
   implementation("androidx.compose.material3:material3")
+  implementation(project(":common:di"))
+  implementation(libs.androidx.work.runtime.ktx)
 }
 '''
     write(os.path.join(dst, "build.gradle.kts"), build)
