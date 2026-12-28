@@ -3,9 +3,9 @@
   "version": "3.6.5",
   "commit": "447e3d2355334a59f2f8a15b5bef36261d847ec1",
   "apk": "https://tartil-quran.github.io/builds/mushaf-demo.apk",
-  "sha256": "2beec11b5b05187cfcef7950692d64594567d7a7f92be3d89b548b8e6c48c40f",
+  "sha256": "fcd7f622dd4510901c9e72b231fd1b6815d66f0ff45e6cfec03adb100177e579",
   "certSha256": "774cf90a8fe3e9fd2eed4c36e0894f850f5dd5f3a31ef59d6e0460710b749ab0",
-  "bytes": 8948880,
-  "builtAt": "2026-12-28T22:10:39Z",
-  "run": "52395225840"
+  "bytes": 8948896,
+  "builtAt": "2026-12-28T22:24:32Z",
+  "run": "52397651425"
 }
