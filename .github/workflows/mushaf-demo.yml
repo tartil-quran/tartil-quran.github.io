@@ -31,6 +31,11 @@ jobs:
           }
           git -C qa log -1 --format='%H %s'
 
+      - name: Add placeholder google-services.json
+        run: |
+          printf '%s' '{"project_info":{"project_number":"000000000000","project_id":"tartil-demo","storage_bucket":"tartil-demo.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.quran.labs.androidquran"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}' > qa/app/google-services.json
+          python3 -c "import json;json.load(open('qa/app/google-services.json'));print('json ok')"
+
       - name: Apply Tartil colors (colors only, no UI changes)
         run: python3 android/patches/colors.py qa
 
@@ -83,24 +88,10 @@ jobs:
           CERT=$(cat /tmp/cert.sha || true)
           SIZE=$(stat -c%s builds/mushaf-demo.apk)
           PIN=$(tr -d '[:space:]' < android/quran-android.version)
-          cat > builds/mushaf-demo.json <<JSON
-          {
-            "name": "mushaf-demo",
-            "source": "quran_android",
-            "commit": "$PIN",
-            "version": "3.6.5",
-            "theme": "tartil-colors",
-            "apk": "https://tartil-quran.github.io/builds/mushaf-demo.apk",
-            "sha256": "$SHA",
-            "certSha256": "$CERT",
-            "bytes": $SIZE,
-            "builtAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
-            "run": "${{ github.run_id }}"
-          }
-          JSON
+          printf '{\n  "name": "mushaf-demo",\n  "version": "3.6.5",\n  "commit": "%s",\n  "apk": "https://tartil-quran.github.io/builds/mushaf-demo.apk",\n  "sha256": "%s",\n  "certSha256": "%s",\n  "bytes": %s,\n  "builtAt": "%s",\n  "run": "%s"\n}\n' "$PIN" "$SHA" "$CERT" "$SIZE" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${{ github.run_id }}" > builds/mushaf-demo.json
           cat builds/mushaf-demo.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add builds/mushaf-demo.apk builds/mushaf-demo.json
-          git commit -m "mushaf demo build ($SHA)" || echo "nothing to commit"
+          git commit -m "mushaf demo build" || echo "nothing to commit"
           git push
