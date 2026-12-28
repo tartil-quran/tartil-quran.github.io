@@ -1,7 +1,7 @@
 commit: aa51d49caec65581bf41e02ee30fa5b6a930aeaf
 patch: success
 build: success
-date: 2026-12-28T19:45:20Z
+date: 2026-12-28T19:51:48Z
 --- patch log ---
 patched: .
 patch_exit=0
@@ -33,22 +33,16 @@ Daemon will be stopped at the end of the build
 > Task :build-logic:convention:compileJava NO-SOURCE
 > Task :build-logic:convention:classes
 > Task :build-logic:convention:jar
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/build.gradle.kts:47:5: Unresolved reference 'localeFilters'.
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * Where:
-Build file '/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/build.gradle.kts' line: 47
+Build file '/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/build.gradle.kts' line: 209
 
 * What went wrong:
-Script compilation error:
-
-  Line 47:     localeFilters += listOf(
-               ^ Unresolved reference 'localeFilters'.
-
-1 error
+Configuration with name 'betaImplementation' not found.
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -62,6 +56,6 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.9.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 1m 13s
+BUILD FAILED in 1m 36s
 6 actionable tasks: 6 executed
 exit=1
