@@ -250,6 +250,25 @@ public class TartilApplication extends QuranApplication {
     man = man.replace('        android:theme="@style/TartilTheme"\n        android:usesCleartextTraffic',
                       '        android:theme="@style/Quran"\n        android:usesCleartextTraffic')
 
+    # WorkManager: التطبيق بيعمل تهيئة بنفسه (Configuration.Provider)، فلازم نشيل
+    # الـinitializer الافتراضي الجاي من المكتبة وإلا التطبيق يقع عند الفتح.
+    wm = (
+        '        <provider\n'
+        '            android:name="androidx.startup.InitializationProvider"\n'
+        '            android:authorities="${applicationId}.androidx-startup"\n'
+        '            android:exported="false"\n'
+        '            tools:node="merge">\n'
+        '            <meta-data\n'
+        '                android:name="androidx.work.WorkManagerInitializer"\n'
+        '                android:value="androidx.startup"\n'
+        '                tools:node="remove"/>\n'
+        '        </provider>\n'
+    )
+    man = man.replace(
+        '        android:hardwareAccelerated="true">\n',
+        '        android:hardwareAccelerated="true">\n' + wm,
+        1,
+    )
     write(os.path.join(dst, "src", "main", "AndroidManifest.xml"), man)
 
 print("patched:", QURAN)
