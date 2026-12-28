@@ -15,6 +15,10 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
+import android.view.Gravity;
+import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.graphics.drawable.GradientDrawable;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
@@ -41,6 +45,21 @@ public class MainActivity extends Activity {
         }
     };
 
+    public void openMushaf() {
+        try {
+            Intent i = new Intent();
+            i.setClassName(this, "com.quran.labs.androidquran.QuranDataActivity");
+            startActivity(i);
+        } catch (Exception e) {
+            try {
+                Intent i = new Intent();
+                i.setClassName(this, "com.quran.labs.androidquran.ui.PagerActivity");
+                startActivity(i);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
     public class Bridge {
         public Bridge() {
         }
@@ -61,6 +80,16 @@ public class MainActivity extends Activity {
             } catch (Exception unused) {
                 return "";
             }
+        }
+
+        @JavascriptInterface
+        public void openMushaf() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    MainActivity.this.openMushaf();
+                }
+            });
         }
 
         @JavascriptInterface
@@ -180,19 +209,6 @@ public class MainActivity extends Activity {
             }
 
             @Override // android.webkit.WebViewClient
-            public void onPageFinished(WebView view, String url) {
-                // على الشاشات الكبيرة (تابلت) نحصر المحتوى في عمود بعرض الموبايل ونوسّطه،
-                // فالشكل يفضل نفسه بالحرف زي الموبايل بدل ما يتمدد.
-                view.evaluateJavascript(
-                    "(function(){if(document.getElementById('tartil-wide'))return;"
-                    + "var s=document.createElement('style');s.id='tartil-wide';"
-                    + "s.textContent='@media (min-width:600px){html{background:#0A1210}"
-                    + "body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.55);}"
-                    + "#nav{max-width:480px;left:50%;transform:translateX(-50%);}}';"
-                    + "document.head.appendChild(s);})()", null);
-            }
-
-            @Override // android.webkit.WebViewClient
             public boolean shouldOverrideUrlLoading(WebView webView2, WebResourceRequest webResourceRequest) {
                 String host = webResourceRequest.getUrl().getHost();
                 if (host != null && host.endsWith(WebViewAssetLoader.DEFAULT_DOMAIN)) {
@@ -206,7 +222,28 @@ public class MainActivity extends Activity {
                 }
             }
         });
-        setContentView(this.web);
+        FrameLayout root = new FrameLayout(this);
+        root.addView(this.web, new FrameLayout.LayoutParams(-1, -1));
+        ImageButton mushafButton = new ImageButton(this);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.OVAL);
+        shape.setColor(Color.parseColor("#D6B36C"));
+        mushafButton.setBackground(shape);
+        mushafButton.setImageResource(R.drawable.ic_mushaf);
+        mushafButton.setContentDescription("\u0627\u0644\u0645\u0635\u062d\u0641");
+        float d = getResources().getDisplayMetrics().density;
+        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (44 * d), (int) (44 * d));
+        lp.gravity = Gravity.BOTTOM | Gravity.END;
+        lp.bottomMargin = (int) (78 * d);
+        lp.rightMargin = (int) (14 * d);
+        mushafButton.setOnClickListener(new android.view.View.OnClickListener() {
+            @Override
+            public void onClick(android.view.View v) {
+                MainActivity.this.openMushaf();
+            }
+        });
+        root.addView(mushafButton, lp);
+        setContentView(root);
         this.web.addJavascriptInterface(new Bridge(), "TartilApp");
         this.web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
         goFullscreen();
