@@ -30,6 +30,12 @@ jobs:
           distribution: temurin
           java-version: '27'
 
+      - name: Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" 'platforms;android-37.1' 'platforms;android-37.0' 'build-tools;37.0.0' > /dev/null 2>&1 || true
+
       - name: Prepare signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
