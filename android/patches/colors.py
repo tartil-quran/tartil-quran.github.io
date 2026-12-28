@@ -24,28 +24,30 @@ DAY = {
 }
 
 NIGHT = {
-    "surface": "#ff04241d",
-    "panel_background_color": "#ff073028",
-    "secondary_dark_background": "#ff073028",
-    "accent_navy_gold": "#ffc9a54c",
-    "accent_color": "#ffc9a54c",
-    "toolbar_text": "#fffaf6ec",
-    "toolbar_icon_tint": "#ffe6cf95",
-    "toolbar_secondary_text": "#cffaf6ec",
-    "title_color": "#fffaf6ec",
-    "sura_number_color": "#ffe6cf95",
-    "sura_details_color": "#b3faf6ec",
-    "header_background": "#ff0b6b52",
-    "icon_tint": "#ffe6cf95",
-    "download_button_background": "#ff0b6b52",
-    "default_text": "#fffaf6ec",
-    "text_primary": "#fffaf6ec",
-    "text_hint_color": "#80faf6ec",
-    "ripple_dark": "#33e6cf95",
-    "page_background": "#ff04241d",
-    "audio_highlight": "#40c9a54c",
-    "selection_highlight": "#400b6b52",
-    "bookmark_highlight": "#40c9a54c",
+    # ألوان تطبيق ترتيل نفسه، مأخوذة من CSS التطبيق (app/web/index.html)
+    "surface": "#ff13221d",              # --card
+    "toolbar": "#ff0c1713",              # خلفية الهيدر الغامقة
+    "panel_background_color": "#ff0f1b16",
+    "secondary_dark_background": "#ff0a1210",
+    "accent_navy_gold": "#ffd6b36c",     # --gold
+    "accent_color": "#ffd6b36c",
+    "toolbar_text": "#fff3efe3",         # --ink
+    "toolbar_icon_tint": "#ffd6b36c",
+    "toolbar_secondary_text": "#ff8b9c93",
+    "title_color": "#fff3efe3",
+    "sura_number_color": "#ffd6b36c",
+    "sura_details_color": "#ff8b9c93",
+    "header_background": "#ff0b1c15",
+    "icon_tint": "#ffd6b36c",
+    "download_button_background": "#ff1c7f58",
+    "default_text": "#fff3efe3",
+    "text_primary": "#fff3efe3",
+    "text_hint_color": "#ff8b9c93",
+    "ripple_dark": "#33d6b36c",
+    "page_background": "#ff070d0a",
+    "audio_highlight": "#40d6b36c",
+    "selection_highlight": "#401c7f58",
+    "bookmark_highlight": "#40d6b36c",
 }
 
 changed = []
