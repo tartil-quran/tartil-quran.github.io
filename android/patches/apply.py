@@ -165,42 +165,50 @@ if SHELL:
     shutil.copytree(os.path.join(SHELL, "src"), os.path.join(dst, "src"))
 
     build = '''plugins {
-  id 'quran.android.application'
+  alias(libs.plugins.android.application)
 }
 
 android {
-  namespace 'com.tartilquran.app'
+  namespace = "com.tartilquran.app"
+  compileSdk = 37
 
   defaultConfig {
-    applicationId 'com.tartilquran.app'
-    versionCode 12
-    versionName '1.3.5'
-    missingDimensionStrategy 'pageType', 'madani'
+    applicationId = "com.tartilquran.app"
+    minSdk = 24
+    targetSdk = 34
+    versionCode = 12
+    versionName = "1.3.5"
+    missingDimensionStrategy("pageType", "madani")
   }
 
   signingConfigs {
-    release {
-      storeFile file(System.getenv("KS_PATH") ?: "../../tartil.keystore")
-      storePassword System.getenv("KS_PASS") ?: "tartil-build"
-      keyAlias System.getenv("KS_ALIAS") ?: "tartil"
-      keyPassword System.getenv("KS_PASS") ?: "tartil-build"
+    create("release") {
+      storeFile = file(System.getenv("KS_PATH") ?: "../../tartil.keystore")
+      storePassword = System.getenv("KS_PASS") ?: "tartil-build"
+      keyAlias = System.getenv("KS_ALIAS") ?: "tartil"
+      keyPassword = System.getenv("KS_PASS") ?: "tartil-build"
     }
   }
 
   buildTypes {
-    release {
-      minifyEnabled false
-      signingConfig signingConfigs.release
+    getByName("release") {
+      isMinifyEnabled = false
+      signingConfig = signingConfigs.getByName("release")
     }
+  }
+
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
 }
 
 dependencies {
-  implementation project(':mushaf')
-  implementation 'androidx.webkit:webkit:1.11.0'
+  implementation(project(":mushaf"))
+  implementation("androidx.webkit:webkit:1.11.0")
 }
 '''
-    write(os.path.join(dst, "build.gradle"), build)
+    write(os.path.join(dst, "build.gradle.kts"), build)
 
     app = '''package com.tartilquran.app;
 
