@@ -73,6 +73,7 @@ jobs:
             git config user.name "github-actions"
             git add builds/mushaf-integration-log.txt
             git commit -m "integration patch log (failure)" || echo "no change"
+            git pull --rebase --autostash origin main || true
             git push || echo "push skipped"
             exit 1
           fi
@@ -101,6 +102,7 @@ jobs:
             git config user.name "github-actions"
             git add builds/mushaf-integration-log.txt
             git commit -m "integration log (failure)" || echo "no change"
+            git pull --rebase --autostash origin main || true
             git push || echo "push skipped"
             exit 1
           fi
@@ -124,4 +126,5 @@ jobs:
           git config user.name "github-actions"
           git add builds/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.json
           git commit -m "integration: APK من :tartil (مسار منفصل)" || echo "no change"
+          git pull --rebase --autostash origin main || true
           git push || echo "push skipped"
