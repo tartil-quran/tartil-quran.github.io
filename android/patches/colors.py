@@ -89,6 +89,23 @@ if os.path.exists(app_kt):
     else:
         print("WARN: dark-theme anchor not found in QuranApplication.kt")
 
+# صفحات المصحف كمان تبقى على الوضع الغامق افتراضيًا
+for dirpath, _dirs, files in os.walk(ROOT):
+    if os.sep + "build" + os.sep in dirpath:
+        continue
+    for fn in files:
+        if not fn.endswith((".kt", ".java")):
+            continue
+        p = os.path.join(dirpath, fn)
+        with open(p, encoding="utf-8") as f:
+            s2 = f.read()
+        if "PREF_NIGHT_MODE, false" not in s2:
+            continue
+        s2 = s2.replace("PREF_NIGHT_MODE, false", "PREF_NIGHT_MODE, true")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s2)
+        changed.append(p)
+
 print("files changed:", len(changed))
 for c in changed:
     print(" -", c)
