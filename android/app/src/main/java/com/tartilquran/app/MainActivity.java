@@ -209,6 +209,21 @@ public class MainActivity extends Activity {
             }
 
             @Override // android.webkit.WebViewClient
+            public void onPageFinished(WebView view, String url) {
+                String script = "(function(){"
+                    + "if(!document.getElementById('tartilWide')){var st=document.createElement('style');st.id='tartilWide';"
+                    + "st.textContent='@media (min-width:600px){html{background:#0A1210}body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.55);}#nav{max-width:480px;left:50%;transform:translateX(-50%);}}';"
+                    + "document.head.appendChild(st);}"
+                    + "if(document.getElementById('tartilMushafTab'))return;"
+                    + "var nav=document.getElementById('nav');if(!nav)return;"
+                    + "var b=document.createElement('button');b.type='button';b.className='nav-item';b.id='tartilMushafTab';"
+                    + "b.innerHTML='<span class=\"nav-ic\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path fill=\"currentColor\" d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5V5.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13V4Z\"/></svg></span><span class=\"nav-l\">المصحف</span>';"
+                    + "b.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+                    + "nav.appendChild(b);})()";
+                view.evaluateJavascript(script, null);
+            }
+
+            @Override // android.webkit.WebViewClient
             public boolean shouldOverrideUrlLoading(WebView webView2, WebResourceRequest webResourceRequest) {
                 String host = webResourceRequest.getUrl().getHost();
                 if (host != null && host.endsWith(WebViewAssetLoader.DEFAULT_DOMAIN)) {
@@ -224,25 +239,6 @@ public class MainActivity extends Activity {
         });
         FrameLayout root = new FrameLayout(this);
         root.addView(this.web, new FrameLayout.LayoutParams(-1, -1));
-        ImageButton mushafButton = new ImageButton(this);
-        GradientDrawable shape = new GradientDrawable();
-        shape.setShape(GradientDrawable.OVAL);
-        shape.setColor(Color.parseColor("#D6B36C"));
-        mushafButton.setBackground(shape);
-        mushafButton.setImageResource(R.drawable.ic_mushaf);
-        mushafButton.setContentDescription("\u0627\u0644\u0645\u0635\u062d\u0641");
-        float d = getResources().getDisplayMetrics().density;
-        FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams((int) (44 * d), (int) (44 * d));
-        lp.gravity = Gravity.BOTTOM | Gravity.END;
-        lp.bottomMargin = (int) (78 * d);
-        lp.rightMargin = (int) (14 * d);
-        mushafButton.setOnClickListener(new android.view.View.OnClickListener() {
-            @Override
-            public void onClick(android.view.View v) {
-                MainActivity.this.openMushaf();
-            }
-        });
-        root.addView(mushafButton, lp);
         setContentView(root);
         this.web.addJavascriptInterface(new Bridge(), "TartilApp");
         this.web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
