@@ -102,7 +102,19 @@ jobs:
           rc=$?
           echo "exit=$rc"
           if [ "$rc" -ne 0 ]; then
-            tail -200 /tmp/build.log > "$GITHUB_WORKSPACE/builds/mushaf-integration-log.txt"
+            {
+              echo "=== what went wrong ==="
+              grep -A30 "What went wrong" /tmp/build.log | head -60
+              echo
+              echo "=== failing tasks ==="
+              grep -E "^> Task .*FAILED|Execution failed for task" /tmp/build.log | head -10
+              echo
+              echo "=== errors ==="
+              grep -E "^e: |error:" /tmp/build.log | head -20
+              echo
+              echo "=== last 60 lines ==="
+              tail -60 /tmp/build.log
+            } > "$GITHUB_WORKSPACE/builds/mushaf-integration-log.txt"
             cd "$GITHUB_WORKSPACE"
             git config user.email "github-actions@users.noreply.github.com"
             git config user.name "github-actions"
