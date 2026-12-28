@@ -109,6 +109,29 @@ s = re.sub(r'\n *add\("betaImplementation"[^\n]*', '', s)
 
 write(p, s)
 
+# ---------- 2b) ثوابت BuildConfig اللي AGP مش بيولّدها في موديول مكتبة ----------
+# كود quran_android بيستخدم BuildConfig.APPLICATION_ID وVERSION_NAME وVERSION_CODE
+# في 3 ملفات. بنستبدلهم بقيم ثابتة بدل ما نعتمد على توليد AGP.
+LITERALS = {
+    "BuildConfig.APPLICATION_ID": '"com.tartilquran.app"',
+    "BuildConfig.VERSION_NAME": '"1.3.5"',
+    "BuildConfig.VERSION_CODE": "12",
+}
+replaced = 0
+for root, _dirs, files in os.walk(os.path.join(QURAN, "app", "src")):
+    for fn in files:
+        if not fn.endswith((".kt", ".java")):
+            continue
+        fp = os.path.join(root, fn)
+        t = read(fp)
+        o = t
+        for k, v in LITERALS.items():
+            t = t.replace(k, v)
+        if t != o:
+            write(fp, t)
+            replaced += 1
+print("buildconfig literals replaced in", replaced, "files")
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
