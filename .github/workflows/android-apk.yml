@@ -1,0 +1,71 @@
+name: build-android-apk
+
+# يبني APK من مشروع android/ وينشره في builds/ باسم منفصل.
+# لا يلمس tartil.apk ولا app/version.json المنشورين.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-android-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: Fetch library data
+        run: |
+          set -e
+          mkdir -p android/app/src/main/assets/data
+          for f in index records-1 records-2 records-3 records-4 records-5 records-6 records-7 records-8 library-version; do
+            curl -fsS "https://tartil-quran.github.io/data/$f.json" -o "android/app/src/main/assets/data/$f.json"
+          done
+          du -sh android/app/src/main/assets/data
+
+      - name: Build release APK
+        env:
+          KS_PATH: ${{ github.workspace }}/tartil.keystore
+        run: |
+          set -e
+          cd android
+          gradle assembleRelease --no-daemon --stacktrace
+          ls -l app/build/outputs/apk/release/
+
+      - name: Publish to builds/
+        run: |
+          set -e
+          V=$(grep -oP 'versionName "\K[^"]+' android/app/build.gradle)
+          C=$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle)
+          mkdir -p builds
+          OUT="builds/tartil-$V-android-project.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
+          SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+          SIZE=$(stat -c%s "$OUT")
+          printf '{"versionName":"%s","versionCode":%s,"apk":"/%s","sha256":"%s","bytes":%s,"builtAt":"%s","commit":"%s"}\n' \
+            "$V" "$C" "$OUT" "$SHA" "$SIZE" "$(date -u +%FT%TZ)" "$GITHUB_SHA" > "builds/tartil-$V-android-project.json"
+          cat "builds/tartil-$V-android-project.json"
+          git config user.email "github-actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git add builds
+          git commit -m "build: APK $V من مشروع android/ (مسار منفصل، لا يلمس tartil.apk)" || echo "no change"
+          git push || echo "push skipped"
