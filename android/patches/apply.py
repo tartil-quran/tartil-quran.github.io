@@ -75,9 +75,21 @@ s = re.sub(r"\n  buildTypes \{.*?\n  \}\n", "\n  buildTypes {\n    getByName(\"d
 # androidComponents block uses applicationId / signing-only helpers -> replace with fixed resValues
 start = s.find("androidComponents {")
 if start >= 0:
-    end = s.find("\nfun syncProperty(", start)
-    if end < 0:
-        raise SystemExit("MISSING syncProperty after androidComponents")
+    depth = 0
+    j = s.find("{", start)
+    while j < len(s):
+        if s[j] == "{":
+            depth += 1
+        elif s[j] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        j += 1
+    if depth != 0:
+        raise SystemExit("MISSING end of androidComponents block")
+    end = j + 1
+    while end < len(s) and s[end] == "\n":
+        end += 1
     fixed = '''androidComponents {
   onVariants { variant ->
     val appId = "com.tartilquran.app"
@@ -152,19 +164,20 @@ if SHELL:
     os.makedirs(dst, exist_ok=True)
     shutil.copytree(os.path.join(SHELL, "src"), os.path.join(dst, "src"))
 
-    build = '''plugins { id 'com.android.application' }
+    build = '''plugins {
+  id 'quran.android.application'
+}
 
 android {
   namespace 'com.tartilquran.app'
-  compileSdk 37
+
   defaultConfig {
-    applicationId "com.tartilquran.app"
-    minSdk 24
-    targetSdk 34
+    applicationId 'com.tartilquran.app'
     versionCode 12
-    versionName "1.3.5"
+    versionName '1.3.5'
     missingDimensionStrategy 'pageType', 'madani'
   }
+
   signingConfigs {
     release {
       storeFile file(System.getenv("KS_PATH") ?: "../../tartil.keystore")
@@ -173,15 +186,12 @@ android {
       keyPassword System.getenv("KS_PASS") ?: "tartil-build"
     }
   }
+
   buildTypes {
     release {
       minifyEnabled false
       signingConfig signingConfigs.release
     }
-  }
-  compileOptions {
-    sourceCompatibility JavaVersion.VERSION_17
-    targetCompatibility JavaVersion.VERSION_17
   }
 }
 
@@ -211,6 +221,15 @@ public class TartilApplication extends QuranApplication {
         '    <application\n        android:label="ترتيل"',
         '    <application\n        android:name=".TartilApplication"\n        tools:replace="android:name"\n        android:label="ترتيل"',
     )
+    # التطبيق بياخد ثيم quran_android على مستوى التطبيق، وشاشة الويب بتحتفظ بثيم ترتيل
+    man = man.replace('tools:replace="android:name"', 'tools:replace="android:name,android:theme"')
+    man = man.replace(
+        '        <activity\n            android:name=".MainActivity"\n            android:exported="true"',
+        '        <activity\n            android:name=".MainActivity"\n            android:theme="@style/TartilTheme"\n            android:exported="true"',
+    )
+    man = man.replace('        android:theme="@style/TartilTheme"\n        android:usesCleartextTraffic',
+                      '        android:theme="@style/Quran"\n        android:usesCleartextTraffic')
+
     write(os.path.join(dst, "src", "main", "AndroidManifest.xml"), man)
 
 print("patched:", QURAN)
