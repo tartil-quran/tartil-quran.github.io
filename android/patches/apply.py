@@ -41,7 +41,12 @@ write(p, s)
 # ---------- 2) app/build.gradle.kts : application -> library ----------
 p = os.path.join(QURAN, "app", "build.gradle.kts")
 s = read(p)
-s = sub1(s, 'id("quran.android.application")', 'id("quran.android.library.android")', "app plugin")
+s = sub1(
+    s,
+    'id("quran.android.application")',
+    'id("quran.android.library.compose")',
+    "app plugin",
+)
 s = sub1(s, '    versionCode = 3650\n', '', "versionCode")
 s = sub1(s, '    versionName = "3.6.5"\n', '', "versionName")
 
