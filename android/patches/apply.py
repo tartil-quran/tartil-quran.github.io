@@ -92,6 +92,9 @@ if start >= 0:
 '''
     s = s[:start] + fixed + s[end:]
 
+# beta build type removed above -> drop its dependency wiring
+s = re.sub(r'\n *add\("betaImplementation"[^\n]*', '', s)
+
 write(p, s)
 
 # ---------- 3) app manifest : library manifest ----------
