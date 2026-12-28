@@ -126,7 +126,7 @@ jobs:
             exit 1
           fi
 
-      - name: Publish APK
+      - name: Publish APK to build branch (not the website)
         run: |
           set -e
           APK=$(find android/quran/tartil/build/outputs/apk -name '*.apk' | head -1)
@@ -138,12 +138,12 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           CERT=$("$BT/apksigner" verify --print-certs builds/tartil-mushaf-integration.apk 2>/dev/null | grep -o 'SHA-256 digest: [0-9a-f]*' | head -1 | awk '{print $NF}')
           PIN=$(tr -d '[:space:]' < android/quran-android.version)
-          printf '{"name":"tartil-mushaf-integration","source":"quran_android","commit":"%s","version":"3.6.5","apk":"https://tartil-quran.github.io/builds/tartil-mushaf-integration.apk","sha256":"%s","certSha256":"%s","bytes":%s,"builtAt":"%s","run":"%s"}\n' \
+          printf '{"name":"tartil-mushaf-integration","commit":"%s","sha256":"%s","certSha256":"%s","bytes":%s,"builtAt":"%s","run":"%s"}\n' \
             "$PIN" "$SHA" "$CERT" "$SIZE" "$(date -u +%FT%TZ)" "${{ github.run_id }}" > builds/tartil-mushaf-integration.json
           cat builds/tartil-mushaf-integration.json
           git config user.email "github-actions@users.noreply.github.com"
           git config user.name "github-actions"
+          git checkout -B build-artifacts
           git add builds/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.json
-          git commit -m "integration: APK من :tartil (مسار منفصل)" || echo "no change"
-          git pull --rebase --autostash origin main || true
-          git push || echo "push skipped"
+          git commit -m "build artifact (not published to site)" || echo "no change"
+          git push -f origin build-artifacts
