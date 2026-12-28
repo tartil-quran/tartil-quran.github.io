@@ -1,8 +1,7 @@
 name: bootstrap-android-project
 
-# يعمل مرة واحدة: يحوّل مشروع أندرويد من التوليد داخل الوركفلو إلى مجلد android/ حقيقي،
-# يبني الإصدار 1.3.5 من المشروع الجديد، وينشره في builds/ بمسار منفصل.
-# لا يلمس tartil.apk ولا app/version.json.
+# يعمل مرة واحدة: يحوّل مشروع أندرويد من التوليد داخل الوركفلو إلى مجلد android/ حقيقي.
+# لا يلمس أي ملف في .github ولا أي ملف ويب ولا tartil.apk.
 
 on:
   workflow_dispatch:
@@ -31,8 +30,6 @@ jobs:
           mkdir -p android/app/src/main/res/values
           mkdir -p android/app/src/main/res/mipmap-xxhdpi
           mkdir -p android/app/src/main/assets/data
-          mkdir -p .github/workflows
-          echo 'bmFtZTogYnVpbGQtYW5kcm9pZC1hcGsKCiMg2YrYqNmG2YogQVBLINmF2YYg2YXYtNix2YjYuSBhbmRyb2lkLyDZiNmK2YbYtNix2Ycg2YHZiiBidWlsZHMvINio2KfYs9mFINmF2YbZgdi12YQuCiMg2YTYpyDZitmE2YXYsyB0YXJ0aWwuYXBrINmI2YTYpyBhcHAvdmVyc2lvbi5qc29uINin2YTZhdmG2LTZiNix2YrZhi4KCm9uOgogIHdvcmtmbG93X2Rpc3BhdGNoOgogIHB1c2g6CiAgICBicmFuY2hlczogW21haW5dCiAgICBwYXRoczoKICAgICAgLSAnYW5kcm9pZC8qKicKICAgICAgLSAnLmdpdGh1Yi93b3JrZmxvd3MvYW5kcm9pZC1hcGsueW1sJwoKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHdyaXRlCgpjb25jdXJyZW5jeToKICBncm91cDogYnVpbGQtYW5kcm9pZC1hcGsKICBjYW5jZWwtaW4tcHJvZ3Jlc3M6IHRydWUKCmpvYnM6CiAgYnVpbGQ6CiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAgLSB1c2VzOiBhY3Rpb25zL2NoZWNrb3V0QHY0CgogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtamF2YUB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBkaXN0cmlidXRpb246IHRlbXVyaW4KICAgICAgICAgIGphdmEtdmVyc2lvbjogJzE3JwoKICAgICAgLSB1c2VzOiBncmFkbGUvYWN0aW9ucy9zZXR1cC1ncmFkbGVAdjMKICAgICAgICB3aXRoOgogICAgICAgICAgZ3JhZGxlLXZlcnNpb246ICc4LjcnCgogICAgICAtIG5hbWU6IEZldGNoIGxpYnJhcnkgZGF0YQogICAgICAgIHJ1bjogfAogICAgICAgICAgc2V0IC1lCiAgICAgICAgICBta2RpciAtcCBhbmRyb2lkL2FwcC9zcmMvbWFpbi9hc3NldHMvZGF0YQogICAgICAgICAgZm9yIGYgaW4gaW5kZXggcmVjb3Jkcy0xIHJlY29yZHMtMiByZWNvcmRzLTMgcmVjb3Jkcy00IHJlY29yZHMtNSByZWNvcmRzLTYgcmVjb3Jkcy03IHJlY29yZHMtOCBsaWJyYXJ5LXZlcnNpb247IGRvCiAgICAgICAgICAgIGN1cmwgLWZzUyAiaHR0cHM6Ly90YXJ0aWwtcXVyYW4uZ2l0aHViLmlvL2RhdGEvJGYuanNvbiIgLW8gImFuZHJvaWQvYXBwL3NyYy9tYWluL2Fzc2V0cy9kYXRhLyRmLmpzb24iCiAgICAgICAgICBkb25lCiAgICAgICAgICBkdSAtc2ggYW5kcm9pZC9hcHAvc3JjL21haW4vYXNzZXRzL2RhdGEKCiAgICAgIC0gbmFtZTogQnVpbGQgcmVsZWFzZSBBUEsKICAgICAgICBlbnY6CiAgICAgICAgICBLU19QQVRIOiAke3sgZ2l0aHViLndvcmtzcGFjZSB9fS90YXJ0aWwua2V5c3RvcmUKICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgY2QgYW5kcm9pZAogICAgICAgICAgZ3JhZGxlIGFzc2VtYmxlUmVsZWFzZSAtLW5vLWRhZW1vbiAtLXN0YWNrdHJhY2UKICAgICAgICAgIGxzIC1sIGFwcC9idWlsZC9vdXRwdXRzL2Fway9yZWxlYXNlLwoKICAgICAgLSBuYW1lOiBQdWJsaXNoIHRvIGJ1aWxkcy8KICAgICAgICBydW46IHwKICAgICAgICAgIHNldCAtZQogICAgICAgICAgVj0kKGdyZXAgLW9QICd2ZXJzaW9uTmFtZSAiXEtbXiJdKycgYW5kcm9pZC9hcHAvYnVpbGQuZ3JhZGxlKQogICAgICAgICAgQz0kKGdyZXAgLW9QICd2ZXJzaW9uQ29kZSBcS1swLTldKycgYW5kcm9pZC9hcHAvYnVpbGQuZ3JhZGxlKQogICAgICAgICAgbWtkaXIgLXAgYnVpbGRzCiAgICAgICAgICBPVVQ9ImJ1aWxkcy90YXJ0aWwtJFYtYW5kcm9pZC1wcm9qZWN0LmFwayIKICAgICAgICAgIGNwIGFuZHJvaWQvYXBwL2J1aWxkL291dHB1dHMvYXBrL3JlbGVhc2UvYXBwLXJlbGVhc2UuYXBrICIkT1VUIgogICAgICAgICAgU0hBPSQoc2hhMjU2c3VtICIkT1VUIiB8IGN1dCAtZCcgJyAtZjEpCiAgICAgICAgICBTSVpFPSQoc3RhdCAtYyVzICIkT1VUIikKICAgICAgICAgIHByaW50ZiAneyJ2ZXJzaW9uTmFtZSI6IiVzIiwidmVyc2lvbkNvZGUiOiVzLCJhcGsiOiIvJXMiLCJzaGEyNTYiOiIlcyIsImJ5dGVzIjolcywiYnVpbHRBdCI6IiVzIiwiY29tbWl0IjoiJXMifVxuJyBcCiAgICAgICAgICAgICIkViIgIiRDIiAiJE9VVCIgIiRTSEEiICIkU0laRSIgIiQoZGF0ZSAtdSArJUZUJVRaKSIgIiRHSVRIVUJfU0hBIiA+ICJidWlsZHMvdGFydGlsLSRWLWFuZHJvaWQtcHJvamVjdC5qc29uIgogICAgICAgICAgY2F0ICJidWlsZHMvdGFydGlsLSRWLWFuZHJvaWQtcHJvamVjdC5qc29uIgogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLmVtYWlsICJnaXRodWItYWN0aW9uc0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20iCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIubmFtZSAiZ2l0aHViLWFjdGlvbnMiCiAgICAgICAgICBnaXQgYWRkIGJ1aWxkcwogICAgICAgICAgZ2l0IGNvbW1pdCAtbSAiYnVpbGQ6IEFQSyAkViDZhdmGINmF2LTYsdmI2LkgYW5kcm9pZC8gKNmF2LPYp9ixINmF2YbZgdi12YTYjCDZhNinINmK2YTZhdizIHRhcnRpbC5hcGspIiB8fCBlY2hvICJubyBjaGFuZ2UiCiAgICAgICAgICBnaXQgcHVzaCB8fCBlY2hvICJwdXNoIHNraXBwZWQiCg==' | base64 -d > .github/workflows/android-apk.yml
           echo 'LmdyYWRsZS8KYnVpbGQvCmFwcC9idWlsZC8KbG9jYWwucHJvcGVydGllcwphcHAvc3JjL21haW4vYXNzZXRzL2RhdGEvCiouaW1sCi5pZGVhLwo=' | base64 -d > android/.gitignore
           echo 'IyDZhdi02LHZiNi5INij2YbYr9ix2YjZitivINiq2LHYqtmK2YQKCtmH2LDYpyDZhdis2YTYryDZhdi02LHZiNi5INij2YbYr9ix2YjZitivINit2YLZitmC2Yog2YTYqti32KjZitmCINiq2LHYqtmK2YTYjCDYqNiv2YQg2KPZhiDZg9in2YYg2KfZhNmF2LTYsdmI2Lkg2YrZj9mI2YTZjtmR2K8g2YXZhiDZhti12YjYtSDYr9in2K7ZhCDZhdmE2YEg2KfZhNmI2LHZg9mB2YTZiC4KCiMjINmF2Kcg2YfYsNinINin2YTYqti32KjZitmCCgrYutmE2KfZgSBXZWJWaWV3INmK2K3ZhdmR2YQg2YjYp9is2YfYqSDYp9mE2KrYt9io2YrZgiDZhdmGIGBhcHAvc3JjL21haW4vYXNzZXRzL2luZGV4Lmh0bWxgINmF2Lkg2KjZitin2YbYp9iqINin2YTZhdmD2KrYqNipINmF2YYgYGFwcC9zcmMvbWFpbi9hc3NldHMvZGF0YS9g2Iwg2YjYrtiv2YXYqSDYqti02LrZitmEINi12YjYqiDZgdmKINin2YTYrtmE2YHZitipIChgUGxheWJhY2tTZXJ2aWNlYCkg2YXYuSDYpdi02LnYp9ixINmF2YrYr9mK2KcuCgotIGBhcHBsaWNhdGlvbklkYDogYGNvbS50YXJ0aWxxdXJhbi5hcHBgCi0gYHZlcnNpb25Db2RlYDogMTLYjCBgdmVyc2lvbk5hbWVgOiAxLjMuNQotIGBtaW5TZGtgIDI02IwgYHRhcmdldFNka2AgMzTYjCBgY29tcGlsZVNka2AgMzQKLSDYp9mE2KrZiNmC2YrYuTog2YXZgdiq2KfYrSBgdGFydGlsLmtleXN0b3JlYCDZgdmKINis2LDYsSDYp9mE2YXYs9iq2YjYr9i52Iwg2KfZhNin2LPZhSDYp9mE2YXYs9iq2LnYp9ixIGB0YXJ0aWxgCgojIyDYp9mE2KjZhtin2KEKCmBgYGJhc2gKY2QgYW5kcm9pZApncmFkbGUgYXNzZW1ibGVSZWxlYXNlCmBgYAoK2KfZhNmF2K7Ysdis2KfYqjogYGFwcC9idWlsZC9vdXRwdXRzL2Fway9yZWxlYXNlL2FwcC1yZWxlYXNlLmFwa2AuCgrYudmE2YkgR2l0SHViIEFjdGlvbnMg2YrYqtmI2YTZiSBgLmdpdGh1Yi93b3JrZmxvd3MvYW5kcm9pZC1hcGsueW1sYCDYp9mE2KjZhtin2KE6INmK2YbYstmR2YQg2KjZitin2YbYp9iqINin2YTZhdmD2KrYqNipINmF2YYg2KfZhNmF2YjZgti52Iwg2YrYqNmG2YrYjCDYq9mFINmK2YbYtNixINin2YTZgEFQSyDZgdmKIGBidWlsZHMvYCDYqNin2LPZhSDZhdmG2YHYtdmELiDZhNinINmK2YTZhdizIGB0YXJ0aWwuYXBrYCDYp9mE2YXZhti02YjYsSDYo9io2K/Zi9inLgoKIyMg2KfZhNio2YrYp9mG2KfYqgoKYGFwcC9zcmMvbWFpbi9hc3NldHMvZGF0YS9gINiq2Y/Zhtiy2Y7ZkdmEINmI2YLYqiDYp9mE2KjZhtin2KEg2YXZhiBgaHR0cHM6Ly90YXJ0aWwtcXVyYW4uZ2l0aHViLmlvL2RhdGEvYCAo2YjZhNmK2LPYqiDZhdit2YHZiNi42Kkg2YHZiiDYp9mE2YXYs9iq2YjYr9i5KS4gYGFwcC9zcmMvbWFpbi9hc3NldHMvaW5kZXguaHRtbGAg2YXYrdmB2YjYuCDZgdmKINin2YTZhdiz2KrZiNiv2Lkg2YTYo9mG2Ycg2YjYp9is2YfYqSDYp9mE2KrYt9io2YrZgiDZhtmB2LPZh9inLgoKIyMg2YXYt9in2KjZgtipINin2YTYpdi12K/Yp9ixIDEuMy41CgrYqNmP2YbZiiDZh9iw2Kcg2KfZhNmF2LTYsdmI2Lkg2YjZgtmP2YjYsdmGINio2KfZhNmAQVBLINin2YTZhdmG2LTZiNixINmE2YTYpdi12K/Yp9ixIDEuMy41OgoKLSDZhtmB2LMgYGFwcGxpY2F0aW9uSWRgINmIYHZlcnNpb25Db2RlYCDZiGB2ZXJzaW9uTmFtZWAg2YhgbWluU2RrYCDZiGB0YXJnZXRTZGtgLgotINmG2YHYsyDYp9mE2KPYsNmI2YbYp9iqINmI2YbZgdizINi52YbYp9i12LEg2KfZhNmF2KfZhtmK2YHYs9iqLgotIGBhc3NldHMvaW5kZXguaHRtbGAg2YXYt9in2KjZgiDYqNin2YTYqNi12YXYqSBgY2I5NWI0ZTIwNzY3ODhjYjUzNjc1ZWY4ZWUwMDU3NmViOGU3MGUwMDc1ZWYxY2EzMGY0MGNmYjViYTllZTkyZmAuCi0g2YXZhNmB2KfYqiDYqNmK2KfZhtin2Kog2KfZhNmF2YPYqtio2Kkg2YXYt9in2KjZgtipLgotINmG2YHYsyDYtNmH2KfYr9ipINin2YTYqtmI2YLZiti5IGA3NzRjZjkwYThmZTNlOWZkMmVlZDRjMzZlMDg5NGY4NTBmNWRkNWYzYTMxZWY1OWQ2ZTA0NjA3MTBiNzQ5YWIwYC4KLSDZhtmB2LMg2KPYtdmG2KfZgSDYp9mE2YPZiNivICg3NTMg2LXZhtmB2YvYpykg2YXYuSDZgdix2YjZgiDYtNmD2YTZitipINmB2YLYtyDZgdmKINij2LXZhtin2YEg2KfZhNmI2LXZiNmEINin2YTYqtix2YPZitio2YrYqS4K' | base64 -d > android/README.md
           echo 'cGx1Z2lucyB7IGlkICdjb20uYW5kcm9pZC5hcHBsaWNhdGlvbicgfQphbmRyb2lkIHsKICAgIG5hbWVzcGFjZSAnY29tLnRhcnRpbHF1cmFuLmFwcCcKICAgIGNvbXBpbGVTZGsgMzQKICAgIGRlZmF1bHRDb25maWcgewogICAgICAgIGFwcGxpY2F0aW9uSWQgImNvbS50YXJ0aWxxdXJhbi5hcHAiCiAgICAgICAgbWluU2RrIDI0CiAgICAgICAgdGFyZ2V0U2RrIDM0CiAgICAgICAgdmVyc2lvbkNvZGUgMTIKICAgICAgICB2ZXJzaW9uTmFtZSAiMS4zLjUiCiAgICB9CiAgICBzaWduaW5nQ29uZmlncyB7CiAgICAgICAgcmVsZWFzZSB7CiAgICAgICAgICAgIHN0b3JlRmlsZSBmaWxlKFN5c3RlbS5nZXRlbnYoIktTX1BBVEgiKSA/OiAiLi4vdGFydGlsLmtleXN0b3JlIikKICAgICAgICAgICAgc3RvcmVQYXNzd29yZCBTeXN0ZW0uZ2V0ZW52KCJLU19QQVNTIikgPzogInRhcnRpbC1idWlsZCIKICAgICAgICAgICAga2V5QWxpYXMgU3lzdGVtLmdldGVudigiS1NfQUxJQVMiKSA/OiAidGFydGlsIgogICAgICAgICAgICBrZXlQYXNzd29yZCBTeXN0ZW0uZ2V0ZW52KCJLU19QQVNTIikgPzogInRhcnRpbC1idWlsZCIKICAgICAgICB9CiAgICB9CiAgICBidWlsZFR5cGVzIHsKICAgICAgICByZWxlYXNlIHsKICAgICAgICAgICAgbWluaWZ5RW5hYmxlZCBmYWxzZQogICAgICAgICAgICBzaWduaW5nQ29uZmlnIHNpZ25pbmdDb25maWdzLnJlbGVhc2UKICAgICAgICB9CiAgICB9CiAgICBjb21waWxlT3B0aW9ucyB7IHNvdXJjZUNvbXBhdGliaWxpdHkgSmF2YVZlcnNpb24uVkVSU0lPTl8xNzsgdGFyZ2V0Q29tcGF0aWJpbGl0eSBKYXZhVmVyc2lvbi5WRVJTSU9OXzE3IH0KfQpkZXBlbmRlbmNpZXMgeyBpbXBsZW1lbnRhdGlvbiAnYW5kcm9pZHgud2Via2l0OndlYmtpdDoxLjExLjAnIH0=' | base64 -d > android/app/build.gradle
@@ -59,53 +56,11 @@ jobs:
           set -e
           git config user.email "github-actions@users.noreply.github.com"
           git config user.name "github-actions"
-          git add android .github/workflows/android-apk.yml
-          git rm -q .github/workflows/bootstrap-android.yml
+          git add android
           git commit -m "android: مشروع أندرويد حقيقي بدل التوليد داخل الوركفلو (1.3.5 كما هي)"
           git push origin HEAD:main
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: '8.7'
-
-      - name: Fetch library data
+      - name: Summary
         run: |
-          set -e
-          mkdir -p android/app/src/main/assets/data
-          for f in index records-1 records-2 records-3 records-4 records-5 records-6 records-7 records-8 library-version; do
-            curl -fsS "https://tartil-quran.github.io/data/$f.json" -o "android/app/src/main/assets/data/$f.json"
-          done
-          du -sh android/app/src/main/assets/data
-
-      - name: Build release APK
-        env:
-          KS_PATH: ${{ github.workspace }}/tartil.keystore
-        run: |
-          set -e
-          cd android
-          gradle assembleRelease --no-daemon --stacktrace
-          ls -l app/build/outputs/apk/release/
-
-      - name: Publish to builds/
-        run: |
-          set -e
-          V=$(grep -oP 'versionName "\K[^"]+' android/app/build.gradle)
-          C=$(grep -oP 'versionCode \K[0-9]+' android/app/build.gradle)
-          mkdir -p builds
-          OUT="builds/tartil-$V-android-project.apk"
-          cp android/app/build/outputs/apk/release/app-release.apk "$OUT"
-          SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
-          SIZE=$(stat -c%s "$OUT")
-          printf '{"versionName":"%s","versionCode":%s,"apk":"/%s","sha256":"%s","bytes":%s,"builtAt":"%s","commit":"%s"}\n' \
-            "$V" "$C" "$OUT" "$SHA" "$SIZE" "$(date -u +%FT%TZ)" "$GITHUB_SHA" > "builds/tartil-$V-android-project.json"
-          cat "builds/tartil-$V-android-project.json"
-          git config user.email "github-actions@users.noreply.github.com"
-          git config user.name "github-actions"
-          git add builds
-          git commit -m "build: APK $V من مشروع android/ (مسار منفصل، لا يلمس tartil.apk)" || echo "no change"
-          git push origin HEAD:main || echo "push skipped"
+          find android -type f | sort
+          du -sh android
