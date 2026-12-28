@@ -51,6 +51,18 @@ s = re.sub(r"\n  dependenciesInfo \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
 # signingConfigs (needs STORE_FILE property)
 s = re.sub(r"\n  signingConfigs \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
 
+# مكتبة: AGP مش بيولّد APPLICATION_ID وVERSION_NAME وVERSION_CODE، وكود quran_android بيستخدمهم
+s = sub1(
+    s,
+    '  defaultConfig {\n    testInstrumentationRunner',
+    '  defaultConfig {\n'
+    '    buildConfigField("String", "APPLICATION_ID", "\\"com.tartilquran.app\\"")\n'
+    '    buildConfigField("String", "VERSION_NAME", "\\"1.3.5\\"")\n'
+    '    buildConfigField("int", "VERSION_CODE", "12")\n'
+    '    testInstrumentationRunner',
+    "defaultConfig buildConfigFields",
+)
+
 # androidResources.localeFilters is application-only
 s = re.sub(r"\n  androidResources \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
 
