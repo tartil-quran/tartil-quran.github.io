@@ -78,7 +78,7 @@ jobs:
           sha256sum builds/mushaf-demo.apk | cut -d' ' -f1 > /tmp/apk.sha
           BT=$(ls "$ANDROID_HOME"/build-tools | sort -V | tail -1)
           "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs builds/mushaf-demo.apk > /tmp/cert.txt || true
-          grep -i 'SHA-256' /tmp/cert.txt | head -1 | tr -d ' ' | cut -d: -f2 > /tmp/cert.sha || true
+          grep -i 'certificate SHA-256 digest' /tmp/cert.txt | head -1 | sed 's/.*digest: *//' | tr -d ' \r' > /tmp/cert.sha || true
           cat /tmp/apk.sha /tmp/cert.sha
 
       - name: Publish build metadata
