@@ -51,6 +51,9 @@ s = re.sub(r"\n  dependenciesInfo \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
 # signingConfigs (needs STORE_FILE property)
 s = re.sub(r"\n  signingConfigs \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
 
+# androidResources.localeFilters is application-only
+s = re.sub(r"\n  androidResources \{.*?\n  \}\n", "\n", s, count=1, flags=re.S)
+
 # productFlavors: drop applicationId
 s = sub1(s, '      applicationId = "com.quran.labs.androidquran"\n', '', "flavor applicationId")
 
