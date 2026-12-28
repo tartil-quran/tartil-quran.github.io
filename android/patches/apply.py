@@ -211,6 +211,11 @@ android {
 dependencies {
   implementation(project(":mushaf"))
   implementation("androidx.webkit:webkit:1.11.0")
+  implementation(platform(libs.compose.bom))
+  implementation("androidx.compose.runtime:runtime")
+  implementation("androidx.compose.ui:ui")
+  implementation("androidx.compose.foundation:foundation")
+  implementation("androidx.compose.material3:material3")
 }
 '''
     write(os.path.join(dst, "build.gradle.kts"), build)
