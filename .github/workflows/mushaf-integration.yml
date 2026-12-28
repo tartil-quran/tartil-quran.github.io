@@ -58,10 +58,24 @@ jobs:
 
       - name: Apply conversion patch (library + shell)
         run: |
-          set -e
           cd android/quran
           cp -r ../patches ./patches
-          python3 patches/apply.py . ../app
+          set +e
+          python3 patches/apply.py . ../app > /tmp/patch.log 2>&1
+          rc=$?
+          echo "patch_exit=$rc"
+          tail -20 /tmp/patch.log
+          if [ "$rc" -ne 0 ]; then
+            mkdir -p "$GITHUB_WORKSPACE/builds"
+            tail -60 /tmp/patch.log > "$GITHUB_WORKSPACE/builds/mushaf-integration-log.txt"
+            cd "$GITHUB_WORKSPACE"
+            git config user.email "github-actions@users.noreply.github.com"
+            git config user.name "github-actions"
+            git add builds/mushaf-integration-log.txt
+            git commit -m "integration patch log (failure)" || echo "no change"
+            git push || echo "push skipped"
+            exit 1
+          fi
           grep -n 'tartil\|mushaf' settings.gradle.kts | head -10
 
       - name: Add placeholder google-services.json
