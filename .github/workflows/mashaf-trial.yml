@@ -10,7 +10,7 @@ on:
     paths:
       - '.github/workflows/mashaf-trial.yml'
       - 'android/quran-android.version'
-      - 'android/patches/**'
+      - 'android/patches/apply.py'
 
 permissions:
   contents: write
