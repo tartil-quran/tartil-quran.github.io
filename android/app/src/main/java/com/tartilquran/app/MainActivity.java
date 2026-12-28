@@ -180,6 +180,19 @@ public class MainActivity extends Activity {
             }
 
             @Override // android.webkit.WebViewClient
+            public void onPageFinished(WebView view, String url) {
+                // على الشاشات الكبيرة (تابلت) نحصر المحتوى في عمود بعرض الموبايل ونوسّطه،
+                // فالشكل يفضل نفسه بالحرف زي الموبايل بدل ما يتمدد.
+                view.evaluateJavascript(
+                    "(function(){if(document.getElementById('tartil-wide'))return;"
+                    + "var s=document.createElement('style');s.id='tartil-wide';"
+                    + "s.textContent='@media (min-width:600px){html{background:#0A1210}"
+                    + "body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.55);}"
+                    + "#nav{max-width:480px;left:50%;transform:translateX(-50%);}}';"
+                    + "document.head.appendChild(s);})()", null);
+            }
+
+            @Override // android.webkit.WebViewClient
             public boolean shouldOverrideUrlLoading(WebView webView2, WebResourceRequest webResourceRequest) {
                 String host = webResourceRequest.getUrl().getHost();
                 if (host != null && host.endsWith(WebViewAssetLoader.DEFAULT_DOMAIN)) {
