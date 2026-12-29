@@ -1062,6 +1062,12 @@ public class HomeActivity extends Activity {
     <foreground android:drawable="@drawable/tartil_logo" />
 </adaptive-icon>
 """)
+    write(os.path.join(dst, "src", "main", "res", "values", "booleans.xml"),
+          """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="use_tablet_interface_by_default">false</bool>
+</resources>
+""")
     write(os.path.join(dst, "src", "main", "res", "values-sw600dp", "booleans.xml"),
           """<?xml version="1.0" encoding="utf-8"?>
 <resources>
