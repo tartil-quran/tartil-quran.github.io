@@ -131,6 +131,7 @@ footer a{color:var(--mut)}
       </a>
       <a class="btn ghost" href="/app/web/">افتح التطبيق في المتصفح</a>
       <div class="note">للأندرويد فقط · مجاني · بدون إعلانات · بدون حساب</div>
+      <div class="note" id="appver">الإصدار الحالي: 2.1.0</div>
     </div>
   </div>
 
@@ -260,6 +261,17 @@ document.addEventListener('click', function (e) {
     }
   } catch (x) {}
 }, true);
+</script>
+<script>
+/* رقم الإصدار الظاهر: بيتقرأ من version.json عشان يتحدّث لوحده مع كل إصدار */
+(function () {
+  var el = document.getElementById('appver');
+  if (!el) return;
+  fetch('/app/version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && j.versionName) el.textContent = 'الإصدار الحالي: ' + j.versionName; })
+    .catch(function () {});
+})();
 </script>
 </body>
 </html>
