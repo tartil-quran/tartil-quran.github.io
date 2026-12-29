@@ -599,6 +599,121 @@ if os.path.exists(_provider):
     else:
         print("WARN: getQaris not found")
 
+# ---------- قراء مكتبة ترتيل (اختياري — معطّل افتراضيًا) ----------
+# لتفعيله: متغير البيئة TARTIL_QARIS=1 وقت البناء.
+TARTIL_WANTED = [
+    "جابر الشغيل", "محمود علي البنا", "ياسر الدوسري", "أحمد النفيس",
+    "أحمد نعينع", "أكرم العلاقمي", "خليفة الطنيجي", "خالد الطبلاوي",
+    "رعد الكردي", "عبد الرحمن الشحات", "عبد العزيز الزهراني",
+    "عبدالرحمن الموسى", "عبدالله الأسمري", "عبدالهادي كناكري",
+    "عمر القزابري", "محمد الهادي نوري", "محمد رشاد الشريف",
+    "ناصر القطامي", "وديع اليمني", "ياسر سلامة", "مصطفى إسماعيل",
+    "عبد الرشيد صوفي", "توفيق الصائغ",
+]
+
+
+def _norm_name(t):
+    import re as _re
+    t = _re.sub(r"[\u064B-\u0652\u0670\u06D6-\u06ED]", "", t or "")
+    for a, b in (("أ", "ا"), ("إ", "ا"), ("آ", "ا"), ("ى", "ي"), ("ة", "ه"),
+                 ("ؤ", "و"), ("ئ", "ي")):
+        t = t.replace(a, b)
+    t = _re.sub(r"[^\w\s]", " ", t)
+    t = _re.sub(r"\s+", " ", t).strip()
+    return t.replace("عبد ", "عبد").replace("ابو ", "ابو")
+
+
+def _tartil_qaris():
+    import json as _json
+    data = os.path.join(SHELL, "src", "main", "assets", "data")
+    if not os.path.isdir(data):
+        print("WARN tartil qaris: no assets/data")
+        return []
+    recs = {}
+    for i in range(1, 9):
+        f = os.path.join(data, "records-%d.json" % i)
+        if os.path.exists(f):
+            try:
+                recs.update(_json.load(open(f, encoding="utf-8")))
+            except Exception as e:
+                print("WARN tartil qaris:", e)
+    norm_map = {}
+    for name, rows in recs.items():
+        norm_map.setdefault(_norm_name(name), (name, rows))
+    out = []
+    for want in TARTIL_WANTED:
+        nw = _norm_name(want)
+        hit = norm_map.get(nw)
+        if not hit:
+            for k, v in norm_map.items():
+                if nw and (nw in k or k in nw):
+                    hit = v
+                    break
+        if not hit:
+            toks = [t for t in nw.split() if len(t) >= 3]
+            for k, v in norm_map.items():
+                kt = set(k.split())
+                if toks and all(t in kt for t in toks):
+                    hit = v
+                    break
+        if not hit:
+            print("tartil qaris: no library match for", want)
+            continue
+        name, rows = hit
+        base = None
+        for row in rows:
+            try:
+                url = row[4]
+                surahs = row[3]
+            except Exception:
+                continue
+            if url and url.endswith("001.mp3") and 1 in surahs:
+                base = url[: -len("001.mp3")]
+                break
+        if not base:
+            print("tartil qaris: no surah-1 url for", name)
+            continue
+        out.append((name, base))
+    return out
+
+
+def _apply_tartil_qaris():
+    qaris = _tartil_qaris()
+    if not qaris:
+        print("tartil qaris: nothing to add")
+        return
+    res_dir = os.path.join(QURAN, "pages", "madani", "src", "main", "res", "values")
+    xml = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
+    for i, (name, _base) in enumerate(qaris, start=1):
+        xml.append('  <string name="tartil_qari_%d">%s</string>' % (i, name))
+    xml.append("</resources>")
+    write(os.path.join(res_dir, "tartil_qaris.xml"), "\n".join(xml) + "\n")
+
+    prov = os.path.join(QURAN, "pages", "madani", "src", "main", "java", "com", "quran",
+                        "data", "page", "provider", "madani", "MadaniPageProvider.kt")
+    src = read(prov)
+    marker = "    )\n  }"
+    idx = src.rfind(marker)
+    if idx < 0:
+        print("WARN tartil qaris: listOf end not found")
+        return
+    entries = []
+    for i, (name, base) in enumerate(qaris, start=100):
+        entries.append(
+            '      Qari(\n        %d,\n        R.string.tartil_qari_%d,\n'
+            '        url = "%s",\n        path = "tartil_%d",\n'
+            '        hasGaplessAlternative = false,\n        db = null\n      )'
+            % (i, i - 99, base, i))
+    src = src[:idx] + ",\n" + ",\n".join(entries) + src[idx:]
+    write(prov, src)
+    print("tartil qaris added:", len(qaris))
+
+
+if os.environ.get("TARTIL_QARIS", "") == "1":
+    _apply_tartil_qaris()
+else:
+    print("tartil qaris: disabled (set TARTIL_QARIS=1 to enable)")
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
