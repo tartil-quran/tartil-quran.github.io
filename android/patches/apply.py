@@ -1308,6 +1308,48 @@ public class HomeActivity extends Activity {
         blp.topMargin = dp(10);
         card.addView(body, blp);
 
+        final LinearLayout whats = new LinearLayout(this);
+        whats.setOrientation(LinearLayout.VERTICAL);
+        whats.setVisibility(View.GONE);
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wlp.topMargin = dp(10);
+        card.addView(whats, wlp);
+        String[] news = new String[]{
+                "المصحف جوه التطبيق: مصحف المدينة، تقرأ وتتنقل من غير ما تسيب ترتيل",
+                "38 قارئ للتلاوات الصوتية",
+                "شاشة أولى جديدة باللوجو الرسمي، والأرقام تحت اللوجو",
+                "الرجوع مضمون: قراءة ← فهرس ← الشاشة الأولى ← خروج",
+                "وضع صفحتين تلقائي على التابلت",
+                "إشعار التحديث جوه التطبيق"
+        };
+        for (int i = 0; i < news.length; i++) {
+            TextView line = new TextView(this);
+            line.setText("• " + news[i]);
+            line.setTextColor(TEXT);
+            line.setTextSize(12.5f);
+            line.setPadding(0, dp(5), 0, dp(5));
+            whats.addView(line);
+        }
+
+        TextView toggle = new TextView(this);
+        toggle.setText("إيه الجديد؟");
+        toggle.setTextColor(GOLD);
+        toggle.setTextSize(13.5f);
+        toggle.setTypeface(toggle.getTypeface(), Typeface.BOLD);
+        toggle.setGravity(Gravity.CENTER);
+        toggle.setPadding(0, dp(12), 0, dp(12));
+        LinearLayout.LayoutParams tglp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tglp.topMargin = dp(6);
+        card.addView(toggle, tglp);
+        toggle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                whats.setVisibility(whats.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
+            }
+        });
+
         TextView go = new TextView(this);
         go.setText("تحديث");
         go.setTextColor(Color.parseColor("#0B0C0B"));
