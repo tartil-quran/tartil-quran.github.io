@@ -130,11 +130,36 @@ public class MainActivity extends Activity {
         }
     }
 
-    public void openMushaf() {
-        // الدخول العادي: شاشة الفهرس (سورة/جزء/مرجعيات) زي التطبيق الأصلي.
+    /** هل فيه تلاوة شغالة دلوقتي؟ (AudioService بيكتب الحالة في إعدادات ترتيل) */
+    public boolean isPlaying() {
         try {
-            Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
-            startActivity(i);
+            return getSharedPreferences("tartil", MODE_PRIVATE).getBoolean("playing", false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    /** الصفحة اللي الشيخ واقف عليها دلوقتي. */
+    public int playingPage() {
+        try {
+            return getSharedPreferences("tartil", MODE_PRIVATE).getInt("playingPage", 1);
+        } catch (Throwable t) {
+            return 1;
+        }
+    }
+
+    public void openMushaf() {
+        // فيه تلاوة شغالة؟ نروح لنفس الموضع اللي بيتقرأ فيه من غير ما نقطع الصوت.
+        // مفيش؟ شاشة الفهرس (سورة/جزء/مرجعيات) زي التطبيق الأصلي.
+        try {
+            if (isPlaying()) {
+                Intent p = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
+                p.putExtra("page", playingPage());
+                startActivity(p);
+            } else {
+                Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
+                startActivity(i);
+            }
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         } catch (Throwable ignored) {
         }
@@ -147,7 +172,7 @@ public class MainActivity extends Activity {
         // والاسم النصي بيفشل بعد التصغير.
         try {
             Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
-            i.putExtra("page", lastMushafPage());
+            i.putExtra("page", isPlaying() ? playingPage() : lastMushafPage());
             startActivity(i);
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         } catch (Throwable e) {
