@@ -219,6 +219,17 @@ if os.path.exists(_pager):
         write(_pager, _s)
         print("lastPage persistence added")
 
+# إشعار التشغيل: الضغط عليه يرجّع لترتيل (شاشة الويب) بدل شاشة القراءة
+_audio = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran", "service", "AudioService.kt")
+if os.path.exists(_audio):
+    _a = read(_audio)
+    _a_old = "Intent(appContext, PagerActivity::class.java)"
+    _a_new = 'Intent().setClassName(appContext, "com.tartilquran.app.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)'
+    if _a_old in _a:
+        _a = _a.replace(_a_old, _a_new, 1)
+        write(_audio, _a)
+        print("notification opens tartil shell")
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
