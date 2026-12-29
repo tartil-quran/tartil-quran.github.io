@@ -149,6 +149,22 @@ for root, _dirs, files in os.walk(os.path.join(QURAN, "app", "src")):
             replaced += 1
 print("buildconfig literals replaced in", replaced, "files")
 
+# ---------- 2c) شيل أيقونات quran_android عشان أيقونة ترتيل هي اللي تظهر ----------
+for _sub in ("mipmap-anydpi-v26", "mipmap-anydpi-v33"):
+    _d = os.path.join(QURAN, "app", "src", "main", "res", _sub)
+    if os.path.isdir(_d):
+        shutil.rmtree(_d)
+        print("removed", _sub)
+
+_res = os.path.join(QURAN, "app", "src", "main", "res")
+for _root, _dirs, _files in os.walk(_res):
+    if "mipmap" not in os.path.basename(_root):
+        continue
+    for _f in _files:
+        if _f.startswith("ic_launcher"):
+            os.remove(os.path.join(_root, _f))
+            print("removed icon", os.path.join(_root, _f))
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
