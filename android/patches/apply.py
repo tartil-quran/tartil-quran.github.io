@@ -749,8 +749,8 @@ android {
     applicationId = "com.tartilquran.app"
     minSdk = 24
     targetSdk = 34
-    versionCode = 12
-    versionName = "1.3.5"
+    versionCode = __TARTIL_VERSION_CODE__
+    versionName = "__TARTIL_VERSION_NAME__"
     missingDimensionStrategy("pageType", "madani")
   }
 
@@ -790,6 +790,15 @@ dependencies {
   implementation(libs.androidx.work.runtime.ktx)
 }
 '''
+    # أرقام الإصدار مصدرها الوحيد android/app/build.gradle — مش ثابت هنا
+    _shell_gradle = read(os.path.join(SHELL, "build.gradle"))
+    _vc = re.search(r"versionCode\s+(\d+)", _shell_gradle)
+    _vn = re.search(r'versionName\s+"([^"]+)"', _shell_gradle)
+    if not _vc or not _vn:
+        raise SystemExit("MISSING versionCode/versionName in android/app/build.gradle")
+    build = build.replace("__TARTIL_VERSION_CODE__", _vc.group(1))
+    build = build.replace("__TARTIL_VERSION_NAME__", _vn.group(1))
+    print("tartil version:", _vc.group(1), _vn.group(1))
     write(os.path.join(dst, "build.gradle.kts"), build)
 
     app = '''package com.tartilquran.app;
