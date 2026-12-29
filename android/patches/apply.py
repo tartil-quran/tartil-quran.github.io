@@ -188,6 +188,17 @@ if os.path.exists(_about):
 _pager = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran", "ui", "PagerActivity.kt")
 if os.path.exists(_pager):
     _s = read(_pager)
+    _pause_old = "  public override fun onPause() {"
+    _pause_new = ("  public override fun onPause() {\n"
+                  "    try {\n"
+                  "      val p = quranInfo.getPageFromPosition(viewPager.currentItem, isDualPageVisible)\n"
+                  "      getSharedPreferences(\"tartil\", MODE_PRIVATE).edit().putInt(\"lastPage\", p).apply()\n"
+                  "    } catch (t: Throwable) {\n"
+                  "    }\n")
+    if _pause_old in _s:
+        _s = _s.replace(_pause_old, _pause_new, 1)
+        print("lastPage saved on pause")
+
     _old = "    state.putInt(LAST_READ_PAGE, lastPage)"
     _new = ("    state.putInt(LAST_READ_PAGE, lastPage)\n"
             "    getSharedPreferences(\"tartil\", MODE_PRIVATE).edit()\n"
