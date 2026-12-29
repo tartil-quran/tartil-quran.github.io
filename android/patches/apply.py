@@ -224,11 +224,41 @@ _audio = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs
 if os.path.exists(_audio):
     _a = read(_audio)
     _a_old = "Intent(appContext, PagerActivity::class.java)"
-    _a_new = 'Intent().setClassName(appContext, "com.tartilquran.app.MainActivity").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)'
+    _a_new = ("Intent(appContext, PagerActivity::class.java).apply {\n"
+              "          try {\n"
+              "            val q = audioQueue\n"
+              "            if (q != null) {\n"
+              "              val sa = q.getCurrentPlaybackAyah()\n"
+              "              putExtra(\"page\", quranInfo.getPageFromSuraAyah(sa.sura, sa.ayah))\n"
+              "            }\n"
+              "          } catch (t: Throwable) {\n"
+              "          }\n"
+              "        }")
     if _a_old in _a:
         _a = _a.replace(_a_old, _a_new, 1)
-        write(_audio, _a)
-        print("notification opens tartil shell")
+        print("notification opens playing page")
+
+    # حالة التشغيل بتتكتب في إعدادات ترتيل عشان الغلاف يعرف يفتح نفس الموضع
+    _u_old = "  private fun updateAudioPlaybackStatus() {\n"
+    _u_new = ("  private fun updateAudioPlaybackStatus() {\n"
+              "    try {\n"
+              "      val playing = state == State.Playing || state == State.Preparing || state == State.Paused\n"
+              "      var page = 0\n"
+              "      if (playing) {\n"
+              "        val q = audioQueue\n"
+              "        if (q != null) {\n"
+              "          val sa = q.getCurrentPlaybackAyah()\n"
+              "          page = quranInfo.getPageFromSuraAyah(sa.sura, sa.ayah)\n"
+              "        }\n"
+              "      }\n"
+              "      getSharedPreferences(\"tartil\", MODE_PRIVATE).edit()\n"
+              "        .putBoolean(\"playing\", playing).putInt(\"playingPage\", page).apply()\n"
+              "    } catch (t: Throwable) {\n"
+              "    }\n")
+    if _u_old in _a:
+        _a = _a.replace(_u_old, _u_new, 1)
+        print("playing state persisted")
+    write(_audio, _a)
 
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
