@@ -706,6 +706,7 @@ public class TartilApplication extends QuranApplication {
 
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -945,6 +946,8 @@ public class HomeActivity extends Activity {
 
         setContentView(root);
 
+        checkForUpdate(root);
+
         // تابلت؟ نشغّل وضع الصفحتين (يظهر فعليًا في الوضع الأفقي زي المصحف الورقي)
         try {
             int sw = getResources().getConfiguration().smallestScreenWidthDp;
@@ -964,6 +967,146 @@ public class HomeActivity extends Activity {
             }
         } catch (Throwable ignored) {
         }
+    }
+
+    /** فحص التحديث: يقرا version.json من الموقع ويقارن بالنسخة المثبتة. */
+    private void checkForUpdate(final LinearLayout root) {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                String json = null;
+                try {
+                    java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(
+                            "https://tartil-quran.github.io/app/version.json").openConnection();
+                    c.setConnectTimeout(8000);
+                    c.setReadTimeout(8000);
+                    c.setUseCaches(false);
+                    c.setRequestProperty("Cache-Control", "no-cache");
+                    java.io.InputStream in = c.getInputStream();
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[4096];
+                    int n;
+                    while ((n = in.read(buf)) > 0) {
+                        bo.write(buf, 0, n);
+                    }
+                    in.close();
+                    json = bo.toString("UTF-8");
+                } catch (Throwable ignored) {
+                }
+                if (json == null) {
+                    return;
+                }
+                final int code = intField(json, "versionCode");
+                final String name = strField(json, "versionName");
+                final String apk = strField(json, "apk");
+                if (code <= 0) {
+                    return;
+                }
+                int installed = 0;
+                try {
+                    installed = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+                } catch (Throwable ignored) {
+                }
+                if (code <= installed) {
+                    return;
+                }
+                try {
+                    if (getSharedPreferences("tartil", MODE_PRIVATE).getInt("upd_dismissed", 0) >= code) {
+                        return;
+                    }
+                } catch (Throwable ignored) {
+                }
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        showUpdateBar(root, name, code, apk);
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private static int intField(String json, String key) {
+        try {
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("\"" + key + "\"\\s*:\\s*(\\d+)").matcher(json);
+            return m.find() ? Integer.parseInt(m.group(1)) : 0;
+        } catch (Throwable t) {
+            return 0;
+        }
+    }
+
+    private static String strField(String json, String key) {
+        try {
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("\"" + key + "\"\\s*:\\s*\"([^\"]*)\"").matcher(json);
+            return m.find() ? m.group(1) : "";
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private void showUpdateBar(final LinearLayout root, String name, final int code, String apk) {
+        String url = (apk == null || apk.length() == 0)
+                ? "https://tartil-quran.github.io/tartil.apk" : apk;
+        if (url.startsWith("/")) {
+            url = "https://tartil-quran.github.io" + url;
+        }
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.setBackground(round(Color.parseColor("#2A2318"), 18, GOLD));
+        bar.setPadding(dp(14), dp(12), dp(14), dp(12));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(12);
+        bar.setLayoutParams(lp);
+
+        TextView t = new TextView(this);
+        t.setText("فيه نسخة جديدة " + name + " — نزّل التحديث");
+        t.setTextColor(TEXT);
+        t.setTextSize(13.5f);
+        t.setTypeface(t.getTypeface(), Typeface.BOLD);
+        bar.addView(t, new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView go = new TextView(this);
+        go.setText("تنزيل");
+        go.setTextColor(GOLD);
+        go.setTextSize(13.5f);
+        go.setTypeface(go.getTypeface(), Typeface.BOLD);
+        go.setPadding(dp(10), 0, dp(10), 0);
+        final String fUrl = url;
+        go.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(fUrl)));
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        bar.addView(go);
+
+        TextView x = new TextView(this);
+        x.setText("\u2715");
+        x.setTextColor(MUTED);
+        x.setTextSize(15f);
+        x.setPadding(dp(10), 0, dp(4), 0);
+        x.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    getSharedPreferences("tartil", MODE_PRIVATE).edit()
+                            .putInt("upd_dismissed", code).apply();
+                } catch (Throwable ignored) {
+                }
+                bar.setVisibility(View.GONE);
+            }
+        });
+        bar.addView(x);
+
+        root.addView(bar, 0);
     }
 
     @Override
