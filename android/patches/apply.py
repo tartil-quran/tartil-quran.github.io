@@ -766,51 +766,91 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** الشاشة الأولى: اختيار المصحف أو التطبيق القديم + داش بورد أرقام المكتبة. */
+/** الشاشة الأولى: المصحف أو مكتبة التلاوات + أرقام المكتبة. */
 public class HomeActivity extends Activity {
 
     private static final String STAT_TOTAL = "__STAT_TOTAL__";
     private static final String STAT_RECITERS = "__STAT_RECITERS__";
     private static final String STAT_RIWAYAT = "__STAT_RIWAYAT__";
 
+    private static final int BG = Color.parseColor("#0B1512");
+    private static final int CARD = Color.parseColor("#13221D");
+    private static final int GOLD = Color.parseColor("#D6B36C");
+    private static final int TEXT = Color.parseColor("#F3EFE3");
+    private static final int MUTED = Color.parseColor("#8B9C93");
+    private static final int STROKE = Color.parseColor("#2A4335");
+
     private int dp(float v) {
         return Math.round(getResources().getDisplayMetrics().density * v);
     }
 
-    private GradientDrawable cardBg() {
+    private GradientDrawable round(int color, int radiusDp, int strokeColor) {
         GradientDrawable g = new GradientDrawable();
-        g.setColor(Color.parseColor("#13221D"));
-        g.setCornerRadius(dp(20));
-        g.setStroke(dp(1), Color.parseColor("#2E4A3C"));
+        g.setColor(color);
+        g.setCornerRadius(dp(radiusDp));
+        if (strokeColor != 0) {
+            g.setStroke(dp(1), strokeColor);
+        }
         return g;
     }
 
-    private View card(String title, String subtitle, final Runnable action) {
+    private View iconCircle(int resId) {
+        LinearLayout circle = new LinearLayout(this);
+        circle.setGravity(Gravity.CENTER);
+        circle.setBackground(round(Color.parseColor("#1C3A2E"), 16, Color.parseColor("#3A5A48")));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(48), dp(48));
+        lp.setMarginEnd(dp(14));
+        circle.setLayoutParams(lp);
+
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(resId);
+        circle.addView(icon, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        return circle;
+    }
+
+    private View card(String title, String subtitle, int iconRes, final Runnable action) {
         LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackground(cardBg());
-        box.setPadding(dp(18), dp(16), dp(18), dp(16));
+        box.setOrientation(LinearLayout.HORIZONTAL);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(round(CARD, 22, STROKE));
+        box.setPadding(dp(16), dp(16), dp(16), dp(16));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(14);
         box.setLayoutParams(lp);
 
+        box.addView(iconCircle(iconRes));
+
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        texts.setLayoutParams(tlp);
+
         TextView t = new TextView(this);
         t.setText(title);
-        t.setTextColor(Color.parseColor("#D6B36C"));
-        t.setTextSize(19f);
+        t.setTextColor(TEXT);
+        t.setTextSize(17.5f);
         t.setTypeface(t.getTypeface(), Typeface.BOLD);
-        box.addView(t);
+        texts.addView(t);
 
         TextView s = new TextView(this);
         s.setText(subtitle);
-        s.setTextColor(Color.parseColor("#8B9C93"));
-        s.setTextSize(12.5f);
+        s.setTextColor(MUTED);
+        s.setTextSize(12f);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        slp.topMargin = dp(4);
+        slp.topMargin = dp(3);
         s.setLayoutParams(slp);
-        box.addView(s);
+        texts.addView(s);
+
+        box.addView(texts);
+
+        TextView chev = new TextView(this);
+        chev.setText("\u2039");
+        chev.setTextColor(GOLD);
+        chev.setTextSize(22f);
+        box.addView(chev);
 
         box.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -828,26 +868,25 @@ public class HomeActivity extends Activity {
         LinearLayout cell = new LinearLayout(this);
         cell.setOrientation(LinearLayout.VERTICAL);
         cell.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        cell.setLayoutParams(lp);
+        cell.setLayoutParams(new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView v = new TextView(this);
         v.setText(value);
-        v.setTextColor(Color.parseColor("#D6B36C"));
-        v.setTextSize(14f);
+        v.setTextColor(GOLD);
+        v.setTextSize(14.5f);
         v.setTypeface(v.getTypeface(), Typeface.BOLD);
         v.setGravity(Gravity.CENTER);
         cell.addView(v);
 
         TextView l = new TextView(this);
         l.setText(label);
-        l.setTextColor(Color.parseColor("#8B9C93"));
-        l.setTextSize(10f);
+        l.setTextColor(MUTED);
+        l.setTextSize(9.5f);
         l.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        llp.topMargin = dp(2);
+        llp.topMargin = dp(3);
         l.setLayoutParams(llp);
         cell.addView(l);
         return cell;
@@ -857,11 +896,11 @@ public class HomeActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(cardBg());
-        row.setPadding(dp(8), dp(14), dp(8), dp(14));
+        row.setBackground(round(Color.parseColor("#101E19"), 20, STROKE));
+        row.setPadding(dp(6), dp(14), dp(6), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(4);
+        lp.topMargin = dp(2);
         row.setLayoutParams(lp);
 
         row.addView(statCell(STAT_TOTAL, "تلاوة"));
@@ -892,54 +931,57 @@ public class HomeActivity extends Activity {
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.parseColor("#0B1512"));
+        root.setBackgroundColor(BG);
         root.setGravity(Gravity.CENTER_VERTICAL);
-        root.setPadding(dp(20), dp(26), dp(20), dp(26));
+        root.setPadding(dp(22), dp(28), dp(22), dp(28));
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(0, 0, 0, dp(6));
 
         ImageView mark = new ImageView(this);
         mark.setImageResource(R.drawable.ic_launcher_foreground);
-        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(34), dp(40));
-        mlp.setMarginEnd(dp(10));
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(36), dp(42));
+        mlp.setMarginEnd(dp(12));
         mark.setLayoutParams(mlp);
         header.addView(mark);
 
+        LinearLayout titles = new LinearLayout(this);
+        titles.setOrientation(LinearLayout.VERTICAL);
         TextView brand = new TextView(this);
         brand.setText("Tartil");
-        brand.setTextColor(Color.parseColor("#F3EFE3"));
-        brand.setTextSize(26f);
+        brand.setTextColor(TEXT);
+        brand.setTextSize(27f);
         brand.setTypeface(brand.getTypeface(), Typeface.BOLD);
-        header.addView(brand);
-        root.addView(header);
-
+        titles.addView(brand);
         TextView sub = new TextView(this);
         sub.setText("مكتبة تلاوات صوتية");
-        sub.setTextColor(Color.parseColor("#8B9C93"));
-        sub.setTextSize(13f);
-        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        subLp.bottomMargin = dp(22);
-        sub.setLayoutParams(subLp);
-        root.addView(sub);
+        sub.setTextColor(MUTED);
+        sub.setTextSize(12.5f);
+        titles.addView(sub);
+        header.addView(titles);
+        root.addView(header);
 
-        root.addView(card("المصحف", "قراءة المصحف، الفهرس، والتلاوات", new Runnable() {
-            @Override
-            public void run() {
-                startActivity(new Intent(HomeActivity.this,
-                        com.quran.labs.androidquran.ui.QuranActivity.class));
-            }
-        }));
+        View gap = new View(this);
+        gap.setLayoutParams(new LinearLayout.LayoutParams(1, dp(30)));
+        root.addView(gap);
 
-        root.addView(card("التطبيق القديم", "ترتيل نسخة 1.3.5", new Runnable() {
-            @Override
-            public void run() {
-                startActivity(new Intent(HomeActivity.this, MainActivity.class));
-            }
-        }));
+        root.addView(card("المصحف", "قراءة المصحف مع الفهرس والتلاوات",
+                R.drawable.tartil_ic_book, new Runnable() {
+                    @Override
+                    public void run() {
+                        startActivity(new Intent(HomeActivity.this,
+                                com.quran.labs.androidquran.ui.QuranActivity.class));
+                    }
+                }));
+
+        root.addView(card("مكتبة التلاوات", "القراء والسور والروايات الصوتية",
+                R.drawable.tartil_ic_audio, new Runnable() {
+                    @Override
+                    public void run() {
+                        startActivity(new Intent(HomeActivity.this, MainActivity.class));
+                    }
+                }));
 
         root.addView(statsRow());
 
@@ -973,6 +1015,23 @@ public class HomeActivity extends Activity {
     _home_src = _home_src.replace("__STAT_TOTAL__", _stat_total)
     _home_src = _home_src.replace("__STAT_RECITERS__", _stat_reciters)
     _home_src = _home_src.replace("__STAT_RIWAYAT__", _stat_riwayat)
+    write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_ic_book.xml"),
+          """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#D6B36C" android:pathData="M4,5.5C4,4.67 4.67,4 5.5,4H11v15H5.5C4.67,19 4,18.33 4,17.5V5.5Z" />
+    <path android:fillColor="#D6B36C" android:pathData="M13,4h5.5C19.33,4 20,4.67 20,5.5v12c0,0.83 -0.67,1.5 -1.5,1.5H13V4Z" />
+</vector>
+""")
+    write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_ic_audio.xml"),
+          """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#D6B36C" android:pathData="M12,3a9,9 0 0 0 -9,9v5a4,4 0 0 0 4,4h1v-8H5v-1a7,7 0 0 1 14,0v1h-3v8h1a4,4 0 0 0 4,-4v-5a9,9 0 0 0 -9,-9Z" />
+</vector>
+""")
     write(os.path.join(dst, "src", "main", "java", "com", "tartilquran", "app", "HomeActivity.java"), _home_src)
 
     man = read(os.path.join(dst, "src", "main", "AndroidManifest.xml"))
