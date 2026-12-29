@@ -12,6 +12,7 @@ on:
       - '.github/workflows/mushaf-integration.yml'
       - 'android/patches/apply.py'
       - 'android/quran-android.version'
+      - 'android/app/**'
 
 permissions:
   contents: write
