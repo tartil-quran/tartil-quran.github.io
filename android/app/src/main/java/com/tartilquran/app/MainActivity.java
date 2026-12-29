@@ -27,6 +27,34 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static MainActivity live;
     private WebViewAssetLoader loader;
+    private static final String TARTIL_INJECT =
+        "(function(){"
+        + "if(window.__tartilObs)return;window.__tartilObs=1;"
+        + "function inject(){"
+        + "var nav=document.getElementById('nav');"
+        + "if(nav&&!document.getElementById('tartilMushafTab')){"
+        + "var b=document.createElement('button');b.type='button';b.className='nav-item';b.id='tartilMushafTab';"
+        + "b.innerHTML='<span class=\"nav-ic\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path fill=\"currentColor\" d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5V5.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13V4Z\"/></svg></span><span class=\"nav-l\">المصحف</span>';"
+        + "b.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+        + "if(nav.children.length>1){nav.insertBefore(b,nav.children[1]);}else{nav.appendChild(b);}}"
+        + "var sc=document.querySelector('.shortcuts');"
+        + "if(sc&&!document.getElementById('tartilMushafTile')){"
+        + "var t=document.createElement('button');t.type='button';t.className='sc';t.id='tartilMushafTile';"
+        + "t.innerHTML='<span class=\"ic-wrap\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path fill=\"currentColor\" d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5V5.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13V4Z\"/></svg></span><span>المصحف</span>';"
+        + "t.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+        + "sc.insertBefore(t,sc.firstChild);}"
+        + "var hero=document.querySelector('.hero');"
+        + "if(hero&&!document.getElementById('tartilMushafCard')){"
+        + "var c=document.createElement('div');c.className='hero';c.id='tartilMushafCard';"
+        + "c.innerHTML='<div class=\"glow\"></div><div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">افتح من حيث توقفت</div><div class=\"s\">آخر صفحة قرأتها محفوظة</div></div>';"
+        + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+        + "hero.parentNode.insertBefore(c,hero);}"
+        + "}"
+        + "inject();"
+        + "var mo=new MutationObserver(function(){clearTimeout(window.__tartilT);window.__tartilT=setTimeout(inject,250);});"
+        + "mo.observe(document.body,{childList:true,subtree:true});"
+        + "})()";
+
     private WebView web;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean ticking = false;
@@ -210,17 +238,7 @@ public class MainActivity extends Activity {
 
             @Override // android.webkit.WebViewClient
             public void onPageFinished(WebView view, String url) {
-                String script = "(function(){"
-                    + "if(!document.getElementById('tartilWide')){var st=document.createElement('style');st.id='tartilWide';"
-                    + "st.textContent='@media (min-width:600px){html{background:#0A1210}body{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.55);}#nav{max-width:480px;left:50%;transform:translateX(-50%);}}';"
-                    + "document.head.appendChild(st);}"
-                    + "if(document.getElementById('tartilMushafTab'))return;"
-                    + "var nav=document.getElementById('nav');if(!nav)return;"
-                    + "var b=document.createElement('button');b.type='button';b.className='nav-item';b.id='tartilMushafTab';"
-                    + "b.innerHTML='<span class=\"nav-ic\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path fill=\"currentColor\" d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5V5.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13V4Z\"/></svg></span><span class=\"nav-l\">المصحف</span>';"
-                    + "b.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
-                    + "nav.appendChild(b);})()";
-                view.evaluateJavascript(script, null);
+                view.evaluateJavascript(TARTIL_INJECT, null);
             }
 
             @Override // android.webkit.WebViewClient
