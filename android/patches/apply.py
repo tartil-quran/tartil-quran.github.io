@@ -586,6 +586,18 @@ public class TartilApplication extends QuranApplication {
     # ---------- موارد غلاف ترتيل: الثيمات + أيقونة إشعار التشغيل ----------
     import base64 as _b64
     _res = os.path.join(dst, "src", "main", "res")
+    write(os.path.join(_res, "anim", "tartil_in.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+     android:interpolator="@android:interpolator/accelerate_decelerate"
+     android:shareInterpolator="true">
+    <alpha android:fromAlpha="0.0" android:toAlpha="1.0" android:duration="220" />
+    <translate android:fromYDelta="6dp" android:toYDelta="0" android:duration="220" />
+</set>
+""")
+    write(os.path.join(_res, "anim", "tartil_none.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="1.0" android:toAlpha="1.0" android:duration="1" />
+""")
     write(os.path.join(_res, "values", "styles.xml"), """<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="TartilTheme" parent="@android:style/Theme.Material.NoActionBar">
@@ -598,10 +610,10 @@ public class TartilApplication extends QuranApplication {
 
     <!-- انتقال ناعم بين شاشة ترتيل وشاشات المصحف (فتح/قفل) -->
     <style name="TartilAnim" parent="@android:style/Animation.Activity">
-        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
-        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
-        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
-        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityOpenEnterAnimation">@anim/tartil_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/tartil_none</item>
+        <item name="android:activityCloseEnterAnimation">@anim/tartil_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/tartil_none</item>
     </style>
 
     <!-- ثيم شاشات المصحف: ثيم quran_android زي ما هو + الانتقال الناعم -->
