@@ -1,17 +1,17 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'icon'.
-         Location: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
+          + "(function(){\n"
+          ^
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  1 error
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -19,68 +19,69 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 45s
-809 actionable tasks: 701 executed, 108 from cache
+BUILD FAILED in 2m 40s
+853 actionable tasks: 746 executed, 107 from cache
 
 === failing tasks ===
-> Task :mushaf:compileMadaniReleaseKotlin FAILED
-Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
+> Task :tartil:compileReleaseJavaWithJavac FAILED
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 
 === errors ===
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19:65 Unresolved reference 'icon'.
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
 
 === last 60 lines ===
-> Task :mushaf:prepareLintJarForPublish
-> Task :common:ui:core:syncReleaseLibJars
-> Task :common:ui:core:bundleReleaseLocalLintAar
-> Task :mushaf:checkMadaniReleaseAarMetadata
-> Task :mushaf:extractDeepLinksForAarMadaniRelease
-> Task :mushaf:writeMadaniReleaseLintModelMetadata
-> Task :common:ui:core:writeReleaseLintModelMetadata
-> Task :mushaf:kspMadaniReleaseKotlin
-> Task :common:di:lintVitalAnalyzeRelease
-> Task :common:bookmark:lintVitalAnalyzeRelease
-> Task :common:download:lintVitalAnalyzeRelease
-> Task :common:audio:lintVitalAnalyzeRelease
-> Task :common:networking:lintVitalAnalyzeRelease
-> Task :common:preference:lintVitalAnalyzeRelease
-> Task :common:recitation:lintVitalAnalyzeRelease
-> Task :common:pages:lintVitalAnalyzeRelease
-> Task :common:search:lintVitalAnalyzeRelease
+> Task :pages:madani:generateReleaseLintVitalModel
+> Task :common:ui:core:generateReleaseLintVitalModel
+> Task :pages:data:madani:generateReleaseLintVitalModel
+> Task :pages:common:madani:generateReleaseLintVitalModel
+> Task :common:ui:core:lintVitalAnalyzeRelease
+> Task :tartil:collectReleaseDependencies
+> Task :tartil:sdkReleaseDependencyData
+> Task :tartil:validateSigningRelease
+> Task :tartil:writeReleaseAppMetadata
+> Task :tartil:writeReleaseSigningConfigVersions
 
-> Task :mushaf:extractMadaniReleaseAnnotations
-Warning: com.quran.labs.androidquran.ui.translation.TranslationViewRow.Type: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+> Task :mushaf:compileMadaniReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
 
-> Task :common:translation:lintVitalAnalyzeRelease
-> Task :common:upgrade:lintVitalAnalyzeRelease
+> Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
+> Task :mushaf:exportMadaniReleaseConsumerProguardFiles
+> Task :mushaf:bundleLibCompileToJarMadaniRelease
+> Task :mushaf:processMadaniReleaseJavaRes
+> Task :tartil:compileReleaseKotlin NO-SOURCE
+> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
 
-> Task :mushaf:compileMadaniReleaseKotlin FAILED
-w: The argument '-Xjvm-default' is deprecated since Kotlin 2.2.0. It will be removed in one of the future releases. Use `-jvm-default` instead.
-e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19:65 Unresolved reference 'icon'.
+> Task :tartil:compileReleaseJavaWithJavac FAILED
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
+        + "(function(){\n"
+        ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 error
 
-> Task :common:toolbar:lintVitalAnalyzeRelease
-> Task :feature:audio:lintVitalAnalyzeRelease
-
-> Task :mushaf:extractMadaniReleaseAnnotations
-Warning: com.quran.labs.androidquran.view.QuranPageLayout.BorderMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+> Task :mushaf:generateMadaniReleaseLintVitalModel
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
-> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
-   > Kotlin compiler: UNRESOLVED_REFERENCE
-       Kotlin compiler error
-         Unresolved reference 'icon'.
-         Location: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
+          + "(function(){\n"
+          ^
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  1 error
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -88,5 +89,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 45s
-809 actionable tasks: 701 executed, 108 from cache
+BUILD FAILED in 2m 40s
+853 actionable tasks: 746 executed, 107 from cache
