@@ -288,18 +288,6 @@ public class MainActivity extends Activity {
         });
     }
 
-    @Override
-    @Override
-    protected void onResume() {
-        super.onResume();
-        try {
-            if (this.web != null) {
-                this.web.evaluateJavascript("window.__tartilInject&&window.__tartilInject()", null);
-            }
-        } catch (Throwable ignored) {
-        }
-    }
-
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         live = this;
@@ -385,6 +373,12 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         live = this;
+        try {
+            if (this.web != null) {
+                this.web.evaluateJavascript("window.__tartilInject&&window.__tartilInject()", null);
+            }
+        } catch (Throwable ignored) {
+        }
         WebView webView = this.web;
         if (webView != null) {
             try {
