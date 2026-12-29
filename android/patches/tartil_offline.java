@@ -177,7 +177,7 @@ public final class TartilMushafOffline {
     new Thread(new Runnable() {
       @Override
       public void run() {
-        final String width = si.widthParam;
+        final String width = si.getWidthParam();
         final File dir = fu.getQuranImagesDirectory(width);
         final int have = countStored(dir);
         final long est = estimateBytes(activity, fu, width);
@@ -294,7 +294,7 @@ public final class TartilMushafOffline {
     if (activity == null || fu == null || si == null) {
       return;
     }
-    final String width = si.widthParam;
+    final String width = si.getWidthParam();
     final File dir = fu.getQuranImagesDirectory(width);
     if (!dir.exists()) {
       dir.mkdirs();
@@ -478,7 +478,7 @@ public final class TartilMushafOffline {
     if (fu == null || si == null) {
       return;
     }
-    final File dir = fu.getQuranImagesDirectory(si.widthParam);
+    final File dir = fu.getQuranImagesDirectory(si.getWidthParam());
     new Thread(new Runnable() {
       @Override
       public void run() {
