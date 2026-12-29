@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
         + "var t=document.createElement('button');t.type='button';t.className='sc';t.id='tartilMushafTile';"
         + "t.style.gridColumn='1/-1';t.style.flexDirection='row';t.style.justifyContent='space-between';t.style.padding='10px 12px';t.style.gap='8px';"
         + "t.innerHTML='<span style=\"display:flex;align-items:center;gap:10px\"><span class=\"ic-wrap\" style=\"width:40px;height:40px\"><svg class=\"ic\"><use href=\"#i-book\"/></svg></span><span style=\"text-align:right\"><span class=\"l\" style=\"font-size:12.5px;color:#F3EFE3;display:block\">المصحف</span><span class=\"n\" style=\"font-size:10px;margin-top:1px;display:block\">الفهرس · سورة وجزء ومرجعية</span></span></span><span style=\"color:#8B9C93\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M9 6l6 6-6 6\"/></svg></span>';"
-        + "t.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+        + "t.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafPlaying();}catch(x){}});"
         + "sc.insertBefore(t,sc.firstChild);}"
         + "var hero=document.querySelector('.hero');"
         + "var c=document.getElementById('tartilMushafCard');"
@@ -167,17 +167,17 @@ public class MainActivity extends Activity {
     }
 
     public void openMushaf() {
-        // فيه تلاوة شغالة؟ نروح لنفس الموضع اللي بيتقرأ فيه من غير ما نقطع الصوت.
-        // مفيش؟ شاشة الفهرس (سورة/جزء/مرجعيات) زي التطبيق الأصلي.
+        // التاب في البار: jump مباشر لصفحة القراءة اللي هو واقف عليها.
+        openMushafLast();
+    }
+
+    /** زرار المصحف في الشبكة: بيفتح صفحة الشيخ الشغالة بس لو فيه تلاوة شغالة. */
+    public void openMushafPlaying() {
         try {
-            if (isPlaying()) {
-                Intent p = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
-                p.putExtra("page", playingPage());
-                startActivity(p);
-            } else {
-                Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
-                startActivity(i);
+            if (!isPlaying()) {
+                return;
             }
+            openPager(playingPage());
         } catch (Throwable ignored) {
         }
     }
@@ -245,6 +245,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public boolean isPlaying() {
             return MainActivity.this.isPlaying();
+        }
+
+        @JavascriptInterface
+        public void openMushafPlaying() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    MainActivity.this.openMushafPlaying();
+                }
+            });
         }
 
         @JavascriptInterface
