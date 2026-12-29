@@ -264,6 +264,37 @@ if os.path.exists(_audio):
         print("playing state persisted")
     write(_audio, _a)
 
+# ---------- شعار ترتيل في صفحة القراءة ----------
+_mark = """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="28dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#D6B36C" android:pathData="M32,34 L50,34 L50,74 L32,74 Z" />
+    <path android:fillColor="#D6B36C" android:pathData="M58,34 L76,34 L76,74 L58,74 Z" />
+    <path android:fillColor="#D6B36C" android:pathData="M52,32 L56,32 L56,76 L52,76 Z" />
+</vector>
+"""
+write(os.path.join(QURAN, "app", "src", "main", "res", "drawable", "tartil_mark.xml"), _mark)
+
+_lay = os.path.join(QURAN, "app", "src", "main", "res", "layout", "quran_page_activity.xml")
+if os.path.exists(_lay):
+    _l = read(_lay)
+    if "tartil_mark" not in _l:
+        _img = ('  <ImageView\n'
+                '      android:id="@+id/tartil_mark"\n'
+                '      android:layout_width="22dp"\n'
+                '      android:layout_height="26dp"\n'
+                '      android:layout_gravity="top|center_horizontal"\n'
+                '      android:layout_marginTop="2dp"\n'
+                '      android:alpha="0.85"\n'
+                '      android:contentDescription="@null"\n'
+                '      android:src="@drawable/tartil_mark" />\n\n')
+        _idx = _l.rfind("</FrameLayout>")
+        if _idx > 0:
+            _l = _l[:_idx] + _img + _l[_idx:]
+            write(_lay, _l)
+            print("tartil mark added to reading page")
+
 # ---------- قايمة القراء الكاملة (٢٩ قارئ) ----------
 _provider = os.path.join(QURAN, "pages", "madani", "src", "main", "java", "com", "quran",
                          "data", "page", "provider", "madani", "MadaniPageProvider.kt")
