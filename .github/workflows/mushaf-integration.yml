@@ -132,7 +132,7 @@ jobs:
 
       - name: Publish APK to build branch (not the website)
         run: |
-          set -e
+          set -ex
           APK=$(find android/quran/tartil/build/outputs/apk -name '*.apk' | head -1)
           echo "apk=$APK"
           mkdir -p builds
@@ -147,6 +147,7 @@ jobs:
           cat builds/tartil-mushaf-integration.json
           git config user.email "github-actions@users.noreply.github.com"
           git config user.name "github-actions"
+          git reset --hard HEAD || true
           git checkout -B build-artifacts
           git add builds/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.json
           git commit -m "build artifact (not published to site)" || echo "no change"
