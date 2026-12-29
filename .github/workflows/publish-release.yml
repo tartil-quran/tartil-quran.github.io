@@ -1,0 +1,45 @@
+name: publish-release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch built APK from build-artifacts branch
+        run: |
+          set -e
+          BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/build-artifacts/builds"
+          curl -fsSL "$BASE/tartil-mushaf-integration.apk" -o tartil.apk
+          curl -fsSL "$BASE/tartil-mushaf-integration.json" -o meta.json
+          ls -l tartil.apk
+          sha256sum tartil.apk
+          cat meta.json
+      - name: Publish APK and bump version.json
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, datetime
+          meta = json.load(open('meta.json'))
+          version = {"versionName": "2.0.0", "versionCode": 13,
+                     "apk": "/tartil.apk",
+                     "date": datetime.datetime.utcnow().strftime('%Y-%m-%d'),
+                     "sha256": meta.get("sha256"), "run": meta.get("run")}
+          with open('app/version.json', 'w', encoding='utf-8') as f:
+              json.dump(version, f, ensure_ascii=False, separators=(',', ':'))
+          print(open('app/version.json', encoding='utf-8').read())
+          PY
+      - name: Commit
+        run: |
+          set -e
+          git config user.email "github-actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git add tartil.apk app/version.json
+          git commit -m "release: Tartil 2.0.0 (versionCode 13)" || echo "no changes"
+          git pull --rebase --autostash origin main || true
+          git push
