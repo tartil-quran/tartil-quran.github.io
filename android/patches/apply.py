@@ -227,12 +227,13 @@ _audio = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs
 if os.path.exists(_audio):
     _a = read(_audio)
     _a_old = "Intent(appContext, PagerActivity::class.java)"
-    _a_new = ("Intent(appContext, PagerActivity::class.java).apply {\n"
+    _a_new = ("Intent().setClassName(appContext, \"com.tartilquran.app.MainActivity\").apply {\n"
+              "          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)\n"
               "          try {\n"
               "            val q = audioQueue\n"
               "            if (q != null) {\n"
               "              val sa = q.getCurrentPlaybackAyah()\n"
-              "              putExtra(\"page\", quranInfo.getPageFromSuraAyah(sa.sura, sa.ayah))\n"
+              "              putExtra(\"mushafPage\", quranInfo.getPageFromSuraAyah(sa.sura, sa.ayah))\n"
               "            }\n"
               "          } catch (t: Throwable) {\n"
               "          }\n"
