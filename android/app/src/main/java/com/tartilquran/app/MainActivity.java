@@ -73,6 +73,8 @@ public class MainActivity extends Activity {
         + "if(!c.__bound){c.__bound=1;c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafLast();}catch(x){}});}"
         + "try{if(TartilApp.isPlaying())c.classList.add('playing');else c.classList.remove('playing');}catch(x){}"
         + "if(fresh){hero.parentNode.insertBefore(c,hero);}}"
+        + "var mp=document.getElementById('miniPlay');var hb=document.querySelector('.hero .play');"
+        + "if(mp&&hb&&hb.innerHTML!==mp.innerHTML){hb.innerHTML=mp.innerHTML;}"
         + "}"
         + "if(!document.getElementById('tartilStyle')){var st=document.createElement('style');st.id='tartilStyle';"
         + "st.textContent='#tartilMushafCard .tartil-wave{display:none;align-items:flex-end;gap:2px;height:12px;margin-inline-start:6px;vertical-align:middle}'"
