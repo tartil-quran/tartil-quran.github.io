@@ -227,7 +227,7 @@ _audio = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs
 if os.path.exists(_audio):
     _a = read(_audio)
     _a_old = "Intent(appContext, PagerActivity::class.java)"
-    _a_new = ("Intent().setClassName(appContext, \"com.tartilquran.app.MainActivity\").apply {\n"
+    _a_new = ("Intent().setClassName(appContext, \"com.tartilquran.app.HomeActivity\").apply {\n"
               "          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)\n"
               "          try {\n"
               "            val q = audioQueue\n"
@@ -717,6 +717,264 @@ public class TartilApplication extends QuranApplication {
         _f.write(_icon_png)
     print("tartil notification icon + themes written")
 
+    # ---------- الشاشة الأولى (اختيار المصحف / التطبيق القديم) ----------
+    import json as _json
+    _repo = os.path.dirname(os.path.dirname(SHELL)) if SHELL else ""
+    _stat_total = "171,209"
+    _stat_reciters = "1,377"
+    _stat_riwayat = "29"
+    try:
+        _data = os.path.join(_repo, "data")
+        _idx = os.path.join(_data, "index.json")
+        if os.path.exists(_idx):
+            _reciters = _json.load(open(_idx, encoding="utf-8"))
+            _stat_reciters = format(len(_reciters), ",")
+        _total = 0
+        _riwayat = set()
+        for _i in range(1, 9):
+            _f = os.path.join(_data, "records-%d.json" % _i)
+            if not os.path.exists(_f):
+                continue
+            _recs = _json.load(open(_f, encoding="utf-8"))
+            for _name, _rows in _recs.items():
+                _total += len(_rows)
+                for _row in _rows:
+                    try:
+                        _riwayat.add(_row[1])
+                    except Exception:
+                        pass
+        if _total:
+            _stat_total = format(_total, ",")
+        if _riwayat:
+            _stat_riwayat = str(len(_riwayat))
+        print("stats:", _stat_total, _stat_reciters, _stat_riwayat)
+    except Exception as _e:
+        print("WARN stats:", _e)
+
+    _home_src = """package com.tartilquran.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** الشاشة الأولى: اختيار المصحف أو التطبيق القديم + داش بورد أرقام المكتبة. */
+public class HomeActivity extends Activity {
+
+    private static final String STAT_TOTAL = "__STAT_TOTAL__";
+    private static final String STAT_RECITERS = "__STAT_RECITERS__";
+    private static final String STAT_RIWAYAT = "__STAT_RIWAYAT__";
+
+    private int dp(float v) {
+        return Math.round(getResources().getDisplayMetrics().density * v);
+    }
+
+    private GradientDrawable cardBg() {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(Color.parseColor("#13221D"));
+        g.setCornerRadius(dp(20));
+        g.setStroke(dp(1), Color.parseColor("#2E4A3C"));
+        return g;
+    }
+
+    private View card(String title, String subtitle, final Runnable action) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(cardBg());
+        box.setPadding(dp(18), dp(16), dp(18), dp(16));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = dp(14);
+        box.setLayoutParams(lp);
+
+        TextView t = new TextView(this);
+        t.setText(title);
+        t.setTextColor(Color.parseColor("#D6B36C"));
+        t.setTextSize(19f);
+        t.setTypeface(t.getTypeface(), Typeface.BOLD);
+        box.addView(t);
+
+        TextView s = new TextView(this);
+        s.setText(subtitle);
+        s.setTextColor(Color.parseColor("#8B9C93"));
+        s.setTextSize(12.5f);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        slp.topMargin = dp(4);
+        s.setLayoutParams(slp);
+        box.addView(s);
+
+        box.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    action.run();
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        return box;
+    }
+
+    private View statCell(String value, String label) {
+        LinearLayout cell = new LinearLayout(this);
+        cell.setOrientation(LinearLayout.VERTICAL);
+        cell.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        cell.setLayoutParams(lp);
+
+        TextView v = new TextView(this);
+        v.setText(value);
+        v.setTextColor(Color.parseColor("#D6B36C"));
+        v.setTextSize(14f);
+        v.setTypeface(v.getTypeface(), Typeface.BOLD);
+        v.setGravity(Gravity.CENTER);
+        cell.addView(v);
+
+        TextView l = new TextView(this);
+        l.setText(label);
+        l.setTextColor(Color.parseColor("#8B9C93"));
+        l.setTextSize(10f);
+        l.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        llp.topMargin = dp(2);
+        l.setLayoutParams(llp);
+        cell.addView(l);
+        return cell;
+    }
+
+    private View statsRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(cardBg());
+        row.setPadding(dp(8), dp(14), dp(8), dp(14));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(4);
+        row.setLayoutParams(lp);
+
+        row.addView(statCell(STAT_TOTAL, "تلاوة"));
+        row.addView(statCell(STAT_RECITERS, "قارئ"));
+        row.addView(statCell("114", "سورة"));
+        row.addView(statCell("30", "جزء"));
+        row.addView(statCell(STAT_RIWAYAT, "رواية"));
+        return row;
+    }
+
+    private void openMushafAt(int page) {
+        try {
+            startActivity(new Intent(this, com.quran.labs.androidquran.ui.QuranActivity.class)
+                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
+        } catch (Throwable ignored) {
+        }
+        try {
+            Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
+            i.putExtra("page", page);
+            startActivity(i);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.parseColor("#0B1512"));
+        root.setGravity(Gravity.CENTER_VERTICAL);
+        root.setPadding(dp(20), dp(26), dp(20), dp(26));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(0, 0, 0, dp(6));
+
+        ImageView mark = new ImageView(this);
+        mark.setImageResource(R.drawable.ic_launcher_foreground);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(34), dp(40));
+        mlp.setMarginEnd(dp(10));
+        mark.setLayoutParams(mlp);
+        header.addView(mark);
+
+        TextView brand = new TextView(this);
+        brand.setText("Tartil");
+        brand.setTextColor(Color.parseColor("#F3EFE3"));
+        brand.setTextSize(26f);
+        brand.setTypeface(brand.getTypeface(), Typeface.BOLD);
+        header.addView(brand);
+        root.addView(header);
+
+        TextView sub = new TextView(this);
+        sub.setText("مكتبة تلاوات صوتية");
+        sub.setTextColor(Color.parseColor("#8B9C93"));
+        sub.setTextSize(13f);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.bottomMargin = dp(22);
+        sub.setLayoutParams(subLp);
+        root.addView(sub);
+
+        root.addView(card("المصحف", "قراءة المصحف، الفهرس، والتلاوات", new Runnable() {
+            @Override
+            public void run() {
+                startActivity(new Intent(HomeActivity.this,
+                        com.quran.labs.androidquran.ui.QuranActivity.class));
+            }
+        }));
+
+        root.addView(card("التطبيق القديم", "ترتيل نسخة 1.3.5", new Runnable() {
+            @Override
+            public void run() {
+                startActivity(new Intent(HomeActivity.this, MainActivity.class));
+            }
+        }));
+
+        root.addView(statsRow());
+
+        setContentView(root);
+
+        // جاي من إشعار التلاوة؟ نفتح الفهرس ثم صفحة الشيخ
+        try {
+            int pg = getIntent().getIntExtra("mushafPage", -1);
+            if (pg > 0) {
+                getIntent().removeExtra("mushafPage");
+                openMushafAt(pg);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        try {
+            int pg = intent.getIntExtra("mushafPage", -1);
+            if (pg > 0) {
+                intent.removeExtra("mushafPage");
+                openMushafAt(pg);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+}
+"""
+    _home_src = _home_src.replace("__STAT_TOTAL__", _stat_total)
+    _home_src = _home_src.replace("__STAT_RECITERS__", _stat_reciters)
+    _home_src = _home_src.replace("__STAT_RIWAYAT__", _stat_riwayat)
+    write(os.path.join(dst, "src", "main", "java", "com", "tartilquran", "app", "HomeActivity.java"), _home_src)
+
     man = read(os.path.join(dst, "src", "main", "AndroidManifest.xml"))
     man = man.replace(
         '<manifest xmlns:android="http://schemas.android.com/apk/res/android">',
@@ -754,6 +1012,29 @@ public class TartilApplication extends QuranApplication {
         '        android:hardwareAccelerated="true">\n' + wm,
         1,
     )
+    # الشاشة الأولى هي اللي بتفتح، والمصحف/التطبيق القديم شاشتين تحتها
+    _main_re = re.compile(r'\s*<activity\s+android:name="\.MainActivity".*?</activity>', re.S)
+    _home_activity = (
+        '\n        <activity\n'
+        '            android:name=".HomeActivity"\n'
+        '            android:theme="@style/TartilTheme"\n'
+        '            android:exported="true">\n'
+        '            <intent-filter>\n'
+        '                <action android:name="android.intent.action.MAIN"/>\n'
+        '                <category android:name="android.intent.category.LAUNCHER"/>\n'
+        '            </intent-filter>\n'
+        '        </activity>\n'
+        '        <activity\n'
+        '            android:name=".MainActivity"\n'
+        '            android:theme="@style/TartilTheme"\n'
+        '            android:exported="false"\n'
+        '            android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize"\n'
+        '            android:launchMode="singleTask" />\n'
+    )
+    if _main_re.search(man):
+        man = _main_re.sub(_home_activity, man, count=1)
+        print("home activity wired as launcher")
+
     write(os.path.join(dst, "src", "main", "AndroidManifest.xml"), man)
 
 print("patched:", QURAN)
