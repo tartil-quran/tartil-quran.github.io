@@ -68,11 +68,26 @@ public class MainActivity extends Activity {
         + "var key=lp+'|'+(ready?1:0);"
         + "if(c.getAttribute('data-k')!==key){c.setAttribute('data-k',key);"
         + "c.innerHTML='<div class=\"glow\"></div><div class=\"art\">'+artInner+'</div>"
-        + "<div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">وقفت في صفحة '+lp+'</div><div class=\"s\">'+sn+' · جزء '+jz+'</div></div>';}"
+        + "<div class=\"info\"><div class=\"k\">المصحف<span class=\"tartil-wave\"><i></i><i></i><i></i><i></i><i></i></span></div><div class=\"h\">وقفت في صفحة '+lp+'</div><div class=\"s\">'+sn+' · جزء '+jz+'</div></div>';}"
         + "if(!c.__bound){c.__bound=1;c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafLast();}catch(x){}});}"
+        + "try{if(TartilApp.isPlaying())c.classList.add('playing');else c.classList.remove('playing');}catch(x){}"
         + "if(fresh){hero.parentNode.insertBefore(c,hero);}}"
         + "}"
+        + "if(!document.getElementById('tartilStyle')){var st=document.createElement('style');st.id='tartilStyle';"
+        + "st.textContent='#tartilMushafCard .tartil-wave{display:none;align-items:flex-end;gap:2px;height:12px;margin-inline-start:6px;vertical-align:middle}'"
+        + "+'#tartilMushafCard.playing .tartil-wave{display:inline-flex}'"
+        + "+'#tartilMushafCard .tartil-wave i{width:3px;border-radius:2px;background:#D6B36C;height:5px;animation:tartilEq .85s ease-in-out infinite alternate}'"
+        + "+'#tartilMushafCard .tartil-wave i:nth-child(2){animation-delay:.15s}'"
+        + "+'#tartilMushafCard .tartil-wave i:nth-child(3){animation-delay:.3s}'"
+        + "+'#tartilMushafCard .tartil-wave i:nth-child(4){animation-delay:.45s}'"
+        + "+'#tartilMushafCard .tartil-wave i:nth-child(5){animation-delay:.6s}'"
+        + "+'@keyframes tartilEq{from{height:4px}to{height:12px}}';"
+        + "document.head.appendChild(st);}"
         + "window.__tartilInject=inject;inject();"
+        + "if(!window.__tartilWaveTimer){window.__tartilWaveTimer=setInterval(function(){var el=document.getElementById('tartilMushafCard');if(!el)return;"
+        + "var pl=false;try{pl=TartilApp.isPlaying();}catch(x){}"
+        + "if(pl&&!el.classList.contains('playing'))el.classList.add('playing');"
+        + "else if(!pl&&el.classList.contains('playing'))el.classList.remove('playing');},900);}"
         + "var mo=new MutationObserver(function(){if(window.__tartilBusy)return;clearTimeout(window.__tartilT);window.__tartilT=setTimeout(inject,400);});"
         + "mo.observe(document.body,{childList:true,subtree:true});"
         + "})()";
@@ -228,6 +243,11 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public int lastPage() {
             return MainActivity.this.lastMushafPage();
+        }
+
+        @JavascriptInterface
+        public boolean isPlaying() {
+            return MainActivity.this.isPlaying();
         }
 
         @JavascriptInterface
