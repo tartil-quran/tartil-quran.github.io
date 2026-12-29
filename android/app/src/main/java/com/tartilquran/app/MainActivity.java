@@ -174,7 +174,7 @@ public class MainActivity extends Activity {
             if (isPlaying()) {
                 openPager(playingPage());
             } else {
-                startActivity(new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class));
+                startActivity(new Intent(this, com.quran.labs.androidquran.ui.QuranActivity.class));
             }
         } catch (Throwable ignored) {
         }
@@ -475,7 +475,7 @@ public class MainActivity extends Activity {
      */
     public void openPager(int page) {
         try {
-            Intent idx = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
+            Intent idx = new Intent(this, com.quran.labs.androidquran.ui.QuranActivity.class);
             idx.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
             startActivity(idx);
         } catch (Throwable ignored) {
