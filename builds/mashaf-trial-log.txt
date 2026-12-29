@@ -1,66 +1,325 @@
 commit: 447e3d2355334a59f2f8a15b5bef36261d847ec1
 patch: success
 build: success
-date: 2026-12-28T23:19:25Z
+date: 2026-12-29T01:08:41Z
 --- patch log ---
 buildconfig literals replaced in 4 files
+removed mipmap-anydpi-v26
+removed mipmap-anydpi-v33
+removed icon ./app/src/main/res/mipmap-hdpi/ic_launcher.png
+removed icon ./app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+removed icon ./app/src/main/res/mipmap-mdpi/ic_launcher.png
+removed icon ./app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+removed icon ./app/src/main/res/mipmap-xhdpi/ic_launcher.png
+removed icon ./app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+removed icon ./app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+removed icon ./app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+removed icon ./app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+removed icon ./app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+about.xml replaced
+lastPage persistence added
 patched: .
 patch_exit=0
 18:include(":mushaf")
 19:project(":mushaf").projectDir = file("app")
 --- build log ---
-Fetching distribution.
-Downloading https://services.gradle.org/distributions/gradle-9.8.2-bin.zip
-..............10%..............20%...............30%..............40%...............50%..............60%...............70%..............80%...............90%..............100%
 
-Welcome to Gradle 9.8.2!
+> Task :feature:autoquran:compileReleaseKotlin
+w: The argument '-Xjvm-default' is deprecated since Kotlin 2.2.0. It will be removed in one of the future releases. Use `-jvm-default` instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/BrowsableSurahBuilder.kt:17:29 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/QariArtworkProvider.kt:23:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/feature/autoquran/src/main/java/com/quran/labs/feature/autoquran/common/RecentQariManager.kt:12:25 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
 
-Here are the highlights of this release:
- - Java 27 support
- - Maven mirror settings reuse
- - Linked problem locations in build output
+> Task :feature:downloadmanager:bundleLibCompileToJarRelease
+> Task :feature:autoquran:compileReleaseJavaWithJavac NO-SOURCE
+> Task :feature:autoquran:bundleLibCompileToJarRelease
+> Task :mushaf:verifyMadaniReleaseResources
+> Task :mushaf:kspMadaniReleaseKotlin
 
-For more details see https://docs.gradle.org/9.8.2/release-notes.html
+> Task :mushaf:extractMadaniReleaseAnnotations
+Warning: com.quran.labs.androidquran.view.QuranPageLayout.BorderMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
+Warning: com.quran.labs.androidquran.ui.translation.TranslationViewRow.Type: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
+> Task :mushaf:compileMadaniReleaseKotlin
+w: The argument '-Xjvm-default' is deprecated since Kotlin 2.2.0. It will be removed in one of the future releases. Use `-jvm-default` instead.
+w: Opt-in requirement marker 'androidx.compose.material.ExperimentalMaterialApi' is unresolved. Make sure it's present in the module dependencies.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/QuranDataActivity.kt:106:5 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/QuranDataActivity.kt:151:7 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/QuranDataActivity.kt:176:23 'static fun getExternalFilesDirs(p0: Context, p1: String?): Array<(out) File!>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/SearchActivity.kt:173:7 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/SearchActivity.kt:189:7 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/SearchActivity.kt:315:26 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/SearchActivity.kt:399:31 'static fun fromHtml(p0: String!): Spanned!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/core/worker/QuranWorkerFactory.kt:11:26 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/core/worker/QuranWorkerFactory.kt:12:36 Using the desugared `Provider<T>` type is discouraged. Prefer the function syntax form `() -> T` instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/AyahInfoDatabaseProvider.kt:10:32 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/QuranDisplayData.kt:17:24 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/data/TimingRepository.kt:18:24 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/database/AudioDatabaseVersionChecker.kt:6:35 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/database/BookmarksDBAdapter.kt:18:26 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/database/DatabaseHandler.kt:144:12 'fun getVerses(minSura: Int, minAyah: Int, maxSura: Int, maxAyah: Int, table: String): Cursor?' is deprecated. use {@link #getVerses(VerseRange, int)} instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/database/TranslationsDBAdapterImpl.kt:19:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/database/TranslationsDaoImpl.kt:15:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/component/application/ApplicationComponent.kt [Metro/SuspiciousUnusedMultibinding] Synthetic multibinding Set<AyahActionFragmentProvider> is
+    unused but has 1 source binding(s)
 
-FAILURE: Build failed with an exception.
+      file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/module/activity/PagerActivityModule.kt:57:3
+        @Provides @ElementsIntoSet fun provideAdditionalAyahPanels(): kotlin.collections.Set<com.quran.mobile.di.AyahActionFragmentProvider>
 
-* Where:
-Build file '/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build.gradle.kts' line: 1
+  help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+  note: Set<AyahActionFragmentProvider> is used in the following child graph scope(s):
+        com.quran.data.di.QuranReadingScope. These bindings may need to be contributed to one of
+        those scopes instead.
+  docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
 
-* What went wrong:
-Error resolving plugin [id: 'com.android.application', version: '9.4.1', apply: false]
-> A problem occurred configuring project ':build-logic:convention'.
-   > Could not resolve all artifacts for configuration 'classpath'.
-      > Could not find org.jetbrains.kotlin:kotlin-stdlib:2.4.10.
-        Searched in the following locations:
-          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-stdlib/2.4.10/kotlin-stdlib-2.4.10.pom
-        Required by:
-            buildscript of project ':build-logic:convention'
-            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
-      > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.10.
-        Required by:
-            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
-         > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.10.
-            > Could not parse POM https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.4.10/kotlin-gradle-plugin-2.4.10.pom
-               > Could not find org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.10.
-                 Searched in the following locations:
-                   - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.10/kotlin-gradle-plugins-bom-2.4.10.pom
-      > Could not find org.jetbrains.kotlin:kotlin-gradle-plugin-api:2.4.10.
-        Searched in the following locations:
-          - https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugin-api/2.4.10/kotlin-gradle-plugin-api-2.4.10.pom
-        Required by:
-            buildscript of project ':build-logic:convention' > org.gradle.kotlin.kotlin-dsl:org.gradle.kotlin.kotlin-dsl.gradle.plugin:6.7.6 > org.gradle.kotlin:gradle-kotlin-dsl-plugins:6.7.6
-> There are 2 more failures with identical causes.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/component/application/ApplicationComponent.kt [Metro/SuspiciousUnusedMultibinding] Synthetic multibinding Set<AyahActionFragmentProvider> is
+    unused but has 1 source binding(s)
 
-* Try:
-> If the artifact you are trying to retrieve can be found in the repository but without metadata in 'Maven POM' format, you need to adjust the 'metadataSources { ... }' of the repository declaration.
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
+      file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/module/activity/PagerActivityModule.kt:57:3
+        @Provides @ElementsIntoSet fun provideAdditionalAyahPanels(): kotlin.collections.Set<com.quran.mobile.di.AyahActionFragmentProvider>
 
-BUILD FAILED in 19s
-exit=1
+  help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+  docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
+
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/component/application/ApplicationComponent.kt:55:11 [Metro/SuspiciousUnusedMultibinding] Synthetic multibinding Set<ExtraScreenProvider> is unused but
+    has 1 source binding(s)
+
+      file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/module/application/ApplicationModule.kt:124:3
+        @Provides @ElementsIntoSet fun provideExtraScreens(): kotlin.collections.Set<com.quran.mobile.di.ExtraScreenProvider>
+
+  help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+  docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
+
+[Metro/SuspiciousUnusedMultibinding] Synthetic multibinding Set<ImageDrawHelper> is unused but has 1
+    source binding(s)
+
+      No source location available - declared at
+          com.quran.data.page.provider.QuranDataModule.provideImageDrawHelpers
+        @ElementsIntoSet fun provideImageDrawHelpers(): kotlin.collections.Set<com.quran.page.common.draw.ImageDrawHelper>
+
+  help: did you possibly bind them to the wrong type or contribute them to the wrong scope?
+  docs: https://zacsweers.github.io/metro/latest/diagnostics/#suspiciousunusedmultibinding
+
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/module/application/ApplicationModule.kt:46:14 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/di/module/application/ApplicationModule.kt:52:13 'fun getRealSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/feature/reading/bridge/DownloadBridge.kt:12:22 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/feature/reading/presenter/AudioPresenter.kt:24:22 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/feature/reading/presenter/RecentPagePresenter.kt:15:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/feature/reading/presenter/recitation/PagerActivityRecitationPresenter.kt:32:40 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkImportExportModel.kt:19:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkImportExportModel.kt:22:30 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkImportExportModel.kt:32:52 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkImportExportModel.kt:58:52 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkJsonModel.kt:11:34 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkModel.kt:22:26 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/BookmarkModel.kt:23:35 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/RecentPageModel.kt:19:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/bookmark/RecentPageModel.kt:20:35 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/quran/CoordinatesModel.kt:17:24 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/translation/ArabicDatabaseUtils.kt:24:32 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/translation/ArabicDatabaseUtils.kt:58:41 'fun getVerses(minSura: Int, minAyah: Int, maxSura: Int, maxAyah: Int, table: String): Cursor?' is deprecated. use {@link #getVerses(VerseRange, int)} instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/model/translation/TranslationModelImpl.kt:18:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/pageselect/PageSelectActivity.kt:41:33 'val defaultDisplay: Display!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/pageselect/PageSelectPresenter.kt:17:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/pageselect/PageSelectPresenter.kt:25:30 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/QuranImportPresenter.kt:33:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/QuranImportPresenter.kt:36:30 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/QuranImportPresenter.kt:48:47 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/AddTagDialogPresenter.kt:10:29 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/AddTagDialogPresenter.kt:11:49 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/AddTagDialogPresenter.kt:43:21 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/AddTagDialogPresenter.kt:47:23 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarkPresenter.kt:31:30 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarkPresenter.kt:32:30 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarkPresenter.kt:34:36 Using the desugared `Provider<T>` type is discouraged. Prefer the function syntax form `() -> T` instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarkPresenter.kt:433:21 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarkPresenter.kt:438:23 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/BookmarksContextualModePresenter.kt:15:40 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/TagBookmarkPresenter.kt:16:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/bookmark/TagBookmarkPresenter.kt:16:89 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/JuzListPresenter.kt:9:24 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/QuranDataPresenter.kt:41:26 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/QuranDataPresenter.kt:246:21 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/QuranDataPresenter.kt:250:23 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/QuranEventLogger.kt:10:24 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/data/QuranIndexEventLoggerImpl.kt:7:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/quran/QuranPagePresenter.kt:22:26 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/quran/QuranPagePresenter.kt:36:21 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/quran/QuranPagePresenter.kt:44:23 The corresponding parameter in the supertype 'Presenter' is named 'what'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/quran/ayahtracker/AyahTrackerPresenter.kt:55:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/BaseTranslationPresenter.kt:72:9 'fun <T> CoroutineScope.async(context: Job, start: CoroutineStart = ..., block: suspend CoroutineScope.() -> T): Deferred<T>' is deprecated. Passing a Job to coroutine builders breaks structured concurrency, leading to hard-to-diagnose errors. This pattern should be avoided. This overload will be deprecated with an error in the future.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/BaseTranslationPresenter.kt:78:20 'fun <T> CoroutineScope.async(context: Job, start: CoroutineStart = ..., block: suspend CoroutineScope.() -> T): Deferred<T>' is deprecated. Passing a Job to coroutine builders breaks structured concurrency, leading to hard-to-diagnose errors. This pattern should be avoided. This overload will be deprecated with an error in the future.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/InlineTranslationPresenter.kt:16:34 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/TranslationManagerPresenter.kt:39:40 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/TranslationManagerPresenter.kt:134:69 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ResponseBody'.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translation/TranslationPresenter.kt:17:28 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/presenter/translationlist/TranslationListPresenterImpl.kt:14:36 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:139:38 'class MediaSessionCompat : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:299:40 'class MediaButtonReceiver : BroadcastReceiver' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:300:20 'constructor(p0: Context, p1: String, p2: ComponentName?, p3: PendingIntent?): MediaSessionCompat' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:327:65 'class Callback : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:379:40 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:405:29 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:417:7 'class MediaButtonReceiver : BroadcastReceiver' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:459:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:642:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:651:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:659:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:703:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:728:14 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:752:27 'class MediaMetadataCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:752:47 'constructor(): MediaMetadataCompat.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:753:18 'class MediaMetadataCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:754:18 'class MediaMetadataCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:758:9 'class MediaMetadataCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:765:9 'class MediaMetadataCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:810:7 'fun stopForeground(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:935:16 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:980:19 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:980:39 'constructor(): PlaybackStateCompat.Builder' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:984:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:985:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:986:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:987:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:988:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:989:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:990:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:992:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:993:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:994:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:995:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:996:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:997:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:998:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1000:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1001:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1003:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1004:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1006:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1007:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1008:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1009:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1010:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1011:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1013:7 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1014:9 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1015:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1016:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1017:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1018:13 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1020:17 'class PlaybackStateCompat : Any, Parcelable' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1254:30 'class NotificationCompat : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1254:49 'constructor(): NotificationCompat.MediaStyle' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1317:30 'class NotificationCompat : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/AudioService.kt:1317:49 'constructor(): NotificationCompat.MediaStyle' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/QuranDownloadService.kt:58:42 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/QuranDownloadService.kt:100:35 'static field WIFI_MODE_FULL: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/QuranDownloadService.kt:108:24 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/service/util/DownloadStarter.kt:18:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:801:23 'static field SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:802:17 'static field SYSTEM_UI_FLAG_LAYOUT_STABLE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:803:17 'static field SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:805:30 'static field SYSTEM_UI_FLAG_LOW_PROFILE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:806:19 'static field SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:807:19 'static field SYSTEM_UI_FLAG_HIDE_NAVIGATION: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:808:19 'static field SYSTEM_UI_FLAG_IMMERSIVE: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:810:15 'var systemUiVisibility: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:833:17 'fun setOnSystemUiVisibilityChangeListener(p0: View.OnSystemUiVisibilityChangeListener!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:834:39 'static field SYSTEM_UI_FLAG_FULLSCREEN: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:841:15 'fun setOnSystemUiVisibilityChangeListener(p0: View.OnSystemUiVisibilityChangeListener!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:877:9 'class PreferenceManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:877:27 'static fun getDefaultSharedPreferences(p0: Context!): SharedPreferences!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:1169:19 'class PreferenceManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:1169:37 'static fun getDefaultSharedPreferences(p0: Context!): SharedPreferences!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:1192:19 'class PreferenceManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:1193:10 'static fun getDefaultSharedPreferences(p0: Context!): SharedPreferences!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/PagerActivity.kt:1702:32 The corresponding parameter in the supertype 'AudioBarListener' is named 'stopDownload'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/QuranActivity.kt:505:7 'constructor(p0: FragmentManager): FragmentPagerAdapter' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/QuranActivity.kt:505:7 'class FragmentPagerAdapter : PagerAdapter' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/TranslationManagerActivity.kt:157:7 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/TranslationManagerActivity.kt:345:7 'class LocalBroadcastManager : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/AddTagDialog.kt:96:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/AddTagDialog.kt:97:11 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/AyahPlaybackFragment.kt:145:55 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:48:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:107:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:108:11 'fun onCreateOptionsMenu(p0: Menu, p1: MenuInflater): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:115:11 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:134:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:140:40 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:146:40 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:171:18 'fun onOptionsItemSelected(p0: MenuItem): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:175:36 Unnecessary safe call on a non-null receiver of type 'BookmarkUIConverter'.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:253:28 Unnecessary safe call on a non-null receiver of type 'BookmarkPresenter'.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:262:39 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/BookmarksFragment.kt:264:39 'fun getColor(p0: Int): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/JumpFragment.kt:201:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/JumpFragment.kt:202:11 'fun onActivityCreated(p0: Bundle?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/JumpFragment.kt:282:32 Unchecked cast of 'Any!' to 'List<String>'.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:135:9 'fun startActivityForResult(p0: Intent!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:276:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:277:11 'fun onActivityResult(p0: Int, p1: Int, p2: Intent?): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:433:29 'class ProgressDialog : AlertDialog' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:433:46 'constructor(p0: Context!): ProgressDialog' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranAdvancedSettingsFragment.kt:434:11 'fun setMessage(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranPageFragment.kt:79:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/QuranPageFragment.kt:187:39 The corresponding parameter in the supertype 'QuranPageScreen' is named 'coordinates'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/fragment/TranslationFragment.kt:60:5 'fun setHasOptionsMenu(p0: Boolean): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/BookmarkUIConverter.kt:10:27 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/QuranPageLoader.kt:16:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/helpers/QuranRowFactory.kt:11:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/ui/util/ToastCompat.kt:32:13 'var view: View?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/AudioUtils.kt:17:18 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/ImageUtil.kt:13:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranFileUtils.kt:38:22 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranFileUtils.kt:121:62 Elvis operator (?:) always returns the left operand of non-nullable type 'File'.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranPartialPageChecker.kt:8:31 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranScreenInfo.kt:12:23 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/QuranScreenInfo.kt:26:13 'fun getSize(p0: Point!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/SettingsImpl.kt:18:20 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/ShareUtil.kt:24:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/StorageUtils.kt:52:50 'static fun getExternalFilesDirs(p0: Context, p1: String?): Array<(out) File!>' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/util/UrlUtil.kt:8:15 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightsDrawer.kt:143:14 'fun clipRect(p0: RectF, p1: Region.Op): Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/InlineTranslationView.kt:123:14 'fun setTextAppearance(p0: Context!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/JuzView.kt:100:16 This declaration overrides a deprecated member but is not marked as deprecated itself. Add the '@Deprecated' annotation or suppress the diagnostic.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidget.kt:61:14 'fun setRemoteAdapter(p0: Int, p1: Intent!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetListProvider.kt:34:36 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetListProvider.kt:43:57 'class BookmarksDBAdapter : Any' is deprecated. Use BookmarksDao instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetSubscriber.kt:21:33 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetSubscriber.kt:23:30 'class BookmarkModel : Any' is deprecated.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetUpdater.kt:26:34 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/widget/BookmarksWidgetUpdater.kt:39:24 'fun notifyAppWidgetViewDataChanged(p0: IntArray!, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/AudioUpdateWorker.kt:126:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/MissingPageDownloadWorker.kt:90:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+w: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/worker/PartialPageCheckingWorker.kt:102:17 There is only one @Inject-annotated constructor. Consider moving the annotation to the class instead.
+
+> Task :mushaf:compileMadaniReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
+> Task :mushaf:mergeMadaniReleaseConsumerProguardFiles
+> Task :mushaf:processMadaniReleaseJavaRes
+> Task :mushaf:mergeMadaniReleaseJavaResource
+> Task :mushaf:syncMadaniReleaseLibJars
+> Task :mushaf:bundleMadaniReleaseAar
+> Task :mushaf:assembleMadaniRelease
+> Task :mushaf:assembleMadani
+> Task :mushaf:assembleRelease
+> Task :mushaf:assemble
+
+[Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 44s
+291 actionable tasks: 226 executed, 65 from cache
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+exit=0
