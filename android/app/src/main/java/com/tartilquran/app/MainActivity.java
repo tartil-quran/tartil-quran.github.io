@@ -480,8 +480,17 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    /** يفتح شاشة القراءة على صفحة محددة. */
+    /**
+     * يفتح شاشة القراءة على صفحة محددة، وبيسيب فهرس المصحف على الستاك تحتها
+     * عشان الرجوع من القراءة يرجّع للفهرس، ومن الفهرس للرئيسية — مهما كانت نقطة الدخول.
+     */
     public void openPager(int page) {
+        try {
+            Intent idx = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
+            idx.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            startActivity(idx);
+        } catch (Throwable ignored) {
+        }
         try {
             Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
             i.putExtra("page", page);
