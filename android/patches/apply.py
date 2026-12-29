@@ -276,57 +276,8 @@ _mark = """<?xml version="1.0" encoding="utf-8"?>
 """
 write(os.path.join(QURAN, "app", "src", "main", "res", "drawable", "tartil_mark.xml"), _mark)
 
-_lay = os.path.join(QURAN, "app", "src", "main", "res", "layout", "quran_page_activity.xml")
-if os.path.exists(_lay):
-    _l = read(_lay)
-    if "tartil_brand" not in _l:
-        _brand = ("""  <LinearLayout
-      android:id="@+id/tartil_brand"
-      android:layout_width="wrap_content"
-      android:layout_height="34dp"
-      android:layout_gravity="top|start"
-      android:layout_marginStart="10dp"
-      android:layout_marginTop="8dp"
-      android:orientation="horizontal"
-      android:gravity="center_vertical"
-      android:paddingStart="10dp"
-      android:paddingEnd="10dp"
-      android:background="@drawable/tartil_brand_bg"
-      android:elevation="3dp"
-      android:alpha="0.96">
-
-    <ImageView
-        android:layout_width="20dp"
-        android:layout_height="24dp"
-        android:contentDescription="@null"
-        android:src="@drawable/tartil_mark" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="7dp"
-        android:text="Tartil"
-        android:textColor="#F3EFE3"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:fontFamily="sans-serif-medium" />
-  </LinearLayout>
-
-""")
-        _idx = _l.rfind("</FrameLayout>")
-        if _idx > 0:
-            _l = _l[:_idx] + _brand + _l[_idx:]
-            write(_lay, _l)
-            print("tartil brand pill added to reading page")
-
-_bg = """<?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#0C1713" />
-    <corners android:radius="17dp" />
-    <stroke android:width="1dp" android:color="#2E4A3C" />
-</shape>
-"""
-write(os.path.join(QURAN, "app", "src", "main", "res", "drawable", "tartil_brand_bg.xml"), _bg)
+# شريط «Tartil» على صفحة القراءة اتشال (المستخدم مش عايزه)
+print("brand pill removed")
 
 # ---------- قايمة القراء الكاملة (٢٩ قارئ) ----------
 _provider = os.path.join(QURAN, "pages", "madani", "src", "main", "java", "com", "quran",
@@ -803,14 +754,14 @@ public class HomeActivity extends Activity {
     private View iconCircle(int resId) {
         LinearLayout circle = new LinearLayout(this);
         circle.setGravity(Gravity.CENTER);
-        circle.setBackground(round(Color.parseColor("#1C3A2E"), 16, Color.parseColor("#3A5A48")));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(48), dp(48));
-        lp.setMarginEnd(dp(14));
+        circle.setBackground(round(Color.parseColor("#1F4033"), 20, Color.parseColor("#3F6350")));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(72), dp(72));
+        lp.setMarginEnd(dp(18));
         circle.setLayoutParams(lp);
 
         ImageView icon = new ImageView(this);
         icon.setImageResource(resId);
-        circle.addView(icon, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        circle.addView(icon, new LinearLayout.LayoutParams(dp(40), dp(40)));
         return circle;
     }
 
@@ -818,11 +769,16 @@ public class HomeActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.HORIZONTAL);
         box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setBackground(round(CARD, 22, STROKE));
-        box.setPadding(dp(16), dp(16), dp(16), dp(16));
+        GradientDrawable bg = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.parseColor("#18342C"), Color.parseColor("#101E19")});
+        bg.setCornerRadius(dp(30));
+        bg.setStroke(dp(1), Color.parseColor("#375441"));
+        box.setBackground(bg);
+        box.setElevation(dp(4));
+        box.setPadding(dp(24), dp(24), dp(24), dp(24));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(14);
+        lp.bottomMargin = dp(16);
         box.setLayoutParams(lp);
 
         box.addView(iconCircle(iconRes));
@@ -836,14 +792,14 @@ public class HomeActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(title);
         t.setTextColor(TEXT);
-        t.setTextSize(17.5f);
+        t.setTextSize(23f);
         t.setTypeface(t.getTypeface(), Typeface.BOLD);
         texts.addView(t);
 
         TextView s = new TextView(this);
         s.setText(subtitle);
         s.setTextColor(MUTED);
-        s.setTextSize(12f);
+        s.setTextSize(13.5f);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.topMargin = dp(3);
@@ -855,7 +811,7 @@ public class HomeActivity extends Activity {
         TextView chev = new TextView(this);
         chev.setText("\u2039");
         chev.setTextColor(GOLD);
-        chev.setTextSize(22f);
+        chev.setTextSize(30f);
         box.addView(chev);
 
         box.setOnClickListener(new View.OnClickListener() {
@@ -906,7 +862,7 @@ public class HomeActivity extends Activity {
         row.setPadding(dp(6), dp(14), dp(6), dp(14));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(2);
+        lp.topMargin = dp(14);
         row.setLayoutParams(lp);
 
         row.addView(statCell(STAT_TOTAL, "تلاوة"));
@@ -951,27 +907,41 @@ public class HomeActivity extends Activity {
         logo.setLayoutParams(llp);
         root.addView(logo);
 
-        root.addView(spacer(1f));
+        root.addView(statsRow());
 
-        root.addView(card("المصحف", "قراءة المصحف مع الفهرس والتلاوات",
+        LinearLayout cards = new LinearLayout(this);
+        cards.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        clp.topMargin = dp(18);
+        cards.setLayoutParams(clp);
+
+        View c1 = card("المصحف", "قراءة المصحف مع الفهرس والتلاوات",
                 R.drawable.tartil_ic_book, new Runnable() {
                     @Override
                     public void run() {
                         startActivity(new Intent(HomeActivity.this,
                                 com.quran.labs.androidquran.ui.QuranActivity.class));
                     }
-                }));
+                });
+        c1.setLayoutParams(new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        cards.addView(c1);
 
-        root.addView(card("مكتبة التلاوات", "القراء والسور والروايات الصوتية",
+        View c2 = card("مكتبة التلاوات", "القراء والسور والروايات الصوتية",
                 R.drawable.tartil_ic_audio, new Runnable() {
                     @Override
                     public void run() {
                         startActivity(new Intent(HomeActivity.this, MainActivity.class));
                     }
-                }));
+                });
+        LinearLayout.LayoutParams c2lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        c2lp.topMargin = dp(16);
+        c2.setLayoutParams(c2lp);
+        cards.addView(c2);
 
-        root.addView(spacer(1f));
-        root.addView(statsRow());
+        root.addView(cards);
 
         setContentView(root);
 
@@ -1058,8 +1028,8 @@ public class HomeActivity extends Activity {
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp" android:height="24dp"
     android:viewportWidth="24" android:viewportHeight="24">
-    <path android:fillColor="#D6B36C" android:pathData="M4,5.5C4,4.67 4.67,4 5.5,4H11v15H5.5C4.67,19 4,18.33 4,17.5V5.5Z" />
-    <path android:fillColor="#D6B36C" android:pathData="M13,4h5.5C19.33,4 20,4.67 20,5.5v12c0,0.83 -0.67,1.5 -1.5,1.5H13V4Z" />
+    <path android:fillColor="#D6B36C" android:pathData="M11.2,6.5C8.9,5.1 5.6,4.8 2.7,5.6C2.28,5.71 2,6.09 2,6.52L2,18.2C2,18.78 2.55,19.2 3.12,19.06C5.85,18.4 8.72,18.66 11.2,19.9Z" />
+    <path android:fillColor="#D6B36C" android:pathData="M12.8,6.5C15.1,5.1 18.4,4.8 21.3,5.6C21.72,5.71 22,6.09 22,6.52L22,18.2C22,18.78 21.45,19.2 20.88,19.06C18.15,18.4 15.28,18.66 12.8,19.9Z" />
 </vector>
 """)
     write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_ic_audio.xml"),
