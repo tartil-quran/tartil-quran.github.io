@@ -794,6 +794,12 @@ public class HomeActivity extends Activity {
         return g;
     }
 
+    private View spacer(float weight) {
+        View v = new View(this);
+        v.setLayoutParams(new LinearLayout.LayoutParams(1, 0, weight));
+        return v;
+    }
+
     private View iconCircle(int resId) {
         LinearLayout circle = new LinearLayout(this);
         circle.setGravity(Gravity.CENTER);
@@ -932,16 +938,15 @@ public class HomeActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
-        root.setGravity(Gravity.CENTER_VERTICAL);
-        root.setPadding(dp(22), dp(28), dp(22), dp(28));
+        root.setPadding(dp(22), dp(34), dp(22), dp(30));
 
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
 
         ImageView mark = new ImageView(this);
-        mark.setImageResource(R.drawable.tartil_logo);
-        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(40), dp(46));
+        mark.setImageResource(R.drawable.ic_launcher_foreground);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(36), dp(42));
         mlp.setMarginEnd(dp(12));
         mark.setLayoutParams(mlp);
         header.addView(mark);
@@ -949,22 +954,20 @@ public class HomeActivity extends Activity {
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         TextView brand = new TextView(this);
-        brand.setText("ترتيل");
+        brand.setText("Tartil");
         brand.setTextColor(TEXT);
         brand.setTextSize(27f);
         brand.setTypeface(brand.getTypeface(), Typeface.BOLD);
         titles.addView(brand);
         TextView sub = new TextView(this);
-        sub.setText("مكتبة تلاوات");
+        sub.setText("مكتبة تلاوات صوتية");
         sub.setTextColor(MUTED);
         sub.setTextSize(12.5f);
         titles.addView(sub);
         header.addView(titles);
         root.addView(header);
 
-        View gap = new View(this);
-        gap.setLayoutParams(new LinearLayout.LayoutParams(1, dp(30)));
-        root.addView(gap);
+        root.addView(spacer(1f));
 
         root.addView(card("المصحف", "قراءة المصحف مع الفهرس والتلاوات",
                 R.drawable.tartil_ic_book, new Runnable() {
@@ -975,7 +978,7 @@ public class HomeActivity extends Activity {
                     }
                 }));
 
-        root.addView(card("التلاوات الصوتية", "القراء والسور والروايات",
+        root.addView(card("مكتبة التلاوات", "القراء والسور والروايات الصوتية",
                 R.drawable.tartil_ic_audio, new Runnable() {
                     @Override
                     public void run() {
@@ -983,9 +986,20 @@ public class HomeActivity extends Activity {
                     }
                 }));
 
+        root.addView(spacer(1f));
         root.addView(statsRow());
 
         setContentView(root);
+
+        // تابلت؟ نشغّل وضع الصفحتين (يظهر فعليًا في الوضع الأفقي زي المصحف الورقي)
+        try {
+            int sw = getResources().getConfiguration().smallestScreenWidthDp;
+            if (sw >= 600) {
+                android.preference.PreferenceManager.getDefaultSharedPreferences(this)
+                        .edit().putBoolean("useDualPageMode", true).apply();
+            }
+        } catch (Throwable ignored) {
+        }
 
         // جاي من إشعار التلاوة؟ نفتح الفهرس ثم صفحة الشيخ
         try {
@@ -1047,6 +1061,12 @@ public class HomeActivity extends Activity {
     <background android:drawable="@color/tartil_icon_bg" />
     <foreground android:drawable="@drawable/tartil_logo" />
 </adaptive-icon>
+""")
+    write(os.path.join(dst, "src", "main", "res", "values-sw600dp", "booleans.xml"),
+          """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="use_tablet_interface_by_default">true</bool>
+</resources>
 """)
     write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_ic_book.xml"),
           """<?xml version="1.0" encoding="utf-8"?>
