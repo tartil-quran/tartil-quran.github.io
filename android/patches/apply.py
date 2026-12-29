@@ -165,6 +165,17 @@ for _root, _dirs, _files in os.walk(_res):
             os.remove(os.path.join(_root, _f))
             print("removed icon", os.path.join(_root, _f))
 
+# أيقونة إشعار التشغيل بتيجي من drawable/icon في الفليفر، فبنشيلها عشان أيقونة ترتيل تكسب
+for _flav in ("madani", "naskh", "qaloon", "warsh"):
+    _fd = os.path.join(QURAN, "app", "src", _flav, "res")
+    if not os.path.isdir(_fd):
+        continue
+    for _root, _dirs, _files in os.walk(_fd):
+        for _f in _files:
+            if _f == "icon.png":
+                os.remove(os.path.join(_root, _f))
+                print("removed notification icon", os.path.join(_root, _f))
+
 # ---------- 2d) صفحة «عنّا» بتاعتنا + حفظ آخر صفحة ----------
 _about = os.path.join(QURAN, "app", "src", "main", "res", "xml", "about.xml")
 if os.path.exists(_about):
@@ -218,6 +229,9 @@ s = sub1(s, '    android:roundIcon="@mipmap/ic_launcher_round"\n', '', "applicat
 s = sub1(s, '    android:banner="@mipmap/tv_banner"\n', '', "application banner")
 # لا لانشر من المكتبة
 s = re.sub(r"\n      <intent-filter>\s*<action android:name=\"android.intent.action.MAIN\"/>.*?</intent-filter>", "", s, count=1, flags=re.S)
+# ثيمات شاشات المصحف: نفس ثيم quran_android + انتقال ناعم (fade) بدل القفزة
+s = s.replace('android:theme="@style/QuranToolBarDayNight"', 'android:theme="@style/TartilMushafTheme"')
+s = s.replace('android:theme="@style/QuranToolBar.Overlay"', 'android:theme="@style/TartilPagerTheme"')
 write(p, s)
 
 # ---------- 4) غلاف ترتيل ----------
@@ -292,6 +306,63 @@ public class TartilApplication extends QuranApplication {
 }
 '''
     write(os.path.join(dst, "src", "main", "java", "com", "tartilquran", "app", "TartilApplication.java"), app)
+
+    # ---------- موارد غلاف ترتيل: الثيمات + أيقونة إشعار التشغيل ----------
+    import base64 as _b64
+    _res = os.path.join(dst, "src", "main", "res")
+    write(os.path.join(_res, "values", "styles.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TartilTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#0B1512</item>
+        <item name="android:navigationBarColor">#0B1512</item>
+        <item name="android:windowBackground">#0B1512</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowAnimationStyle">@style/TartilAnim</item>
+    </style>
+
+    <!-- انتقال ناعم بين شاشة ترتيل وشاشات المصحف (فتح/قفل) -->
+    <style name="TartilAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityOpenExitAnimation">@android:anim/fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>
+    </style>
+
+    <!-- ثيم شاشات المصحف: ثيم quran_android زي ما هو + الانتقال الناعم -->
+    <style name="TartilMushafTheme" parent="@style/QuranToolBarDayNight">
+        <item name="android:windowAnimationStyle">@style/TartilAnim</item>
+    </style>
+
+    <!-- شاشة القراءة (PagerActivity): ثيم quran_android الأصلي + الانتقال الناعم -->
+    <style name="TartilPagerTheme" parent="@style/QuranToolBar.Overlay">
+        <item name="android:windowAnimationStyle">@style/TartilAnim</item>
+    </style>
+</resources>
+""")
+    write(os.path.join(_res, "values", "colors.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tartil_icon_bg">#04241D</color>
+    <color name="tartil_gold">#D6B36C</color>
+    <!-- خلفية أيقونة إشعار التشغيل: كانت كحلي quran_android، بقت أخضر ترتيل -->
+    <color name="audio_notification_background_color">#04241D</color>
+    <color name="audio_notification_color">#D6B36C</color>
+</resources>
+""")
+    write(os.path.join(_res, "drawable", "ic_notification.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M32,34 L50,34 L50,74 L32,74 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M58,34 L76,34 L76,74 L58,74 Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M52,32 L56,32 L56,76 L52,76 Z" />
+</vector>
+""")
+    _icon_png = _b64.b64decode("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")
+    _icon_path = os.path.join(_res, "drawable-xxhdpi", "icon.png")
+    os.makedirs(os.path.dirname(_icon_path), exist_ok=True)
+    with open(_icon_path, "wb") as _f:
+        _f.write(_icon_png)
+    print("tartil notification icon + themes written")
 
     man = read(os.path.join(dst, "src", "main", "AndroidManifest.xml"))
     man = man.replace(
