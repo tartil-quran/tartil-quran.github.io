@@ -263,6 +263,254 @@ if os.path.exists(_audio):
         print("playing state persisted")
     write(_audio, _a)
 
+# ---------- قايمة القراء الكاملة (٢٩ قارئ) ----------
+_provider = os.path.join(QURAN, "pages", "madani", "src", "main", "java", "com", "quran",
+                         "data", "page", "provider", "madani", "MadaniPageProvider.kt")
+if os.path.exists(_provider):
+    _p = read(_provider)
+    _start = _p.find("  override fun getQaris(): List<Qari> {")
+    _end = _p.find("\n  }\n", _start) if _start >= 0 else -1
+    if _start >= 0 and _end > _start:
+        _body = """    return listOf(
+      Qari(
+        0,
+        audioR.string.qari_minshawi_murattal_gapless,
+        url = "https://download.quranicaudio.com/quran/muhammad_siddeeq_al-minshaawee/",
+        path = "minshawi_murattal",
+        hasGaplessAlternative = false,
+        db = "minshawi_murattal"
+      ),
+      Qari(
+        1,
+        audioR.string.qari_husary_gapless,
+        url = "https://download.quranicaudio.com/quran/mahmood_khaleel_al-husaree/",
+        path = "husary",
+        hasGaplessAlternative = false,
+        db = "husary"
+      ),
+      Qari(
+        2,
+        audioR.string.qari_abdulmuhsin_qasim_gapless,
+        url = "https://download.quranicaudio.com/quran/abdul_muhsin_alqasim/",
+        path = "abdul_muhsin_alqasim",
+        hasGaplessAlternative = false,
+        db = "abdul_muhsin_alqasim"
+      ),
+      Qari(
+        3,
+        audioR.string.qari_alzain_ahmad_gapless,
+        url = "https://mirrors.quranicaudio.com/ourquraan/alzain_mohammad_ahmad/",
+        path = "alzain_mohammad_ahmad",
+        hasGaplessAlternative = false,
+        db = "alzain_mohammad_ahmad"
+      ),
+      Qari(
+        4,
+        audioR.string.qari_ayman_suwaid_gapless,
+        url = "https://mirrors.quranicaudio.com/tvquran/ayman_suwaid/",
+        path = "ayman_suwaid",
+        hasGaplessAlternative = false,
+        db = "ayman_suwaid"
+      ),
+      Qari(
+        5,
+        audioR.string.qari_aziz_alili_gapless,
+        url = "https://download.quranicaudio.com/quran/aziz_alili/",
+        path = "aziz_alili",
+        hasGaplessAlternative = false,
+        db = "aziz_alili"
+      ),
+      Qari(
+        6,
+        audioR.string.qari_badr_al_turki_gapless,
+        url = "https://download.quranicaudio.com/quran/badr_al_turki/mp3/",
+        path = "badr_al_turki",
+        hasGaplessAlternative = false,
+        db = "badr_al_turki"
+      ),
+      Qari(
+        7,
+        audioR.string.qari_bandar_baleela_gapless,
+        url = "https://download.quranicaudio.com/quran/bandar_baleela/complete/",
+        path = "bandar_baleela",
+        hasGaplessAlternative = false,
+        db = "bandar_baleela"
+      ),
+      Qari(
+        8,
+        audioR.string.qari_hady_toure_gapless,
+        url = "https://mirrors.quranicaudio.com/tvquran/hady_toure/",
+        path = "hady_toure",
+        hasGaplessAlternative = false,
+        db = "hady_toure"
+      ),
+      Qari(
+        9,
+        audioR.string.qari_husary_muallim_gapless,
+        url = "https://download.quranicaudio.com/quran/generated/husary_muallim/",
+        path = "husary_muallim",
+        hasGaplessAlternative = false,
+        db = "husary_muallim"
+      ),
+      Qari(
+        10,
+        audioR.string.qari_husary_mujawwad_gapless,
+        url = "https://download.quranicaudio.com/quran/generated/husary_mujawwad/",
+        path = "husary_mujawwad",
+        hasGaplessAlternative = false,
+        db = "husary_mujawwad"
+      ),
+      Qari(
+        11,
+        audioR.string.qari_walk_gapless,
+        url = "https://download.quranicaudio.com/quran/ibrahim_walk/",
+        path = "ibrahim_walk",
+        hasGaplessAlternative = false,
+        db = "ibrahim_walk"
+      ),
+      Qari(
+        12,
+        audioR.string.qari_idrees_abkar_gapless,
+        url = "https://download.quranicaudio.com/quran/idrees_abkar/mp3/",
+        path = "idrees_abkar",
+        hasGaplessAlternative = false,
+        db = "idrees_abkar"
+      ),
+      Qari(
+        13,
+        audioR.string.qari_khalid_jalil_gapless,
+        url = "https://mirrors.quranicaudio.com/tvquran/khalid_jalil/",
+        path = "khalid_jalil",
+        hasGaplessAlternative = false,
+        db = "khalid_jalil"
+      ),
+      Qari(
+        14,
+        audioR.string.qari_minshawi_mujawwad_gapless,
+        url = "https://download.quranicaudio.com/quran/minshawi_mujawwad/",
+        path = "minshawi_mujawwad",
+        hasGaplessAlternative = false,
+        db = "minshawi_mujawwad"
+      ),
+      Qari(
+        15,
+        audioR.string.qari_mohammad_altablawi_gapless,
+        url = "https://download.quranicaudio.com/quran/mohammad_altablawi/",
+        path = "mohammad_altablawi",
+        hasGaplessAlternative = false,
+        db = "mohammad_altablawi"
+      ),
+      Qari(
+        16,
+        audioR.string.qari_luhaidan_gapless,
+        url = "https://mirrors.quranicaudio.com/qurancentral/muhammad_al_luhaidan/mp3/",
+        path = "muhammad_al_luhaidan",
+        hasGaplessAlternative = false,
+        db = "muhammad_al_luhaidan"
+      ),
+      Qari(
+        17,
+        audioR.string.qari_nabil_rifa3i_gapless,
+        url = "https://download.quranicaudio.com/quran/nabil_rifa3i/reencode/",
+        path = "nabil_rifa3i",
+        hasGaplessAlternative = false,
+        db = "nabil_rifa3i"
+      ),
+      Qari(
+        18,
+        audioR.string.qari_noreen_siddiq_gapless,
+        url = "https://download.quranicaudio.com/quran/noreen_siddiq/reencode/",
+        path = "noreen_siddiq",
+        hasGaplessAlternative = false,
+        db = "noreen_siddiq"
+      ),
+      Qari(
+        19,
+        audioR.string.qari_afasy,
+        url = "https://mirrors.quranicaudio.com/everyayah/Alafasy_128kbps/",
+        path = "afasy",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        20,
+        audioR.string.qari_saad_al_ghamdi,
+        url = "https://mirrors.quranicaudio.com/everyayah/Ghamadi_40kbps/",
+        path = "ghamdi",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        21,
+        audioR.string.qari_shatri,
+        url = "https://mirrors.quranicaudio.com/everyayah/Abu_Bakr_Ash-Shaatree_128kbps/",
+        path = "shatri",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        22,
+        audioR.string.qari_muaiqly,
+        url = "https://mirrors.quranicaudio.com/everyayah/Maher_AlMuaiqly_64kbps/",
+        path = "muaiqly",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        23,
+        audioR.string.qari_shuraym,
+        url = "https://mirrors.quranicaudio.com/everyayah/Saood_ash-Shuraym_128kbps/",
+        path = "shuraym",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        24,
+        audioR.string.qari_hani_rifai,
+        url = "https://mirrors.quranicaudio.com/everyayah/Hani_Rifai_192kbps/",
+        path = "hani_rifai",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        25,
+        audioR.string.qari_tablawy,
+        url = "https://mirrors.quranicaudio.com/everyayah/Mohammad_al_Tablaway_128kbps/",
+        path = "tablawy",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        26,
+        audioR.string.qari_jibreel,
+        url = "https://mirrors.quranicaudio.com/everyayah/Muhammad_Jibreel_128kbps/",
+        path = "jibreel",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        27,
+        audioR.string.qari_ayman_suwaid_gapped,
+        url = "https://mirrors.quranicaudio.com/everyayah/Ayman_Sowaid_64kbps/",
+        path = "ayman_suwaid_gapped",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        28,
+        audioR.string.qari_basfar,
+        url = "https://mirrors.quranicaudio.com/everyayah/Abdullah_Basfar_192kbps/",
+        path = "2",
+        hasGaplessAlternative = false,
+        db = null
+      )
+    )"""
+        _p = _p[:_start] + "  override fun getQaris(): List<Qari> {\n" + _body + "\n  }\n" + _p[_end + 4:]
+        write(_provider, _p)
+        print("full qari list installed")
+    else:
+        print("WARN: getQaris not found")
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
