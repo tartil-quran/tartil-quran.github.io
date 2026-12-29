@@ -940,8 +940,8 @@ public class HomeActivity extends Activity {
         header.setGravity(Gravity.CENTER_VERTICAL);
 
         ImageView mark = new ImageView(this);
-        mark.setImageResource(R.drawable.ic_launcher_foreground);
-        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(36), dp(42));
+        mark.setImageResource(R.drawable.tartil_logo);
+        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(40), dp(46));
         mlp.setMarginEnd(dp(12));
         mark.setLayoutParams(mlp);
         header.addView(mark);
@@ -949,13 +949,13 @@ public class HomeActivity extends Activity {
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
         TextView brand = new TextView(this);
-        brand.setText("Tartil");
+        brand.setText("ترتيل");
         brand.setTextColor(TEXT);
         brand.setTextSize(27f);
         brand.setTypeface(brand.getTypeface(), Typeface.BOLD);
         titles.addView(brand);
         TextView sub = new TextView(this);
-        sub.setText("مكتبة تلاوات صوتية");
+        sub.setText("مكتبة تلاوات");
         sub.setTextColor(MUTED);
         sub.setTextSize(12.5f);
         titles.addView(sub);
@@ -975,7 +975,7 @@ public class HomeActivity extends Activity {
                     }
                 }));
 
-        root.addView(card("مكتبة التلاوات", "القراء والسور والروايات الصوتية",
+        root.addView(card("التلاوات الصوتية", "القراء والسور والروايات",
                 R.drawable.tartil_ic_audio, new Runnable() {
                     @Override
                     public void run() {
@@ -1015,6 +1015,39 @@ public class HomeActivity extends Activity {
     _home_src = _home_src.replace("__STAT_TOTAL__", _stat_total)
     _home_src = _home_src.replace("__STAT_RECITERS__", _stat_reciters)
     _home_src = _home_src.replace("__STAT_RIWAYAT__", _stat_riwayat)
+    write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_logo.xml"), """<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#D6B36C"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M31,86 L31,58 C31,38 41,26 54,16 C67,26 77,38 77,58 L77,86" />
+    <path
+        android:fillColor="#D6B36C"
+        android:pathData="M22,86 h64 a5,5 0 0 1 0,10 h-64 a5,5 0 0 1 0,-10 Z" />
+    <path
+        android:fillColor="#D6B36C"
+        android:pathData="M50,42 a5,5 0 0 1 10,0 v44 h-10 Z" />
+    <path
+        android:fillColor="#D6B36C"
+        android:pathData="M35,62 a4,4 0 0 1 8,0 v24 h-8 Z" />
+    <path
+        android:fillColor="#D6B36C"
+        android:pathData="M65,62 a4,4 0 0 1 8,0 v24 h-8 Z" />
+</vector>
+""")
+    write(os.path.join(dst, "src", "main", "res", "mipmap-anydpi-v26", "ic_launcher.xml"),
+          """<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/tartil_icon_bg" />
+    <foreground android:drawable="@drawable/tartil_logo" />
+</adaptive-icon>
+""")
     write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_ic_book.xml"),
           """<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
