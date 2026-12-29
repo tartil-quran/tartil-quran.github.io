@@ -20,6 +20,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.graphics.drawable.GradientDrawable;
 import java.io.File;
+import android.webkit.ValueCallback;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
@@ -185,22 +186,10 @@ public class MainActivity extends Activity {
     }
 
     public void openMushafLast() {
-        // بنفتح شاشة القراءة مباشرة (آخر صفحة) بدل شاشة الفهرس،
-        // عشان زرار الرجوع يرجّع لترتيل بضغطة واحدة.
-        // بنستخدم كلاس مباشر بدل الاسم كنص، عشان تقليل الحجم (R8) بيغيّر أسماء الكلاسات
-        // والاسم النصي بيفشل بعد التصغير.
-        try {
-            Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
-            i.putExtra("page", lastMushafPage());
-            startActivity(i);
-        } catch (Throwable e) {
-            try {
-                Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
-                startActivity(i);
-            } catch (Throwable ignored) {
-            }
-        }
+        // كارت المصحف: آخر صفحة وقف عليها، دايماً (سواء فيه تلاوة شغالة أو لأ).
+        openPager(lastMushafPage());
     }
+
 
     public class Bridge {
         public Bridge() {
@@ -515,11 +504,32 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        WebView webView = this.web;
-        if (webView == null || !webView.canGoBack()) {
+        final WebView webView = this.web;
+        if (webView == null) {
             super.onBackPressed();
-        } else {
-            this.web.goBack();
+            return;
+        }
+        // ستاك التنقل داخل الويب الأول (خطوة خطوة)
+        if (webView.canGoBack()) {
+            webView.goBack();
+            return;
+        }
+        // تبديل التابات مش بيتحط على الستاك، فلو إحنا في تاب غير الرئيسية نرجع للرئيسية بدل الخروج
+        try {
+            webView.evaluateJavascript(
+                "(function(){var b=document.querySelector('.nav-item.on');var t=b&&b.dataset.tab;"
+                + "if(t&&t!=='home'){var h=document.querySelector('.nav-item[data-tab=\"home\"]');"
+                + "if(h){h.click();return '1';}}return '0';})()",
+                new ValueCallback<String>() {
+                    @Override
+                    public void onReceiveValue(String value) {
+                        if (value == null || !value.contains("1")) {
+                            MainActivity.this.finish();
+                        }
+                    }
+                });
+        } catch (Throwable t) {
+            super.onBackPressed();
         }
     }
 }
