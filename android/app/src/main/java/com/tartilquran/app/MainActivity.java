@@ -39,13 +39,16 @@ public class MainActivity extends Activity {
         + "b.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
         + "if(nav.children.length>1){nav.insertBefore(b,nav.children[1]);}else{nav.appendChild(b);}}"
         + "var sc=document.querySelector('.shortcuts');"
+        + "if(sc){sc.style.gridTemplateColumns='repeat(5,1fr)';sc.style.gap='6px';}"
         + "if(sc&&!document.getElementById('tartilMushafTile')){"
         + "var t=document.createElement('button');t.type='button';t.className='sc';t.id='tartilMushafTile';"
         + "t.innerHTML='<span class=\"ic-wrap\"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path fill=\"currentColor\" d=\"M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5C4.7 19 4 18.3 4 17.5V5.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v12c0 .8-.7 1.5-1.5 1.5H13V4Z\"/></svg></span><span>المصحف</span>';"
         + "t.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
         + "sc.insertBefore(t,sc.firstChild);}"
         + "var hero=document.querySelector('.hero');"
-        + "if(hero&&!document.getElementById('tartilMushafCard')){"
+        + "var existing=document.getElementById('tartilMushafCard');"
+        + "if(hero&&existing){existing.parentNode.removeChild(existing);}"
+        + "if(hero){"
         + "var c=document.createElement('div');c.className='hero';c.id='tartilMushafCard';"
         + "var lp=1;try{lp=TartilApp.lastPage();}catch(x){}"
         + "var SF=[1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11,11,11,11,11,11,11,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,13,13,13,13,13,13,13,14,14,14,14,14,14,15,15,15,15,15,15,16,16,16,16,16,16,16,16,16,16,16,16,16,16,17,17,17,17,17,17,17,17,17,17,17,17,18,18,18,18,18,18,18,18,18,18,18,19,19,19,19,19,19,19,19,20,20,20,20,20,20,20,20,20,21,21,21,21,21,21,21,21,21,21,22,22,22,22,22,22,22,22,22,22,23,23,23,23,23,23,23,23,24,24,24,24,24,24,24,24,24,24,25,25,25,25,25,25,25,26,26,26,26,26,26,26,26,26,26,27,27,27,27,27,27,27,27,27,28,28,28,28,28,28,28,28,28,28,28,29,29,29,29,29,29,29,29,30,30,30,30,30,30,31,31,31,31,32,32,32,33,33,33,33,33,33,33,33,33,33,34,34,34,34,34,34,34,35,35,35,35,35,35,36,36,36,36,36,37,37,37,37,37,37,37,38,38,38,38,38,38,39,39,39,39,39,39,39,39,39,40,40,40,40,40,40,40,40,40,41,41,41,41,41,41,42,42,42,42,42,42,42,43,43,43,43,43,43,44,44,44,45,45,45,45,46,46,46,46,47,47,47,47,48,48,48,48,48,49,49,50,50,50,51,51,51,52,52,53,53,53,54,54,54,55,55,55,56,56,56,57,57,57,57,58,58,58,58,59,59,59,60,60,60,61,62,62,63,64,64,65,65,66,66,67,67,67,68,68,69,69,70,70,71,72,72,73,73,74,74,75,76,76,77,78,78,79,80,81,82,83,83,85,86,87,89,89,91,92,95,97,98,100,103,106,109,112];"
@@ -53,13 +56,16 @@ public class MainActivity extends Activity {
         + "var su=SF[Math.min(603,Math.max(0,lp-1))]||1;"
         + "var jz=1;for(var i=0;i<JS.length;i++){if(lp>=JS[i])jz=i+1;}"
         + "var sn='سورة '+su;try{if(typeof surahName==='function')sn='سورة '+surahName(su);}catch(x){}"
+        + "var ready=false;try{ready=TartilApp.pagesReady();}catch(x){}"
         + "var thumb='https://appassets.androidplatform.net/pages/page'+('00'+lp).slice(-3)+'.png';"
-        + "c.innerHTML='<div class=\"glow\"></div><div class=\"art\"><img src=\"'+thumb+'\" style=\"width:100%;height:100%;object-fit:cover;border-radius:12px\"></div>"
+        + "var artInner=ready?('<img src=\"'+thumb+'\" style=\"width:100%;height:100%;object-fit:cover;border-radius:12px\">')"
+        + ":'<div style=\"width:100%;height:100%;border-radius:12px;border:1px solid rgba(214,179,108,.5);display:flex;align-items:center;justify-content:center;color:#D6B36C;font-size:20px\">'+lp+'</div>';"
+        + "c.innerHTML='<div class=\"glow\"></div><div class=\"art\">'+artInner+'</div>"
         + "<div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">وقفت في صفحة '+lp+'</div><div class=\"s\">'+sn+' · جزء '+jz+'</div></div>';"
         + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafLast();}catch(x){}});"
         + "hero.parentNode.insertBefore(c,hero);}"
         + "}"
-        + "inject();"
+        + "window.__tartilInject=inject;inject();"
         + "var mo=new MutationObserver(function(){clearTimeout(window.__tartilT);window.__tartilT=setTimeout(inject,250);});"
         + "mo.observe(document.body,{childList:true,subtree:true});"
         + "})()";
@@ -180,6 +186,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean pagesReady() {
+            return MainActivity.this.findPagesDir() != null;
+        }
+
+        @JavascriptInterface
         public int lastPage() {
             return MainActivity.this.lastMushafPage();
         }
@@ -277,6 +288,17 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    @Override
+    protected void onResume() {
+        super.onResume();
+        try {
+            if (this.web != null) {
+                this.web.evaluateJavascript("window.__tartilInject&&window.__tartilInject()", null);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         live = this;
