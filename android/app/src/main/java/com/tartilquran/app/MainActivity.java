@@ -30,7 +30,7 @@ public class MainActivity extends Activity {
     private static MainActivity live;
     private WebViewAssetLoader loader;
     private static final String TARTIL_INJECT =
-        + "(function(){\n"
+        "(function(){\n"
         + "if(window.__tartilObs)return;window.__tartilObs=1;\n"
         + "if(!window.__tartilPlayGuard){\n"
         + "  window.__tartilPlayGuard=1;\n"
@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
         + "  }catch(x){}\n"
         + "},900);\n"
         + "})()";
+
 
 
     private WebView web;
