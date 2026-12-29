@@ -110,9 +110,12 @@ public class MainActivity extends Activity {
 
     public int lastMushafPage() {
         try {
-            return getSharedPreferences("com.quran.labs.androidquran.per_installation", MODE_PRIVATE)
+            int p = getSharedPreferences("tartil", MODE_PRIVATE).getInt("lastPage", -1);
+            if (p > 0) return p;
+            int q = getSharedPreferences("com.quran.labs.androidquran.per_installation", MODE_PRIVATE)
                 .getInt("lastPage", 1);
-        } catch (Exception e) {
+            return q > 0 ? q : 1;
+        } catch (Throwable t) {
             return 1;
         }
     }
