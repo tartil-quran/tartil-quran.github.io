@@ -1,87 +1,94 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
-          + "(function(){\n"
-          ^
-  Note: Some input files use or override a deprecated API.
-  Note: Recompile with -Xlint:deprecation for details.
-  1 error
-
-* Try:
-> Check your code and dependencies to fix the compilation error(s)
-> Run with --scan to get full insights from a Build Scan (powered by Develocity).
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD FAILED in 2m 40s
-853 actionable tasks: 746 executed, 107 from cache
+Execution failed for task ':tartil:lintVitalRelease' (registered by plugin 'com.android.internal.application').
+> Lint found fatal errors while assembling a release target.
+  
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 error. First failure:
+  
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/res/values-sw600dp/booleans.xml:3: Error: The bool "use_tablet_interface_by_default" in values-sw600dp has no declaration in the base values folder; this can lead to crashes when the resource is queried in a configuration that does not match this qualifier [MissingDefaultResource]
+      <bool name="use_tablet_interface_by_default">true</bool>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "MissingDefaultResource":
+     If a resource is only defined in folders with qualifiers like -land or -en,
+     and there is no default declaration in the base folder (layout or values
+     etc), then the app will crash if that resource is accessed on a device
+     where the device is in a configuration missing the given qualifier.
+  
+     As a special case, drawables do not have to be specified in the base
+     folder; if there is a match in a density folder (such as drawable-mdpi)
+     that image will be used and scaled. Note however that if you  only specify
+     a drawable in a folder like drawable-en-hdpi, the app will crash in
 
 === failing tasks ===
-> Task :tartil:compileReleaseJavaWithJavac FAILED
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Task :tartil:lintVitalRelease FAILED
+Execution failed for task ':tartil:lintVitalRelease' (registered by plugin 'com.android.internal.application').
 
 === errors ===
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
 
 === last 60 lines ===
-> Task :pages:madani:generateReleaseLintVitalModel
-> Task :common:ui:core:generateReleaseLintVitalModel
-> Task :pages:data:madani:generateReleaseLintVitalModel
-> Task :pages:common:madani:generateReleaseLintVitalModel
-> Task :common:ui:core:lintVitalAnalyzeRelease
-> Task :tartil:collectReleaseDependencies
-> Task :tartil:sdkReleaseDependencyData
-> Task :tartil:validateSigningRelease
-> Task :tartil:writeReleaseAppMetadata
-> Task :tartil:writeReleaseSigningConfigVersions
-
-> Task :mushaf:compileMadaniReleaseJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
-
-> Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
-> Task :mushaf:exportMadaniReleaseConsumerProguardFiles
-> Task :mushaf:bundleLibCompileToJarMadaniRelease
-> Task :mushaf:processMadaniReleaseJavaRes
-> Task :tartil:compileReleaseKotlin NO-SOURCE
-> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
-
-> Task :tartil:compileReleaseJavaWithJavac FAILED
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
-        + "(function(){\n"
-        ^
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-1 error
-
-> Task :mushaf:generateMadaniReleaseLintVitalModel
-
-[Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
-
-FAILURE: Build failed with an exception.
-
-* What went wrong:
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:33: error: bad operand type String for unary operator '+'
-          + "(function(){\n"
-          ^
-  Note: Some input files use or override a deprecated API.
-  Note: Recompile with -Xlint:deprecation for details.
-  1 error
+  Fix the issues identified by lint, or create a baseline to see only new errors.
+  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+  ```
+  android {
+      lint {
+          baseline = file("lint-baseline.xml")
+      }
+  }
+  ```
+  For more details, see https://developer.android.com/studio/write/lint#snapshot
+  
+  Lint found 1 error. First failure:
+  
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/res/values-sw600dp/booleans.xml:3: Error: The bool "use_tablet_interface_by_default" in values-sw600dp has no declaration in the base values folder; this can lead to crashes when the resource is queried in a configuration that does not match this qualifier [MissingDefaultResource]
+      <bool name="use_tablet_interface_by_default">true</bool>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  
+     Explanation for issues of type "MissingDefaultResource":
+     If a resource is only defined in folders with qualifiers like -land or -en,
+     and there is no default declaration in the base folder (layout or values
+     etc), then the app will crash if that resource is accessed on a device
+     where the device is in a configuration missing the given qualifier.
+  
+     As a special case, drawables do not have to be specified in the base
+     folder; if there is a match in a density folder (such as drawable-mdpi)
+     that image will be used and scaled. Note however that if you  only specify
+     a drawable in a folder like drawable-en-hdpi, the app will crash in
+     non-English locales.
+  
+     There may be scenarios where you have a resource, such as a -fr drawable,
+     which is only referenced from some other resource with the same qualifiers
+     (such as a -fr style), which itself has safe fallbacks. However, this still
+     makes it possible for somebody to accidentally reference the drawable and
+     crash, so it is safer to create a default fallback in the base folder.
+     Alternatively, you can suppress the issue by adding
+     tools:ignore="MissingDefaultResource" on the element.
+  
+     (This scenario frequently happens with string translations, where you might
+     delete code and the corresponding resources, but forget to delete a
+     translation. There is a dedicated issue id for that scenario, with the id
+     ExtraTranslation.)
+  
+  
+  The full lint text report is located at:
+    /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/build/intermediates/lint_vital_intermediate_text_report/release/lintVitalReportRelease/lint-results-release.txt
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -89,5 +96,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 2m 40s
-853 actionable tasks: 746 executed, 107 from cache
+BUILD FAILED in 5m 9s
+868 actionable tasks: 760 executed, 108 from cache
