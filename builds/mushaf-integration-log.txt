@@ -1,20 +1,17 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
-      protected void onResume() {
-                     ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
-      @Override
-      ^
-  Note: Some input files use or override a deprecated API.
-  Note: Recompile with -Xlint:deprecation for details.
-  2 errors
+Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'icon'.
+         Location: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -22,71 +19,68 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 4m 38s
-860 actionable tasks: 752 executed, 108 from cache
+BUILD FAILED in 2m 42s
+810 actionable tasks: 702 executed, 108 from cache
 
 === failing tasks ===
-> Task :tartil:compileReleaseJavaWithJavac FAILED
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Task :mushaf:compileMadaniReleaseKotlin FAILED
+Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
 
 === errors ===
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
+e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19:65 Unresolved reference 'icon'.
 
 === last 60 lines ===
-Note: Recompile with -Xlint:deprecation for details.
-Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
-Note: Recompile with -Xlint:unchecked for details.
+> Task :common:ui:core:bundleReleaseLocalLintAar
+> Task :mushaf:kspMadaniReleaseKotlin
+> Task :mushaf:checkMadaniReleaseAarMetadata
+> Task :common:ui:core:writeReleaseLintModelMetadata
+> Task :common:di:lintVitalAnalyzeRelease
+> Task :mushaf:extractDeepLinksForAarMadaniRelease
+> Task :common:bookmark:lintVitalAnalyzeRelease
+> Task :mushaf:writeMadaniReleaseLintModelMetadata
+> Task :common:download:lintVitalAnalyzeRelease
+> Task :common:audio:lintVitalAnalyzeRelease
+> Task :common:networking:lintVitalAnalyzeRelease
+> Task :common:preference:lintVitalAnalyzeRelease
 
-> Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
-> Task :mushaf:exportMadaniReleaseConsumerProguardFiles
-> Task :mushaf:processMadaniReleaseJavaRes
-> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
-> Task :mushaf:bundleLibCompileToJarMadaniRelease
-> Task :mushaf:generateMadaniReleaseLintVitalModel
-> Task :tartil:compileReleaseKotlin NO-SOURCE
-> Task :mushaf:createFullJarMadaniRelease
-> Task :mushaf:generateMadaniReleaseLintModel
-> Task :mushaf:mergeMadaniReleaseConsumerProguardFiles
-> Task :mushaf:mergeMadaniReleaseJavaResource
-> Task :mushaf:syncMadaniReleaseLibJars
+> Task :mushaf:extractMadaniReleaseAnnotations
+Warning: com.quran.labs.androidquran.view.QuranPageLayout.BorderMode: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 
-> Task :tartil:compileReleaseJavaWithJavac FAILED
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
-    protected void onResume() {
-                   ^
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
-    @Override
-    ^
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-2 errors
+> Task :common:pages:lintVitalAnalyzeRelease
+> Task :common:recitation:lintVitalAnalyzeRelease
+> Task :common:search:lintVitalAnalyzeRelease
+> Task :common:translation:lintVitalAnalyzeRelease
+> Task :common:upgrade:lintVitalAnalyzeRelease
+> Task :common:toolbar:lintVitalAnalyzeRelease
 
-> Task :mushaf:bundleMadaniReleaseLocalLintAar
-> Task :mushaf:lintVitalAnalyzeMadaniRelease
+> Task :mushaf:compileMadaniReleaseKotlin
+w: The argument '-Xjvm-default' is deprecated since Kotlin 2.2.0. It will be removed in one of the future releases. Use `-jvm-default` instead.
+e: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19:65 Unresolved reference 'icon'.
+
+> Task :mushaf:compileMadaniReleaseKotlin FAILED
+> Task :feature:audio:lintVitalAnalyzeRelease
+> Task :feature:audiobar:lintVitalAnalyzeRelease
+
+> Task :mushaf:extractMadaniReleaseAnnotations
+Warning: com.quran.labs.androidquran.ui.translation.TranslationViewRow.Type: The typedef annotation should have @Retention(RetentionPolicy.SOURCE)
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
 
 FAILURE: Build failed with an exception.
 
 * What went wrong:
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
-> Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
-      protected void onResume() {
-                     ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
-      @Override
-      ^
-  Note: Some input files use or override a deprecated API.
-  Note: Recompile with -Xlint:deprecation for details.
-  2 errors
+Execution failed for task ':mushaf:compileMadaniReleaseKotlin' (registered by plugin 'com.android.internal.library').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'icon'.
+         Location: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/madani/java/com/quran/labs/androidquran/data/QuranFileConstants.kt:19
 
 * Try:
-> Check your code and dependencies to fix the compilation error(s)
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -94,5 +88,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 4m 38s
-860 actionable tasks: 752 executed, 108 from cache
+BUILD FAILED in 2m 42s
+810 actionable tasks: 702 executed, 108 from cache
