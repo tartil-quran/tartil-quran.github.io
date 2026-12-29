@@ -74,14 +74,16 @@ public class MainActivity extends Activity {
     };
 
     public void openMushaf() {
+        // بنفتح شاشة القراءة مباشرة (آخر صفحة) بدل شاشة الفهرس،
+        // عشان زرار الرجوع يرجّع لترتيل بضغطة واحدة.
         try {
             Intent i = new Intent();
-            i.setClassName(this, "com.quran.labs.androidquran.QuranDataActivity");
+            i.setClassName(this, "com.quran.labs.androidquran.ui.PagerActivity");
             startActivity(i);
         } catch (Exception e) {
             try {
                 Intent i = new Intent();
-                i.setClassName(this, "com.quran.labs.androidquran.ui.PagerActivity");
+                i.setClassName(this, "com.quran.labs.androidquran.QuranDataActivity");
                 startActivity(i);
             } catch (Exception ignored) {
             }
