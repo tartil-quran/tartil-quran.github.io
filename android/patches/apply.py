@@ -933,6 +933,11 @@ public class HomeActivity extends Activity {
     private static final int GOLD = Color.parseColor("#D6B36C");
     private static final int TEXT = Color.parseColor("#F3EFE3");
     private static final int MUTED = Color.parseColor("#8B9C93");
+    private LinearLayout homeRoot;
+    private boolean updateBusy = false;
+    private boolean updateShown = false;
+    private int updateTries = 0;
+
     private static final int STROKE = Color.parseColor("#2A4335");
 
     private int dp(float v) {
@@ -1148,6 +1153,7 @@ public class HomeActivity extends Activity {
         root.addView(cards);
 
         setContentView(root);
+        homeRoot = root;
 
         checkForUpdate(root);
 
@@ -1174,6 +1180,10 @@ public class HomeActivity extends Activity {
 
     /** فحص التحديث: يقرا version.json من الموقع ويقارن بالنسخة المثبتة. */
     private void checkForUpdate(final LinearLayout root) {
+        if (updateBusy || updateShown) {
+            return;
+        }
+        updateBusy = true;
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -1197,12 +1207,14 @@ public class HomeActivity extends Activity {
                 } catch (Throwable ignored) {
                 }
                 if (json == null) {
+                    retryUpdateCheck();
                     return;
                 }
                 final int code = intField(json, "versionCode");
                 final String name = strField(json, "versionName");
                 final String apk = strField(json, "apk");
                 if (code <= 0) {
+                    retryUpdateCheck();
                     return;
                 }
                 int installed = 0;
@@ -1211,16 +1223,40 @@ public class HomeActivity extends Activity {
                 } catch (Throwable ignored) {
                 }
                 if (code <= installed) {
+                    updateBusy = false;
+                    updateShown = true;
                     return;
                 }
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
+                        updateBusy = false;
+                        updateShown = true;
                         showUpdateDialog(name, apk);
                     }
                 });
             }
         }).start();
+    }
+
+    /** فشل الشبكة: نعيد المحاولة ٣ مرات بفاصل، وكمان مع كل رجوع للتطبيق. */
+    private void retryUpdateCheck() {
+        updateBusy = false;
+        updateTries++;
+        if (updateTries > 3) {
+            return;
+        }
+        try {
+            new android.os.Handler(getMainLooper()).postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (!updateShown && !isFinishing()) {
+                        checkForUpdate(homeRoot);
+                    }
+                }
+            }, 4000L * updateTries);
+        } catch (Throwable ignored) {
+        }
     }
 
     private static int intField(String json, String key) {
@@ -1403,6 +1439,14 @@ public class HomeActivity extends Activity {
         }
         d.setCanceledOnTouchOutside(true);
         d.show();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!updateShown) {
+            checkForUpdate(homeRoot);
+        }
     }
 
     @Override
