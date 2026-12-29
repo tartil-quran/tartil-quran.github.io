@@ -46,7 +46,8 @@ public class MainActivity extends Activity {
         + "var hero=document.querySelector('.hero');"
         + "if(hero&&!document.getElementById('tartilMushafCard')){"
         + "var c=document.createElement('div');c.className='hero';c.id='tartilMushafCard';"
-        + "c.innerHTML='<div class=\"glow\"></div><div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">افتح من حيث توقفت</div><div class=\"s\">آخر صفحة قرأتها محفوظة</div></div>';"
+        + "var lp=1;try{lp=TartilApp.lastPage();}catch(x){}"
+        + "c.innerHTML='<div class=\"glow\"></div><div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">تابع من حيث توقفت</div><div class=\"s\">آخر صفحة: '+lp+'</div></div>';"
         + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
         + "hero.parentNode.insertBefore(c,hero);}"
         + "}"
@@ -73,12 +74,22 @@ public class MainActivity extends Activity {
         }
     };
 
+    public int lastMushafPage() {
+        try {
+            return getSharedPreferences("com.quran.labs.androidquran.per_installation", MODE_PRIVATE)
+                .getInt("lastPage", 1);
+        } catch (Exception e) {
+            return 1;
+        }
+    }
+
     public void openMushaf() {
         // بنفتح شاشة القراءة مباشرة (آخر صفحة) بدل شاشة الفهرس،
         // عشان زرار الرجوع يرجّع لترتيل بضغطة واحدة.
         try {
             Intent i = new Intent();
             i.setClassName(this, "com.quran.labs.androidquran.ui.PagerActivity");
+            i.putExtra("page", lastMushafPage());
             startActivity(i);
         } catch (Exception e) {
             try {
@@ -110,6 +121,11 @@ public class MainActivity extends Activity {
             } catch (Exception unused) {
                 return "";
             }
+        }
+
+        @JavascriptInterface
+        public int lastPage() {
+            return MainActivity.this.lastMushafPage();
         }
 
         @JavascriptInterface
