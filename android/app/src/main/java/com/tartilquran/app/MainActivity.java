@@ -132,6 +132,7 @@ public class MainActivity extends Activity {
         try {
             Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
             startActivity(i);
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         } catch (Throwable ignored) {
         }
     }
@@ -145,10 +146,12 @@ public class MainActivity extends Activity {
             Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
             i.putExtra("page", lastMushafPage());
             startActivity(i);
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         } catch (Throwable e) {
             try {
                 Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
                 startActivity(i);
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             } catch (Throwable ignored) {
             }
         }
