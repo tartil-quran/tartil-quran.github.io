@@ -1213,16 +1213,10 @@ public class HomeActivity extends Activity {
                 if (code <= installed) {
                     return;
                 }
-                try {
-                    if (getSharedPreferences("tartil", MODE_PRIVATE).getInt("upd_dismissed", 0) >= code) {
-                        return;
-                    }
-                } catch (Throwable ignored) {
-                }
                 runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        showUpdateBar(root, name, code, apk);
+                        showUpdateDialog(name, apk);
                     }
                 });
             }
@@ -1277,36 +1271,58 @@ public class HomeActivity extends Activity {
         }
     }
 
-    private void showUpdateBar(final LinearLayout root, String name, final int code, String apk) {
+    private void showUpdateDialog(String name, String apk) {
         String url = (apk == null || apk.length() == 0)
                 ? "https://tartil-quran.github.io/tartil.apk" : apk;
         if (url.startsWith("/")) {
             url = "https://tartil-quran.github.io" + url;
         }
-        LinearLayout bar = new LinearLayout(this);
-        bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setBackground(round(Color.parseColor("#2A2318"), 18, GOLD));
-        bar.setPadding(dp(14), dp(12), dp(14), dp(12));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = dp(12);
-        bar.setLayoutParams(lp);
+        final android.app.Dialog d = new android.app.Dialog(this);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
 
-        TextView t = new TextView(this);
-        t.setText("فيه نسخة جديدة " + name + " — نزّل التحديث");
-        t.setTextColor(TEXT);
-        t.setTextSize(13.5f);
-        t.setTypeface(t.getTypeface(), Typeface.BOLD);
-        bar.addView(t, new LinearLayout.LayoutParams(0,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER_HORIZONTAL);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#13221D"));
+        bg.setCornerRadius(dp(28));
+        bg.setStroke(dp(1), GOLD);
+        card.setBackground(bg);
+        card.setPadding(dp(26), dp(26), dp(26), dp(16));
+
+        TextView title = new TextView(this);
+        title.setText("فيه نسخة جديدة " + name);
+        title.setTextColor(TEXT);
+        title.setTextSize(19f);
+        title.setTypeface(title.getTypeface(), Typeface.BOLD);
+        title.setGravity(Gravity.CENTER);
+        card.addView(title);
+
+        TextView body = new TextView(this);
+        body.setText("نزّل التحديث عشان يوصلك آخر تعديلات ترتيل.");
+        body.setTextColor(MUTED);
+        body.setTextSize(13.5f);
+        body.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        blp.topMargin = dp(10);
+        card.addView(body, blp);
 
         TextView go = new TextView(this);
-        go.setText("تنزيل");
-        go.setTextColor(GOLD);
-        go.setTextSize(13.5f);
+        go.setText("تحديث");
+        go.setTextColor(Color.parseColor("#0B0C0B"));
+        go.setTextSize(16f);
         go.setTypeface(go.getTypeface(), Typeface.BOLD);
-        go.setPadding(dp(10), 0, dp(10), 0);
+        go.setGravity(Gravity.CENTER);
+        GradientDrawable gbg = new GradientDrawable();
+        gbg.setColor(GOLD);
+        gbg.setCornerRadius(dp(18));
+        go.setBackground(gbg);
+        go.setPadding(0, dp(14), 0, dp(14));
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        glp.topMargin = dp(22);
+        card.addView(go, glp);
         final String fUrl = url;
         go.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -1315,29 +1331,36 @@ public class HomeActivity extends Activity {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(fUrl)));
                 } catch (Throwable ignored) {
                 }
+                d.dismiss();
             }
         });
-        bar.addView(go);
 
-        TextView x = new TextView(this);
-        x.setText("\u2715");
-        x.setTextColor(MUTED);
-        x.setTextSize(15f);
-        x.setPadding(dp(10), 0, dp(4), 0);
-        x.setOnClickListener(new View.OnClickListener() {
+        TextView later = new TextView(this);
+        later.setText("بعدين");
+        later.setTextColor(MUTED);
+        later.setTextSize(15f);
+        later.setGravity(Gravity.CENTER);
+        later.setPadding(0, dp(16), 0, dp(6));
+        card.addView(later, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        later.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                try {
-                    getSharedPreferences("tartil", MODE_PRIVATE).edit()
-                            .putInt("upd_dismissed", code).apply();
-                } catch (Throwable ignored) {
-                }
-                bar.setVisibility(View.GONE);
+                d.dismiss();
             }
         });
-        bar.addView(x);
 
-        root.addView(bar, 0);
+        d.setContentView(card);
+        android.view.Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            android.view.WindowManager.LayoutParams lp = w.getAttributes();
+            lp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.86f);
+            lp.height = ViewGroup.LayoutParams.WRAP_CONTENT;
+            w.setAttributes(lp);
+        }
+        d.setCanceledOnTouchOutside(true);
+        d.show();
     }
 
     @Override
