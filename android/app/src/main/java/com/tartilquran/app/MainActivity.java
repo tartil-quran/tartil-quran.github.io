@@ -402,6 +402,20 @@ public class MainActivity extends Activity {
         setContentView(root);
         this.web.addJavascriptInterface(new Bridge(), "TartilApp");
         this.web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+        // جاي من إشعار التلاوة؟ نفتح صفحة الشيخ فوق شاشة ترتيل عشان الرجوع يرجّع لترتيل
+        try {
+            final int pg = getIntent().getIntExtra("mushafPage", -1);
+            if (pg > 0) {
+                getIntent().removeExtra("mushafPage");
+                this.handler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        openPager(pg);
+                    }
+                }, 400L);
+            }
+        } catch (Throwable ignored) {
+        }
         goFullscreen();
         this.ticking = true;
         this.handler.postDelayed(this.ticker, 1500L);
@@ -452,6 +466,30 @@ public class MainActivity extends Activity {
             live = null;
         }
         super.onDestroy();
+    }
+
+    /** يفتح شاشة القراءة على صفحة محددة. */
+    public void openPager(int page) {
+        try {
+            Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
+            i.putExtra("page", page);
+            startActivity(i);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        try {
+            int pg = intent.getIntExtra("mushafPage", -1);
+            if (pg > 0) {
+                intent.removeExtra("mushafPage");
+                openPager(pg);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     @Override
