@@ -19,6 +19,7 @@ import android.view.Gravity;
 import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.graphics.drawable.GradientDrawable;
+import java.io.File;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
@@ -47,11 +48,14 @@ public class MainActivity extends Activity {
         + "if(hero&&!document.getElementById('tartilMushafCard')){"
         + "var c=document.createElement('div');c.className='hero';c.id='tartilMushafCard';"
         + "var lp=1;try{lp=TartilApp.lastPage();}catch(x){}"
-        + "var pos=null;try{pos=JSON.parse(localStorage.getItem('tartil.pos')||'null');}catch(x){}"
-        + "var line='آخر صفحة: '+lp;"
-        + "if(pos&&pos.s){var sn='سورة '+pos.s;try{if(typeof surahName==='function')sn='سورة '+surahName(pos.s);}catch(x){}"
-        + "line='آخر استماع: '+sn+(pos.n?(' · '+pos.n):'');}"
-        + "c.innerHTML='<div class=\"glow\"></div><div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">تابع من حيث توقفت</div><div class=\"s\">'+line+'</div></div>';"
+        + "var SF=" + sura + ";"
+        + "var JS=" + JUZ + ";"
+        + "var su=SF[Math.min(603,Math.max(0,lp-1))]||1;"
+        + "var jz=1;for(var i=0;i<JS.length;i++){if(lp>=JS[i])jz=i+1;}"
+        + "var sn='سورة '+su;try{if(typeof surahName==='function')sn='سورة '+surahName(su);}catch(x){}"
+        + "var thumb='https://appassets.androidplatform.net/pages/page'+('00'+lp).slice(-3)+'.png';"
+        + "c.innerHTML='<div class=\"glow\"></div><div class=\"art\"><img src=\"'+thumb+'\" style=\"width:100%;height:100%;object-fit:cover;border-radius:12px\"></div>"
+        + "<div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">وقفت في صفحة '+lp+'</div><div class=\"s\">'+sn+' · جزء '+jz+'</div></div>';"
         + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafLast();}catch(x){}});"
         + "hero.parentNode.insertBefore(c,hero);}"
         + "}"
@@ -77,6 +81,32 @@ public class MainActivity extends Activity {
             }
         }
     };
+
+    private static File findDirWith(File dir, String name, int depth) {
+        if (depth > 5 || dir == null) return null;
+        File[] kids = dir.listFiles();
+        if (kids == null) return null;
+        for (File f : kids) {
+            if (f.isFile() && name.equals(f.getName())) return dir;
+        }
+        for (File f : kids) {
+            if (f.isDirectory()) {
+                File r = findDirWith(f, name, depth + 1);
+                if (r != null) return r;
+            }
+        }
+        return null;
+    }
+
+    public File findPagesDir() {
+        try {
+            File root = getExternalFilesDir(null);
+            if (root == null) return null;
+            return findDirWith(root, "page001.png", 0);
+        } catch (Throwable t) {
+            return null;
+        }
+    }
 
     public int lastMushafPage() {
         try {
@@ -253,7 +283,13 @@ public class MainActivity extends Activity {
             } catch (Exception unused) {
             }
         }
-        this.loader = new WebViewAssetLoader.Builder().addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this)).build();
+        File pagesDir = findPagesDir();
+        WebViewAssetLoader.Builder loaderBuilder = new WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this));
+        if (pagesDir != null) {
+            loaderBuilder.addPathHandler("/pages/", new WebViewAssetLoader.InternalStoragePathHandler(this, pagesDir));
+        }
+        this.loader = loaderBuilder.build();
         WebView webView = new WebView(this);
         this.web = webView;
         webView.setBackgroundColor(Color.parseColor("#0B1512"));
