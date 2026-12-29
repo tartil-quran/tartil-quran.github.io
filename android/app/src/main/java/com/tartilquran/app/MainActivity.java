@@ -167,19 +167,21 @@ public class MainActivity extends Activity {
     }
 
     public void openMushaf() {
-        // التاب في البار: jump مباشر لصفحة القراءة اللي هو واقف عليها.
-        openMushafLast();
-    }
-
-    /** زرار المصحف في الشبكة: بيفتح صفحة الشيخ الشغالة بس لو فيه تلاوة شغالة. */
-    public void openMushafPlaying() {
+        // التاب السفلي وزرار الشبكة:
+        // فيه تلاوة شغالة؟ صفحة الشيخ اللي شغال. مفيش؟ فهرس المصحف (سورة/جزء/مرجعية).
         try {
-            if (!isPlaying()) {
-                return;
+            if (isPlaying()) {
+                openPager(playingPage());
+            } else {
+                startActivity(new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class));
             }
-            openPager(playingPage());
         } catch (Throwable ignored) {
         }
+    }
+
+    /** نفس سلوك التاب (زرار المصحف في الشبكة). */
+    public void openMushafPlaying() {
+        openMushaf();
     }
 
     public void openMushafLast() {
@@ -189,7 +191,7 @@ public class MainActivity extends Activity {
         // والاسم النصي بيفشل بعد التصغير.
         try {
             Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
-            i.putExtra("page", isPlaying() ? playingPage() : lastMushafPage());
+            i.putExtra("page", lastMushafPage());
             startActivity(i);
         } catch (Throwable e) {
             try {
