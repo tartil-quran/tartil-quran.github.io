@@ -790,7 +790,7 @@ dependencies {
   implementation(libs.androidx.work.runtime.ktx)
 }
 '''
-    # أرقام الإصدار مصدرها الوحيد android/app/build.gradle — مش ثابت هنا
+    # أرقام الإصدار مصدرها الوحيد android/app/build.gradle
     _shell_gradle = read(os.path.join(SHELL, "build.gradle"))
     _vc = re.search(r"versionCode\s+(\d+)", _shell_gradle)
     _vn = re.search(r'versionName\s+"([^"]+)"', _shell_gradle)
@@ -1597,3 +1597,92 @@ public class HomeActivity extends Activity {
     write(os.path.join(dst, "src", "main", "AndroidManifest.xml"), man)
 
 print("patched:", QURAN)
+
+# ---------- 6) تنزيل صفحات المصحف أوفلاين (حوار جوه تاب المصحف بس) ----------
+# الهدف: 604 صفحة تتخزن على الجهاز عشان المصحف يفتح بدون نت، مع حجم تقريبي
+# ونسبة تقدم وحذف، وبيكمل من مكانه لو اتقطع.
+PATCHES_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# 6a) QuranFileUtils: رابط مجلد الصور للعرض الحالي (لازم getter عام للحوار)
+_p = os.path.join(
+    QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran",
+    "util", "QuranFileUtils.kt")
+if os.path.exists(_p):
+    _s = read(_p)
+    _old = (
+        "  fun getZipFileUrl(widthParam: String): String {\n"
+        "    var url = imageZipBaseUrl\n"
+        "    url += \"images$widthParam.zip\"\n"
+        "    return url\n"
+        "  }\n"
+    )
+    _new = _old + (
+        "\n"
+        "  // ترتيل: رابط مجلد الصور، بيستخدمه حوار تنزيل المصحف أوفلاين\n"
+        "  val tartilImagesBaseUrl: String\n"
+        "    get() = imageBaseUrl\n"
+    )
+    if "tartilImagesBaseUrl" not in _s:
+        _s = sub1(_s, _old, _new, "tartilImagesBaseUrl")
+        write(_p, _s)
+        print("tartilImagesBaseUrl added")
+
+# 6b) عنصر في قائمة تاب المصحف يفتح الحوار ويعرض حالة التنزيل
+_p = os.path.join(QURAN, "app", "src", "main", "res", "menu", "quran_menu.xml")
+if os.path.exists(_p):
+    _s = read(_p)
+    if "tartil_offline" not in _s:
+        _item = (
+            "    <item android:id=\"@+id/tartil_offline\"\n"
+            "          android:title=\"تنزيل المصحف أوفلاين\"\n"
+            "          app:showAsAction=\"never\"/>\n"
+            "</menu>"
+        )
+        _s = sub1(_s, "</menu>", _item, "offline menu item")
+        write(_p, _s)
+        print("offline menu item added")
+
+# 6c) PagerActivity: فتح الحوار أول مرة + عنوان القائمة + معالجة عنصر القائمة
+_p = os.path.join(
+    QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran",
+    "ui", "PagerActivity.kt")
+if os.path.exists(_p):
+    _s = read(_p)
+    if "TartilMushafOffline.attach" not in _s:
+        _old = "    setContentView(R.layout.quran_page_activity_slider)\n"
+        _new = _old + (
+            "    com.quran.labs.androidquran.tartil.TartilMushafOffline"
+            ".attach(this, quranFileUtils, quranScreenInfo)\n"
+        )
+        _s = sub1(_s, _old, _new, "offline attach")
+        print("offline attached")
+    if "TartilMushafOffline.syncMenu" not in _s:
+        _old = "    inflater.inflate(R.menu.quran_menu, menu)\n"
+        _new = _old + (
+            "    com.quran.labs.androidquran.tartil.TartilMushafOffline"
+            ".syncMenu(menu)\n"
+        )
+        _s = sub1(_s, _old, _new, "offline menu sync")
+        print("offline menu sync added")
+    if "R.id.tartil_offline" not in _s:
+        _old = "    } else if (itemId == android.R.id.home) {"
+        _new = (
+            "    } else if (itemId == R.id.tartil_offline) {\n"
+            "      com.quran.labs.androidquran.tartil.TartilMushafOffline.showFromMenu(this)\n"
+            "      return true\n"
+            "    } else if (itemId == android.R.id.home) {"
+        )
+        _s = sub1(_s, _old, _new, "offline menu handler")
+        print("offline menu handler added")
+    write(_p, _s)
+
+# 6d) الكلاس نفسه
+_src = os.path.join(PATCHES_DIR, "tartil_offline.java")
+if os.path.exists(_src):
+    _dst = os.path.join(
+        QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran",
+        "tartil", "TartilMushafOffline.java")
+    write(_dst, read(_src))
+    print("TartilMushafOffline.java written")
+else:
+    print("WARNING: tartil_offline.java missing next to apply.py")
