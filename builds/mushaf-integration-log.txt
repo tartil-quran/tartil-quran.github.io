@@ -2,16 +2,12 @@
 * What went wrong:
 Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 > Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
-          + "var SF=" + sura + ";"
-                        ^
-    symbol:   variable sura
-    location: class MainActivity
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
-          + "var JS=" + JUZ + ";"
-                        ^
-    symbol:   variable JUZ
-    location: class MainActivity
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
+      protected void onResume() {
+                     ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
+      @Override
+      ^
   Note: Some input files use or override a deprecated API.
   Note: Recompile with -Xlint:deprecation for details.
   2 errors
@@ -26,45 +22,49 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 37s
-854 actionable tasks: 746 executed, 108 from cache
+BUILD FAILED in 4m 38s
+860 actionable tasks: 752 executed, 108 from cache
 
 === failing tasks ===
 > Task :tartil:compileReleaseJavaWithJavac FAILED
 Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 
 === errors ===
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
 
 === last 60 lines ===
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
 Note: Recompile with -Xlint:unchecked for details.
 
 > Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
 > Task :mushaf:exportMadaniReleaseConsumerProguardFiles
-> Task :mushaf:bundleLibCompileToJarMadaniRelease
-> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
 > Task :mushaf:processMadaniReleaseJavaRes
-> Task :tartil:compileReleaseKotlin NO-SOURCE
+> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
+> Task :mushaf:bundleLibCompileToJarMadaniRelease
 > Task :mushaf:generateMadaniReleaseLintVitalModel
+> Task :tartil:compileReleaseKotlin NO-SOURCE
+> Task :mushaf:createFullJarMadaniRelease
+> Task :mushaf:generateMadaniReleaseLintModel
+> Task :mushaf:mergeMadaniReleaseConsumerProguardFiles
+> Task :mushaf:mergeMadaniReleaseJavaResource
+> Task :mushaf:syncMadaniReleaseLibJars
 
 > Task :tartil:compileReleaseJavaWithJavac FAILED
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
-        + "var SF=" + sura + ";"
-                      ^
-  symbol:   variable sura
-  location: class MainActivity
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
-        + "var JS=" + JUZ + ";"
-                      ^
-  symbol:   variable JUZ
-  location: class MainActivity
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
+    protected void onResume() {
+                   ^
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
+    @Override
+    ^
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 2 errors
 
+> Task :mushaf:bundleMadaniReleaseLocalLintAar
 > Task :mushaf:lintVitalAnalyzeMadaniRelease
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
@@ -74,16 +74,12 @@ FAILURE: Build failed with an exception.
 * What went wrong:
 Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 > Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
-          + "var SF=" + sura + ";"
-                        ^
-    symbol:   variable sura
-    location: class MainActivity
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
-          + "var JS=" + JUZ + ";"
-                        ^
-    symbol:   variable JUZ
-    location: class MainActivity
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:385: error: method onResume() is already defined in class MainActivity
+      protected void onResume() {
+                     ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:292: error: Override is not a repeatable annotation interface
+      @Override
+      ^
   Note: Some input files use or override a deprecated API.
   Note: Recompile with -Xlint:deprecation for details.
   2 errors
@@ -98,5 +94,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 37s
-854 actionable tasks: 746 executed, 108 from cache
+BUILD FAILED in 4m 38s
+860 actionable tasks: 752 executed, 108 from cache
