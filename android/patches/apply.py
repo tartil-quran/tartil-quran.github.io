@@ -666,9 +666,9 @@ public class TartilApplication extends QuranApplication {
     write(os.path.join(_res, "values", "styles.xml"), """<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="TartilTheme" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#0B1512</item>
-        <item name="android:navigationBarColor">#0B1512</item>
-        <item name="android:windowBackground">#0B1512</item>
+        <item name="android:statusBarColor">#0C0C0C</item>
+        <item name="android:navigationBarColor">#0C0C0C</item>
+        <item name="android:windowBackground">#0C0C0C</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowAnimationStyle">@style/TartilAnim</item>
     </style>
@@ -694,7 +694,7 @@ public class TartilApplication extends QuranApplication {
 """)
     write(os.path.join(_res, "values", "colors.xml"), """<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="tartil_icon_bg">#04241D</color>
+    <color name="tartil_icon_bg">#0B0C0B</color>
     <color name="tartil_gold">#D6B36C</color>
     <!-- خلفية أيقونة إشعار التشغيل: كانت كحلي quran_android، بقت أخضر ترتيل -->
     <color name="audio_notification_background_color">#04241D</color>
@@ -773,7 +773,7 @@ public class HomeActivity extends Activity {
     private static final String STAT_RECITERS = "__STAT_RECITERS__";
     private static final String STAT_RIWAYAT = "__STAT_RIWAYAT__";
 
-    private static final int BG = Color.parseColor("#0B1512");
+    private static final int BG = Color.parseColor("#0C0C0C");
     private static final int CARD = Color.parseColor("#13221D");
     private static final int GOLD = Color.parseColor("#D6B36C");
     private static final int TEXT = Color.parseColor("#F3EFE3");
@@ -940,32 +940,16 @@ public class HomeActivity extends Activity {
         root.setBackgroundColor(BG);
         root.setPadding(dp(22), dp(34), dp(22), dp(30));
 
-        LinearLayout header = new LinearLayout(this);
-        header.setOrientation(LinearLayout.HORIZONTAL);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-
-        ImageView mark = new ImageView(this);
-        mark.setImageResource(R.drawable.ic_launcher_foreground);
-        LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(dp(36), dp(42));
-        mlp.setMarginEnd(dp(12));
-        mark.setLayoutParams(mlp);
-        header.addView(mark);
-
-        LinearLayout titles = new LinearLayout(this);
-        titles.setOrientation(LinearLayout.VERTICAL);
-        TextView brand = new TextView(this);
-        brand.setText("Tartil");
-        brand.setTextColor(TEXT);
-        brand.setTextSize(27f);
-        brand.setTypeface(brand.getTypeface(), Typeface.BOLD);
-        titles.addView(brand);
-        TextView sub = new TextView(this);
-        sub.setText("مكتبة تلاوات صوتية");
-        sub.setTextColor(MUTED);
-        sub.setTextSize(12.5f);
-        titles.addView(sub);
-        header.addView(titles);
-        root.addView(header);
+        // الشعار الرسمي زي ما هو (نفس الصورة الأصلية، من غير أي إعادة رسم)
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.tartil_logo);
+        logo.setAdjustViewBounds(true);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        llp.bottomMargin = dp(10);
+        logo.setLayoutParams(llp);
+        root.addView(logo);
 
         root.addView(spacer(1f));
 
@@ -1029,37 +1013,32 @@ public class HomeActivity extends Activity {
     _home_src = _home_src.replace("__STAT_TOTAL__", _stat_total)
     _home_src = _home_src.replace("__STAT_RECITERS__", _stat_reciters)
     _home_src = _home_src.replace("__STAT_RIWAYAT__", _stat_riwayat)
-    write(os.path.join(dst, "src", "main", "res", "drawable", "tartil_logo.xml"), """<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        android:fillColor="#00000000"
-        android:strokeColor="#D6B36C"
-        android:strokeWidth="7"
-        android:strokeLineCap="round"
-        android:pathData="M31,86 L31,58 C31,38 41,26 54,16 C67,26 77,38 77,58 L77,86" />
-    <path
-        android:fillColor="#D6B36C"
-        android:pathData="M22,86 h64 a5,5 0 0 1 0,10 h-64 a5,5 0 0 1 0,-10 Z" />
-    <path
-        android:fillColor="#D6B36C"
-        android:pathData="M50,42 a5,5 0 0 1 10,0 v44 h-10 Z" />
-    <path
-        android:fillColor="#D6B36C"
-        android:pathData="M35,62 a4,4 0 0 1 8,0 v24 h-8 Z" />
-    <path
-        android:fillColor="#D6B36C"
-        android:pathData="M65,62 a4,4 0 0 1 8,0 v24 h-8 Z" />
-</vector>
-""")
+    # شعار ترتيل: صور أصلية بالبكسل (مش رسم) — مستودعنا: android/brand/
+    _repo = os.path.abspath(os.path.join(SHELL, "..", ".."))
+    _brand = os.path.join(_repo, "android", "brand")
+    _logo_png = os.path.join(_brand, "logo_wordmark.png")
+    _icon_png = os.path.join(_brand, "icon_512.png")
+    _fg_png = os.path.join(_brand, "icon_fg_512.png")
+    for _p in (_logo_png, _icon_png, _fg_png):
+        if not os.path.exists(_p):
+            raise SystemExit("MISSING brand asset: " + _p)
+    _dst_res = os.path.join(dst, "src", "main", "res")
+
+    def _copy_asset(src, folder, name):
+        d = os.path.join(_dst_res, folder)
+        os.makedirs(d, exist_ok=True)
+        shutil.copyfile(src, os.path.join(d, name))
+
+    _copy_asset(_logo_png, "drawable", "tartil_logo.png")
+    _copy_asset(_fg_png, "drawable", "tartil_icon_fg.png")
+    for _dens in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
+        _copy_asset(_icon_png, "mipmap-" + _dens, "ic_launcher.png")
+    print("brand logo + app icon copied from", _brand)
     write(os.path.join(dst, "src", "main", "res", "mipmap-anydpi-v26", "ic_launcher.xml"),
           """<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/tartil_icon_bg" />
-    <foreground android:drawable="@drawable/tartil_logo" />
+    <foreground android:drawable="@drawable/tartil_icon_fg" />
 </adaptive-icon>
 """)
     write(os.path.join(dst, "src", "main", "res", "values", "booleans.xml"),
