@@ -165,6 +165,38 @@ for _root, _dirs, _files in os.walk(_res):
             os.remove(os.path.join(_root, _f))
             print("removed icon", os.path.join(_root, _f))
 
+# ---------- 2d) صفحة «عنّا» بتاعتنا + حفظ آخر صفحة ----------
+_about = os.path.join(QURAN, "app", "src", "main", "res", "xml", "about.xml")
+if os.path.exists(_about):
+    write(_about, """<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <Preference android:title="ترتيل" android:summary="مكتبة تلاوات قرآنية" android:selectable="false" />
+  <Preference android:title="الموقع" android:summary="tartil-quran.github.io">
+    <intent android:action="android.intent.action.VIEW" android:data="https://tartil-quran.github.io/" />
+  </Preference>
+  <Preference android:title="المصادر والحقوق" android:selectable="false" />
+  <Preference android:title="quran_android" android:summary="كود المصحف — رخصة GPLv3">
+    <intent android:action="android.intent.action.VIEW" android:data="https://github.com/quran/quran_android" />
+  </Preference>
+  <Preference android:title="بيانات صفحات المصحف" android:summary="من مشروع quran" android:selectable="false" />
+  <Preference android:title="الصوت" android:summary="من QuranicAudio" android:selectable="false" />
+</PreferenceScreen>
+""")
+    print("about.xml replaced")
+
+# حفظ آخر صفحة في إعدادات خاصة بترتيل عشان الكارت يعرضها
+_pager = os.path.join(QURAN, "app", "src", "main", "java", "com", "quran", "labs", "androidquran", "ui", "PagerActivity.kt")
+if os.path.exists(_pager):
+    _s = read(_pager)
+    _old = "    state.putInt(LAST_READ_PAGE, lastPage)"
+    _new = ("    state.putInt(LAST_READ_PAGE, lastPage)\n"
+            "    getSharedPreferences(\"tartil\", MODE_PRIVATE).edit()\n"
+            "      .putInt(\"lastPage\", lastPage).apply()")
+    if _old in _s:
+        _s = _s.replace(_old, _new, 1)
+        write(_pager, _s)
+        print("lastPage persistence added")
+
 # ---------- 3) app manifest : library manifest ----------
 p = os.path.join(QURAN, "app", "src", "main", "AndroidManifest.xml")
 s = read(p)
