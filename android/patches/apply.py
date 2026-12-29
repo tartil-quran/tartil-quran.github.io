@@ -503,6 +503,94 @@ if os.path.exists(_provider):
         path = "2",
         hasGaplessAlternative = false,
         db = null
+      ),
+      Qari(
+        27,
+        audioR.string.qari_sudais_gapless,
+        url = "https://download.quranicaudio.com/quran/abdurrahmaan_as-sudays/",
+        path = "abdurrahmaan_as-sudays",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        28,
+        audioR.string.qari_abdulbaset_gapless,
+        url = "https://download.quranicaudio.com/quran/abdul_basit_murattal/",
+        path = "abdul_basit_murattal",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        29,
+        audioR.string.qari_ajamy_gapless,
+        url = "https://download.quranicaudio.com/quran/ahmed_ibn_3ali_al-3ajamy/",
+        path = "ahmed_ibn_3ali_al-3ajamy",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        30,
+        audioR.string.qari_ayyoub_gapless,
+        url = "https://download.quranicaudio.com/quran/muhammad_ayyoob/",
+        path = "muhammad_ayyoob",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        31,
+        audioR.string.qari_fares_abbad_gapless,
+        url = "https://download.quranicaudio.com/quran/fares/",
+        path = "fares",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        32,
+        audioR.string.qari_sahl_yaseen_gapless,
+        url = "https://download.quranicaudio.com/quran/sahl_yaaseen/",
+        path = "sahl_yaaseen",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        33,
+        audioR.string.qari_juhany_gapless,
+        url = "https://download.quranicaudio.com/quran/abdullaah_3awwaad_al-juhaynee/",
+        path = "abdullaah_3awwaad_al-juhaynee",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        34,
+        audioR.string.qari_ibrahim_alakhdar_gapless,
+        url = "https://download.quranicaudio.com/quran/ibrahim_al_akhdar/",
+        path = "ibrahim_al_akhdar",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        35,
+        audioR.string.qari_salah_bukhatir_gapless,
+        url = "https://download.quranicaudio.com/quran/salaah_bukhaatir/",
+        path = "salaah_bukhaatir",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        36,
+        audioR.string.qari_abdullah_matroud_gapless,
+        url = "https://download.quranicaudio.com/quran/abdullah_matroud/",
+        path = "abdullah_matroud",
+        hasGaplessAlternative = false,
+        db = null
+      ),
+      Qari(
+        37,
+        audioR.string.qari_ali_jaber_gapless,
+        url = "https://download.quranicaudio.com/quran/ali_jaber/",
+        path = "ali_jaber",
+        hasGaplessAlternative = false,
+        db = null
       )
     )"""
         _p = _p[:_start] + "  override fun getQaris(): List<Qari> {\n" + _body + "\n  }\n" + _p[_end + 4:]
