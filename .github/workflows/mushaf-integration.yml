@@ -135,20 +135,22 @@ jobs:
           set -ex
           APK=$(find android/quran/tartil/build/outputs/apk -name '*.apk' | head -1)
           echo "apk=$APK"
-          mkdir -p builds
-          cp "$APK" builds/tartil-mushaf-integration.apk
-          SHA=$(sha256sum builds/tartil-mushaf-integration.apk | cut -d' ' -f1)
-          SIZE=$(stat -c%s builds/tartil-mushaf-integration.apk)
+          cp "$APK" /tmp/tartil-mushaf-integration.apk
+          SHA=$(sha256sum /tmp/tartil-mushaf-integration.apk | cut -d' ' -f1)
+          SIZE=$(stat -c%s /tmp/tartil-mushaf-integration.apk)
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          CERT=$("$BT/apksigner" verify --print-certs builds/tartil-mushaf-integration.apk 2>/dev/null | grep -o 'SHA-256 digest: [0-9a-f]*' | head -1 | awk '{print $NF}')
+          CERT=$("$BT/apksigner" verify --print-certs /tmp/tartil-mushaf-integration.apk 2>/dev/null | grep -o 'SHA-256 digest: [0-9a-f]*' | head -1 | awk '{print $NF}')
           PIN=$(tr -d '[:space:]' < android/quran-android.version)
           printf '{"name":"tartil-mushaf-integration","commit":"%s","sha256":"%s","certSha256":"%s","bytes":%s,"builtAt":"%s","run":"%s"}\n' \
-            "$PIN" "$SHA" "$CERT" "$SIZE" "$(date -u +%FT%TZ)" "${{ github.run_id }}" > builds/tartil-mushaf-integration.json
-          cat builds/tartil-mushaf-integration.json
+            "$PIN" "$SHA" "$CERT" "$SIZE" "$(date -u +%FT%TZ)" "${{ github.run_id }}" > /tmp/tartil-mushaf-integration.json
+          cat /tmp/tartil-mushaf-integration.json
           git config user.email "github-actions@users.noreply.github.com"
           git config user.name "github-actions"
-          git reset --hard HEAD || true
-          git checkout -B build-artifacts
-          git add builds/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.json
+          git fetch --depth=1 origin build-artifacts
+          git checkout -f -B build-artifacts FETCH_HEAD
+          mkdir -p builds
+          cp /tmp/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.apk
+          cp /tmp/tartil-mushaf-integration.json builds/tartil-mushaf-integration.json
+          git add -f builds/tartil-mushaf-integration.apk builds/tartil-mushaf-integration.json
           git commit -m "build artifact (not published to site)" || echo "no change"
           git push -f origin build-artifacts
