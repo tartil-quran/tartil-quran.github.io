@@ -474,14 +474,6 @@ if os.path.exists(_provider):
       ),
       Qari(
         25,
-        audioR.string.qari_tablawy,
-        url = "https://mirrors.quranicaudio.com/everyayah/Mohammad_al_Tablaway_128kbps/",
-        path = "tablawy",
-        hasGaplessAlternative = false,
-        db = null
-      ),
-      Qari(
-        26,
         audioR.string.qari_jibreel,
         url = "https://mirrors.quranicaudio.com/everyayah/Muhammad_Jibreel_128kbps/",
         path = "jibreel",
@@ -489,15 +481,7 @@ if os.path.exists(_provider):
         db = null
       ),
       Qari(
-        27,
-        audioR.string.qari_ayman_suwaid_gapped,
-        url = "https://mirrors.quranicaudio.com/everyayah/Ayman_Sowaid_64kbps/",
-        path = "ayman_suwaid_gapped",
-        hasGaplessAlternative = false,
-        db = null
-      ),
-      Qari(
-        28,
+        26,
         audioR.string.qari_basfar,
         url = "https://mirrors.quranicaudio.com/everyayah/Abdullah_Basfar_192kbps/",
         path = "2",
