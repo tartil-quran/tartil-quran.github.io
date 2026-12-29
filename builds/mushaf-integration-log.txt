@@ -1,110 +1,96 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+Execution failed for task ':mushaf:compileMadaniReleaseJavaWithJavac' (registered by plugin 'com.android.internal.library').
 > Compilation failed; see the compiler output below.
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                   ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal text block open delimiter sequence, missing line terminator
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                   ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                             ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                 ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                     ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                             ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                                 ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                         ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                               ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:180: error: cannot find symbol
+          final String width = si.widthParam;
+                                 ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:297: error: cannot find symbol
+      final String width = si.widthParam;
+                             ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:481: error: cannot find symbol
+      final File dir = fu.getQuranImagesDirectory(si.widthParam);
+                                                    ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+  Note: Recompile with -Xlint:unchecked for details.
+  3 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
 
 === failing tasks ===
-> Task :tartil:compileReleaseJavaWithJavac FAILED
-Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Task :mushaf:compileMadaniReleaseJavaWithJavac FAILED
+Execution failed for task ':mushaf:compileMadaniReleaseJavaWithJavac' (registered by plugin 'com.android.internal.library').
 
 === errors ===
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: unclosed string literal
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal text block open delimiter sequence, missing line terminator
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal start of expression
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: ';' expected
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:180: error: cannot find symbol
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:297: error: cannot find symbol
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:481: error: cannot find symbol
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:180: error: cannot find symbol
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:297: error: cannot find symbol
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:481: error: cannot find symbol
 
 === last 60 lines ===
-                                                 ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                     ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                             ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                                 ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                         ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                               ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                   ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                       ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                         ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                               ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                                   ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                        ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal start of expression
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                                ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: unclosed string literal
-                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
-                                                         ^
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: ';' expected
-                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
-                                                         ^
-  19 errors
+  symbol:   variable widthParam
+  location: variable si of type QuranScreenInfo
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:297: error: cannot find symbol
+    final String width = si.widthParam;
+                           ^
+  symbol:   variable widthParam
+  location: variable si of type QuranScreenInfo
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:481: error: cannot find symbol
+    final File dir = fu.getQuranImagesDirectory(si.widthParam);
+                                                  ^
+  symbol:   variable widthParam
+  location: variable si of type QuranScreenInfo
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+3 errors
+
+> Task :mushaf:compileMadaniReleaseJavaWithJavac FAILED
+
+[Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':mushaf:compileMadaniReleaseJavaWithJavac' (registered by plugin 'com.android.internal.library').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:180: error: cannot find symbol
+          final String width = si.widthParam;
+                                 ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:297: error: cannot find symbol
+      final String width = si.widthParam;
+                             ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/tartil/TartilMushafOffline.java:481: error: cannot find symbol
+      final File dir = fu.getQuranImagesDirectory(si.widthParam);
+                                                    ^
+    symbol:   variable widthParam
+    location: variable si of type QuranScreenInfo
+  Note: Some input files use or override a deprecated API.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/app/src/main/java/com/quran/labs/androidquran/view/HighlightingImageView.java uses unchecked or unsafe operations.
+  Note: Recompile with -Xlint:unchecked for details.
+  3 errors
 
 * Try:
 > Check your code and dependencies to fix the compilation error(s)
@@ -116,5 +102,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 4m 18s
-859 actionable tasks: 751 executed, 108 from cache
+BUILD FAILED in 3m 58s
+846 actionable tasks: 738 executed, 108 from cache
