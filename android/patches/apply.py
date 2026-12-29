@@ -279,21 +279,54 @@ write(os.path.join(QURAN, "app", "src", "main", "res", "drawable", "tartil_mark.
 _lay = os.path.join(QURAN, "app", "src", "main", "res", "layout", "quran_page_activity.xml")
 if os.path.exists(_lay):
     _l = read(_lay)
-    if "tartil_mark" not in _l:
-        _img = ('  <ImageView\n'
-                '      android:id="@+id/tartil_mark"\n'
-                '      android:layout_width="22dp"\n'
-                '      android:layout_height="26dp"\n'
-                '      android:layout_gravity="top|center_horizontal"\n'
-                '      android:layout_marginTop="2dp"\n'
-                '      android:alpha="0.85"\n'
-                '      android:contentDescription="@null"\n'
-                '      android:src="@drawable/tartil_mark" />\n\n')
+    if "tartil_brand" not in _l:
+        _brand = ("""  <LinearLayout
+      android:id="@+id/tartil_brand"
+      android:layout_width="wrap_content"
+      android:layout_height="34dp"
+      android:layout_gravity="top|start"
+      android:layout_marginStart="10dp"
+      android:layout_marginTop="8dp"
+      android:orientation="horizontal"
+      android:gravity="center_vertical"
+      android:paddingStart="10dp"
+      android:paddingEnd="10dp"
+      android:background="@drawable/tartil_brand_bg"
+      android:elevation="3dp"
+      android:alpha="0.96">
+
+    <ImageView
+        android:layout_width="20dp"
+        android:layout_height="24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/tartil_mark" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        android:text="Tartil"
+        android:textColor="#F3EFE3"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium" />
+  </LinearLayout>
+
+""")
         _idx = _l.rfind("</FrameLayout>")
         if _idx > 0:
-            _l = _l[:_idx] + _img + _l[_idx:]
+            _l = _l[:_idx] + _brand + _l[_idx:]
             write(_lay, _l)
-            print("tartil mark added to reading page")
+            print("tartil brand pill added to reading page")
+
+_bg = """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#0C1713" />
+    <corners android:radius="17dp" />
+    <stroke android:width="1dp" android:color="#2E4A3C" />
+</shape>
+"""
+write(os.path.join(QURAN, "app", "src", "main", "res", "drawable", "tartil_brand_bg.xml"), _bg)
 
 # ---------- قايمة القراء الكاملة (٢٩ قارئ) ----------
 _provider = os.path.join(QURAN, "pages", "madani", "src", "main", "java", "com", "quran",
