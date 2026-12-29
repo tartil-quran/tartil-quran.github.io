@@ -26,8 +26,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 55s
-859 actionable tasks: 751 executed, 108 from cache
+BUILD FAILED in 3m 37s
+854 actionable tasks: 746 executed, 108 from cache
 
 === failing tasks ===
 > Task :tartil:compileReleaseJavaWithJavac FAILED
@@ -40,14 +40,15 @@ Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by p
   /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:52: error: cannot find symbol
 
 === last 60 lines ===
-> Task :mushaf:processMadaniReleaseJavaRes
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :mushaf:mergeMadaniReleaseGeneratedProguardFiles
+> Task :mushaf:exportMadaniReleaseConsumerProguardFiles
 > Task :mushaf:bundleLibCompileToJarMadaniRelease
-> Task :mushaf:generateMadaniReleaseLintVitalModel
+> Task :mushaf:bundleLibRuntimeToJarMadaniRelease
+> Task :mushaf:processMadaniReleaseJavaRes
 > Task :tartil:compileReleaseKotlin NO-SOURCE
-> Task :mushaf:createFullJarMadaniRelease
-> Task :mushaf:generateMadaniReleaseLintModel
-> Task :mushaf:mergeMadaniReleaseConsumerProguardFiles
-> Task :mushaf:mergeMadaniReleaseJavaResource
+> Task :mushaf:generateMadaniReleaseLintVitalModel
 
 > Task :tartil:compileReleaseJavaWithJavac FAILED
 /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/MainActivity.java:51: error: cannot find symbol
@@ -64,7 +65,6 @@ Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 2 errors
 
-> Task :mushaf:syncMadaniReleaseLibJars
 > Task :mushaf:lintVitalAnalyzeMadaniRelease
 
 [Incubating] Problems report is available at: file:///home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/build/reports/problems/problems-report.html
@@ -98,5 +98,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 3m 55s
-859 actionable tasks: 751 executed, 108 from cache
+BUILD FAILED in 3m 37s
+854 actionable tasks: 746 executed, 108 from cache
