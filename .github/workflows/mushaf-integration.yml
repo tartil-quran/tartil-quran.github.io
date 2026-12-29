@@ -86,6 +86,9 @@ jobs:
           fi
           grep -n 'tartil\|mushaf' settings.gradle.kts | head -10
 
+      - name: Apply Tartil theme (dark + colors)
+        run: python3 android/patches/colors.py android/quran
+
       - name: Add placeholder google-services.json
         run: |
           printf '%s' '{"project_info":{"project_number":"000000000000","project_id":"tartil-demo","storage_bucket":"tartil-demo.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.tartilquran.app"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}' > android/quran/app/google-services.json
