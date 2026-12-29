@@ -90,17 +90,17 @@ public class MainActivity extends Activity {
     public void openMushaf() {
         // بنفتح شاشة القراءة مباشرة (آخر صفحة) بدل شاشة الفهرس،
         // عشان زرار الرجوع يرجّع لترتيل بضغطة واحدة.
+        // بنستخدم كلاس مباشر بدل الاسم كنص، عشان تقليل الحجم (R8) بيغيّر أسماء الكلاسات
+        // والاسم النصي بيفشل بعد التصغير.
         try {
-            Intent i = new Intent();
-            i.setClassName(this, "com.quran.labs.androidquran.ui.PagerActivity");
+            Intent i = new Intent(this, com.quran.labs.androidquran.ui.PagerActivity.class);
             i.putExtra("page", lastMushafPage());
             startActivity(i);
-        } catch (Exception e) {
+        } catch (Throwable e) {
             try {
-                Intent i = new Intent();
-                i.setClassName(this, "com.quran.labs.androidquran.QuranDataActivity");
+                Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
                 startActivity(i);
-            } catch (Exception ignored) {
+            } catch (Throwable ignored) {
             }
         }
     }
