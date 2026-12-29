@@ -1,94 +1,114 @@
 === what went wrong ===
 * What went wrong:
-Execution failed for task ':tartil:lintVitalRelease' (registered by plugin 'com.android.internal.application').
-> Lint found fatal errors while assembling a release target.
-  
-  Fix the issues identified by lint, or create a baseline to see only new errors.
-  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
-  ```
-  android {
-      lint {
-          baseline = file("lint-baseline.xml")
-      }
-  }
-  ```
-  For more details, see https://developer.android.com/studio/write/lint#snapshot
-  
-  Lint found 1 error. First failure:
-  
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/res/values-sw600dp/booleans.xml:3: Error: The bool "use_tablet_interface_by_default" in values-sw600dp has no declaration in the base values folder; this can lead to crashes when the resource is queried in a configuration that does not match this qualifier [MissingDefaultResource]
-      <bool name="use_tablet_interface_by_default">true</bool>
-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  
-     Explanation for issues of type "MissingDefaultResource":
-     If a resource is only defined in folders with qualifiers like -land or -en,
-     and there is no default declaration in the base folder (layout or values
-     etc), then the app will crash if that resource is accessed on a device
-     where the device is in a configuration missing the given qualifier.
-  
-     As a special case, drawables do not have to be specified in the base
-     folder; if there is a match in a density folder (such as drawable-mdpi)
-     that image will be used and scaled. Note however that if you  only specify
-     a drawable in a folder like drawable-en-hdpi, the app will crash in
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                   ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal text block open delimiter sequence, missing line terminator
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                   ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                             ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                 ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                     ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                             ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                                 ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                         ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                               ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
 
 === failing tasks ===
-> Task :tartil:lintVitalRelease FAILED
-Execution failed for task ':tartil:lintVitalRelease' (registered by plugin 'com.android.internal.application').
+> Task :tartil:compileReleaseJavaWithJavac FAILED
+Execution failed for task ':tartil:compileReleaseJavaWithJavac' (registered by plugin 'com.android.internal.application').
 
 === errors ===
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: unclosed string literal
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal text block open delimiter sequence, missing line terminator
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal start of expression
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+/home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: ';' expected
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal text block open delimiter sequence, missing line terminator
 
 === last 60 lines ===
-  Fix the issues identified by lint, or create a baseline to see only new errors.
-  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
-  ```
-  android {
-      lint {
-          baseline = file("lint-baseline.xml")
-      }
-  }
-  ```
-  For more details, see https://developer.android.com/studio/write/lint#snapshot
-  
-  Lint found 1 error. First failure:
-  
-  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/res/values-sw600dp/booleans.xml:3: Error: The bool "use_tablet_interface_by_default" in values-sw600dp has no declaration in the base values folder; this can lead to crashes when the resource is queried in a configuration that does not match this qualifier [MissingDefaultResource]
-      <bool name="use_tablet_interface_by_default">true</bool>
-            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  
-     Explanation for issues of type "MissingDefaultResource":
-     If a resource is only defined in folders with qualifiers like -land or -en,
-     and there is no default declaration in the base folder (layout or values
-     etc), then the app will crash if that resource is accessed on a device
-     where the device is in a configuration missing the given qualifier.
-  
-     As a special case, drawables do not have to be specified in the base
-     folder; if there is a match in a density folder (such as drawable-mdpi)
-     that image will be used and scaled. Note however that if you  only specify
-     a drawable in a folder like drawable-en-hdpi, the app will crash in
-     non-English locales.
-  
-     There may be scenarios where you have a resource, such as a -fr drawable,
-     which is only referenced from some other resource with the same qualifiers
-     (such as a -fr style), which itself has safe fallbacks. However, this still
-     makes it possible for somebody to accidentally reference the drawable and
-     crash, so it is safer to create a default fallback in the base folder.
-     Alternatively, you can suppress the issue by adding
-     tools:ignore="MissingDefaultResource" on the element.
-  
-     (This scenario frequently happens with string translations, where you might
-     delete code and the corresponding resources, but forget to delete a
-     translation. There is a dedicated issue id for that scenario, with the id
-     ExtraTranslation.)
-  
-  
-  The full lint text report is located at:
-    /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/build/intermediates/lint_vital_intermediate_text_report/release/lintVitalReportRelease/lint-results-release.txt
+                                                 ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                     ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                             ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal character: '\'
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                                 ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                         ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                               ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                   ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: not a statement
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                       ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                         ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                               ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: not a statement
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                                   ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: illegal start of expression
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                        ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: illegal start of expression
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                                ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:328: error: unclosed string literal
+                      .compile(""" + key + ""\s*:\s*(\d+)").matcher(json);
+                                                         ^
+  /home/runner/work/tartil-quran.github.io/tartil-quran.github.io/android/quran/tartil/src/main/java/com/tartilquran/app/HomeActivity.java:338: error: ';' expected
+                      .compile(""" + key + ""\s*:\s*"([^"]*)"").matcher(json);
+                                                         ^
+  19 errors
 
 * Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
+> Check your code and dependencies to fix the compilation error(s)
 > Run with --scan to get full insights from a Build Scan (powered by Develocity).
-> Get more help at https://help.gradle.org.
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -96,5 +116,5 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD FAILED in 5m 9s
-868 actionable tasks: 760 executed, 108 from cache
+BUILD FAILED in 4m 18s
+859 actionable tasks: 751 executed, 108 from cache
