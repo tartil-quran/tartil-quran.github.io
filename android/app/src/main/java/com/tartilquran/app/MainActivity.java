@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
         + "if(pos&&pos.s){var sn='سورة '+pos.s;try{if(typeof surahName==='function')sn='سورة '+surahName(pos.s);}catch(x){}"
         + "line='آخر استماع: '+sn+(pos.n?(' · '+pos.n):'');}"
         + "c.innerHTML='<div class=\"glow\"></div><div class=\"info\"><div class=\"k\">المصحف</div><div class=\"h\">تابع من حيث توقفت</div><div class=\"s\">'+line+'</div></div>';"
-        + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushaf();}catch(x){}});"
+        + "c.addEventListener('click',function(e){e.preventDefault();try{TartilApp.openMushafLast();}catch(x){}});"
         + "hero.parentNode.insertBefore(c,hero);}"
         + "}"
         + "inject();"
@@ -88,6 +88,15 @@ public class MainActivity extends Activity {
     }
 
     public void openMushaf() {
+        // الدخول العادي: شاشة الفهرس (سورة/جزء/مرجعيات) زي التطبيق الأصلي.
+        try {
+            Intent i = new Intent(this, com.quran.labs.androidquran.QuranDataActivity.class);
+            startActivity(i);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    public void openMushafLast() {
         // بنفتح شاشة القراءة مباشرة (آخر صفحة) بدل شاشة الفهرس،
         // عشان زرار الرجوع يرجّع لترتيل بضغطة واحدة.
         // بنستخدم كلاس مباشر بدل الاسم كنص، عشان تقليل الحجم (R8) بيغيّر أسماء الكلاسات
@@ -125,6 +134,16 @@ public class MainActivity extends Activity {
             } catch (Exception unused) {
                 return "";
             }
+        }
+
+        @JavascriptInterface
+        public void openMushafLast() {
+            MainActivity.this.runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    MainActivity.this.openMushafLast();
+                }
+            });
         }
 
         @JavascriptInterface
