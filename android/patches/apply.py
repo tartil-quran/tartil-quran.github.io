@@ -1028,9 +1028,23 @@ public class HomeActivity extends Activity {
 
     private static int intField(String json, String key) {
         try {
-            java.util.regex.Matcher m = java.util.regex.Pattern
-                    .compile("\"" + key + "\"\\s*:\\s*(\\d+)").matcher(json);
-            return m.find() ? Integer.parseInt(m.group(1)) : 0;
+            int i = json.indexOf(key);
+            if (i < 0) {
+                return 0;
+            }
+            int c = json.indexOf(':', i + key.length());
+            if (c < 0) {
+                return 0;
+            }
+            int s = c + 1;
+            while (s < json.length() && !Character.isDigit(json.charAt(s))) {
+                s++;
+            }
+            int e = s;
+            while (e < json.length() && Character.isDigit(json.charAt(e))) {
+                e++;
+            }
+            return e > s ? Integer.parseInt(json.substring(s, e)) : 0;
         } catch (Throwable t) {
             return 0;
         }
@@ -1038,9 +1052,23 @@ public class HomeActivity extends Activity {
 
     private static String strField(String json, String key) {
         try {
-            java.util.regex.Matcher m = java.util.regex.Pattern
-                    .compile("\"" + key + "\"\\s*:\\s*\"([^\"]*)\"").matcher(json);
-            return m.find() ? m.group(1) : "";
+            int i = json.indexOf(key);
+            if (i < 0) {
+                return "";
+            }
+            int c = json.indexOf(':', i + key.length());
+            if (c < 0) {
+                return "";
+            }
+            int q1 = json.indexOf('"', c + 1);
+            if (q1 < 0) {
+                return "";
+            }
+            int q2 = json.indexOf('"', q1 + 1);
+            if (q2 < 0) {
+                return "";
+            }
+            return json.substring(q1 + 1, q2);
         } catch (Throwable t) {
             return "";
         }
