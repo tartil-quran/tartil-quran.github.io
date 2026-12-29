@@ -93,7 +93,26 @@ ol.steps li .sub{display:block;margin-top:5px;font-size:11.5px;color:var(--dim);
 .chips a:hover{color:var(--gold);border-color:var(--line)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:var(--dim);line-height:1.9;text-align:center}
 footer a{color:var(--mut)}
-@media(min-width:620px){.wrap{padding:34px 26px 72px}.lead{font-size:15px}}
+/* tour */
+#tour{margin-top:30px}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 8px;margin:0;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.shot{position:relative;flex:0 0 auto;width:262px;margin:0;scroll-snap-align:center;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(214,179,108,.22);background:#0A120F;
+  box-shadow:0 22px 44px -26px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{position:absolute;inset-inline:0;bottom:0;padding:54px 12px 12px;text-align:right;
+  background:linear-gradient(to top,rgba(6,13,10,.98) 0%,rgba(6,13,10,.93) 38%,rgba(6,13,10,.55) 68%,rgba(6,13,10,0) 100%)}
+.shot figcaption b{display:block;font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.2px;margin-bottom:3px}
+.shot figcaption span{display:block;font-size:11.5px;color:var(--ink);line-height:1.65}
+.tnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.tnav button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid rgba(214,179,108,.28);
+  color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0;font-family:inherit}
+.tnav button:active{transform:scale(.96)}
+.tnav button svg{width:16px;height:16px}
+.tnav .cnt{font-size:11.5px;color:var(--dim);letter-spacing:.6px;min-width:56px;text-align:center;direction:ltr}
+@media(min-width:620px){.wrap{padding:34px 26px 72px}.lead{font-size:15px}.shot{width:300px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM2EPSBG3B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QM2EPSBG3B',{app:'web'});</script>
@@ -129,11 +148,74 @@ footer a{color:var(--mut)}
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
         تحميل التطبيق (APK)
       </a>
-      <a class="btn ghost" href="/app/web/">افتح التطبيق في المتصفح</a>
       <div class="note">للأندرويد فقط · مجاني · بدون إعلانات · بدون حساب</div>
       <div class="note" id="appver">الإصدار الحالي: 2.1.0</div>
     </div>
   </div>
+
+  <section id="tour">
+    <h2>جولة جوه التطبيق</h2>
+    <p class="hint">13 شاشة من التطبيق نفسه — اسحب لليسار تكمل</p>
+    <div class="rail" id="rail">
+      <figure class="shot">
+        <img src="/app/shots/01-home.jpg" alt="الرئيسية في تطبيق ترتيل: المصحف ومكتبة التلاوات" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>الرئيسية</b><span>من هنا تختار: المصحف ولا مكتبة التلاوات</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/02-library.jpg" alt="مكتبة التلاوات: بحث وفلاتر وأبواب القراء والسور والأجزاء والروايات" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>مكتبة التلاوات</b><span>بحث وفلاتر، وأربع أبواب: قراء وسور وأجزاء وروايات</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/03-search.jpg" alt="نتائج البحث عن قارئ بالاسم" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>البحث</b><span>اكتب اسم الشيخ، وبيطلعلك هو وعدد تلاواته</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/04-filter.jpg" alt="لوحة الفلتر: القارئ والرواية ونوع التلاوة والجزء والسورة" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>الفلتر</b><span>قارئ ورواية ونوع تلاوة وجزء وسورة، والعدد ظاهر قبل ما تعرض</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/05-reciters.jpg" alt="قائمة القراء بالأبجدية مع عدد تلاوات كل قارئ" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>القراء</b><span>1,377 قارئ بالأبجدية، ومع كل واحد عدد تلاواته</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/06-reciter.jpg" alt="صفحة القارئ محمد صديق المنشاوي وقائمة سوره" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>صفحة القارئ</b><span>استمع من البداية أو نزّل الكل، وقائمة سور الشيخ</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/07-reciter-filter.jpg" alt="فلتر جوه صفحة القارئ بالرواية ونوع التلاوة والجزء والسورة" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>فلتر القارئ</b><span>نفس الفلاتر جوه صفحة الشيخ، والنتايج في نفس الصفحة</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/08-surahs.jpg" alt="شبكة السور الـ114 مع عدد تلاوات كل سورة" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>السور</b><span>114 سورة بشبكة مرتبة، وتحت كل واحدة عدد تلاواتها</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/09-juz.jpg" alt="قائمة الأجزاء الثلاثين مع عدد تلاوات كل جزء" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>الأجزاء</b><span>الـ30 جزء بترتيب المصحف، وعدد تلاوات كل جزء</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/10-riwayat.jpg" alt="قائمة الروايات التسع والعشرين مع عدد تلاوات كل رواية" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>الروايات</b><span>29 رواية: حفص وورش وقالون وغيرهم</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/11-my-library.jpg" alt="مكتبتي: المحفوظات وسجل الاستماع" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>مكتبتي</b><span>المحفوظات وسجل الاستماع، وعلامة ✓ على اللي متحمّل</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/12-downloads.jpg" alt="صفحة التحميلات مجمّعة بالقارئ مع الأحجام" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>التحميلات</b><span>كل اللي نزّلته بالقارئ وحجمه، وتقدر تحذفه</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/app/shots/13-offline.jpg" alt="نافذة تحميل للاستماع أوفلاين وتنبيه إن Way2Quran بث بس" width="640" height="1407" loading="lazy" decoding="async">
+        <figcaption><b>تحميل أوفلاين</b><span>اختار اللي تحمّله، والتطبيق بيقولك إن Way2Quran بث بس</span></figcaption>
+      </figure>
+    </div>
+    <div class="tnav">
+      <button id="tour-prev" type="button" aria-label="الشاشة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <span class="cnt" id="tour-pos">1 / 13</span>
+      <button id="tour-next" type="button" aria-label="الشاشة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+    </div>
+  </section>
 
   <section>
     <h2>المميزات</h2>
@@ -193,7 +275,7 @@ footer a{color:var(--mut)}
         <li>لو عندك نسخة قديمة متثبتة، شيلها الأول.</li>
       </ol>
     </div>
-    <p class="small">التطبيق للأندرويد فقط. لو إنت على آيفون أو على الكمبيوتر، استخدم «افتح التطبيق في المتصفح» وثبّته على الشاشة الرئيسية من قائمة المتصفح.</p>
+    <p class="small">التطبيق للأندرويد فقط. لو إنت على آيفون أو على الكمبيوتر، استخدم <a href="/app/web/">نسخة المتصفح</a> وثبّتها على الشاشة الرئيسية من قائمة المتصفح.</p>
   </section>
 
   <section id="credits">
@@ -287,6 +369,45 @@ document.addEventListener('click', function (e) {
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) { if (j && j.versionName) el.textContent = 'الإصدار الحالي: ' + j.versionName; })
     .catch(function () {});
+})();
+</script>
+<script>
+/* جولة الشاشات: أسهم + عدّاد، والسحب باللمس شغّال من نفسه */
+(function () {
+  var rail = document.getElementById('rail');
+  if (!rail) return;
+  var cards = [].slice.call(rail.querySelectorAll('.shot'));
+  var pos = document.getElementById('tour-pos');
+  var i = 0;
+  function paint(n) {
+    i = Math.max(0, Math.min(cards.length - 1, n));
+    if (pos) pos.textContent = (i + 1) + ' / ' + cards.length;
+  }
+  function go(n) {
+    paint(n);
+    var card = cards[i];
+    if (!card) return;
+    var rb = rail.getBoundingClientRect(), cb = card.getBoundingClientRect();
+    var delta = (cb.left + cb.width / 2) - (rb.left + rb.width / 2);
+    try { rail.scrollBy({ left: delta }); }
+    catch (e) { rail.scrollLeft += delta; }
+  }
+  var prev = document.getElementById('tour-prev'), next = document.getElementById('tour-next');
+  if (prev) prev.addEventListener('click', function () { go(i - 1); });
+  if (next) next.addEventListener('click', function () { go(i + 1); });
+  var t = null;
+  rail.addEventListener('scroll', function () {
+    if (t) clearTimeout(t);
+    t = setTimeout(function () {
+      var box = rail.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bd = 1e9;
+      for (var k = 0; k < cards.length; k++) {
+        var r = cards[k].getBoundingClientRect(), d = Math.abs((r.left + r.width / 2) - mid);
+        if (d < bd) { bd = d; best = k; }
+      }
+      paint(best);
+    }, 90);
+  }, { passive: true });
+  paint(0);
 })();
 </script>
 </body>
