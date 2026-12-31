@@ -113,6 +113,15 @@ footer a{color:var(--mut)}
 .tnav button svg{width:16px;height:16px}
 .tnav .cnt{font-size:11.5px;color:var(--dim);letter-spacing:.6px;min-width:56px;text-align:center;direction:ltr}
 @media(min-width:620px){.wrap{padding:34px 26px 72px}.lead{font-size:15px}.shot{width:300px}}
+/* video */
+#video{margin-top:34px;text-align:center}
+.vframe{width:min(300px,78vw);margin:18px auto 4px;padding:9px;border-radius:34px;position:relative;
+  background:linear-gradient(165deg,#16281F,#0A1411);
+  border:1px solid rgba(214,179,108,.26);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 18px 50px -34px rgba(214,179,108,.55),inset 0 1px 0 rgba(255,255,255,.05)}
+.vscreen{position:relative;border-radius:26px;overflow:hidden;background:#07100C;aspect-ratio:9/16}
+.vscreen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+@media(min-width:620px){.vframe{width:320px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QM2EPSBG3B"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-QM2EPSBG3B',{app:'web'});</script>
@@ -152,6 +161,19 @@ footer a{color:var(--mut)}
       <div class="note" id="appver">الإصدار الحالي: 2.1.0</div>
     </div>
   </div>
+
+  <section id="video">
+    <h2>شوف التطبيق شغّال</h2>
+    <p class="hint">فيديو قصير — أكتر من ١٧١ ألف تلاوة في تطبيق واحد</p>
+    <div class="vframe">
+      <div class="vscreen">
+        <iframe src="https://www.youtube-nocookie.com/embed/dfpQgV9vQRU?rel=0&amp;playsinline=1"
+                title="ترتيل — فيديو قصير من جوه التطبيق" loading="lazy"
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
 
   <section id="tour">
     <h2>جولة جوه التطبيق</h2>
